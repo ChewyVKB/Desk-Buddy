@@ -11,6 +11,7 @@ Every size comes from `../enclosure/3D source/model.json`. Change the 3D model f
 | `prod/electronics/` | Wire list, solder boards, power budget and wiring pictures. `electronics.md` explains the choices, `software-changes.md` lists what the software must follow |
 | `prod/drawings/` | The 24 blueprint sheets, one `s_*.py` for each part or view |
 | `prod/kit/` | The web page of the build kit |
+| `website.py` | The website: that page, the simulator and the downloads, stored on the branch `website` |
 | `prod/research/` | What was found about bought parts, and open questions |
 | `prod/FACTS.md` | The decisions the design started from. Where it differs from `model.json`, `model.json` wins |
 | `simulator pictures/` | Turns pictures of the 3D model into the simulator's robot. The big source pictures are not kept |

@@ -41,7 +41,7 @@ A few sizes in the model come from photos, because the makers don't publish them
 | Heat cut-out | 20 × 8 × 4.2 mm, plastic case | its pocket in the floor is 9.4 mm wide |
 | The front of a servo | a free screw hole at each corner | leave out that one screw |
 
-To change the model, open `enclosure/desk_buddy.step` in any CAD program, or edit the [3D page](https://claude.ai/artifact/Gw2LM2VEkDNMKmpsgH72G2).
+To change the model, open `enclosure/desk_buddy.step` in any CAD program.
 
 ## 2. Print the parts
 

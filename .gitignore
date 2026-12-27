@@ -4,6 +4,7 @@ making/prod/stage/
 making/prod/drawings/cache/
 making/prod/drawings/final/
 making/prod/kit/site/
+making/prod/website/
 
 __pycache__/
 .mypy_cache/

@@ -42,10 +42,17 @@ Also open: drinks spilled into the vents, and lifting it by the head. This list 
 4. Bring the software in line with [software-changes.md](making/prod/electronics/software-changes.md), sections 5 and 6.
 5. Design the helping hand. It needs its own power, fuse and tipping check.
 
-## Before this repository goes public
+## The website
 
-* Choose a licence. Without one, nobody else may legally use the files.
-* Check that the voices, sounds and pictures in `simulator/` may be passed on.
+Ready on the branch `website`: the build kit, the downloads and the simulator, made with [making/website.py](making/website.py). It is **not online yet**. To switch it on:
+
+1. Choose a licence. Without one, nobody else may legally use the files. Suggestion: MIT for the software, CC BY 4.0 for the design and the papers.
+2. On GitHub: Settings, General, Danger Zone, make the repository public. On a paid plan it can stay private; the website is public either way.
+3. Settings, Pages, deploy from a branch: `website`, folder `/ (root)`. The address becomes https://chewyvkb.github.io/Desk-Buddy/
+
+Public means everything: also the older drafts, the sketches, and the names in the list of changes. The pictures, music and sounds were made for this project. The voice was made with Supertonic 3; whether its clips may be used commercially is not settled.
+
+After a change: `python making/build.py --go`, then `python making/website.py --branch`, then push both branches.
 
 ## Pages on claude.ai (private until shared)
 

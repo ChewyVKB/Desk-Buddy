@@ -5,7 +5,7 @@
 .robot > .head { transform-origin: 0 0; pointer-events: none; }
 .robot > canvas[hidden] { display: none; }
 .robot > .shadow { position: absolute; left: -275px; top: 0; width: 1500px; height: 800px; max-width: none; pointer-events: none;
-  -webkit-mask: linear-gradient(#000 90%, transparent); mask: linear-gradient(#000 90%, transparent); }
+  -webkit-mask: linear-gradient(#000 90%, transparent), linear-gradient(90deg, transparent, #000 14%, #000 72%, transparent 99%); -webkit-mask-composite: source-in; mask: linear-gradient(#000 90%, transparent), linear-gradient(90deg, transparent, #000 14%, #000 72%, transparent 99%); mask-composite: intersect; }
 .robot > .glow { width: 950px; height: 800px; transition: background-color .4s, opacity .6s; pointer-events: none; }
 .robot > .screen { position: absolute; left: 0; top: 0; transform-origin: 0 0; cursor: pointer; mix-blend-mode: screen; }
 .robot > .lever { position: absolute; left: 246px; top: 680px; width: 112px; height: 70px; border: 0; border-radius: 33px; background: none; cursor: pointer; }
