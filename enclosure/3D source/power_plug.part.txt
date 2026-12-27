@@ -1,0 +1,12 @@
+partdown 3
+// Coordinates: head frame. Origin on the tilt axis, front is -Y.
+part "Screen power plug" {
+  mass 2 g
+  color "#c9ccd1"
+  bought
+  designation "Adafruit 1826 micro-USB plug, used without its shell"
+  // rough: only what stands outside the socket. Its wires turn sideways at once
+  sketch plug_plan on xy(28.5 mm) { plug = rect(8.5 mm, 6 mm, center: [-32.8 mm, -18.25 mm], corner: 0.5 mm) }
+  plug = extrude(plug_plan, 7.9 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+// Coordinates: head frame. Origin on the tilt axis, front is -Y.
+part "USB hub" {
+  mass 6 g
+  color "#101214"
+  bought
+  designation "Adafruit CH334F USB hub"
+  sketch board_plan on xz(11 mm) { board = rect(20.4 mm, 31.6 mm, center: [32 mm, 0], corner: 2 mm) - repeat(circle(d: 2.5 mm), at: grid(center: [32 mm, 0], count: [2, 2], step: [15.3 mm, 26.5 mm])) }
+  board = extrude(board_plan, 1.6 mm)
+  sketch usb_plan on xz(11.1 mm) { usb = rect(9 mm, 7 mm, center: [32 mm, 12.6 mm]) + rect(12 mm, 6 mm, center: [32 mm, -11 mm]) + rect(5 mm, 5 mm, center: [32 mm, 1 mm]) }
+  usb = extrude(usb_plan, 3.2 mm, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

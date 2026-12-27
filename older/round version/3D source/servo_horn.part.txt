@@ -1,0 +1,14 @@
+partdown 3
+// Coordinates: the shaft is +Z, the front face of the servo lies at 0.
+part "Servo horn" {
+  mass 1 g
+  color "#1d1f22"
+  bought
+  designation "comes with the XL330 servo"
+  sketch horn_plan on xy { horn = circle(d: 16 mm) }
+  horn = extrude(horn_plan, 3 mm)
+  horn_edge = fillet(edges(horn.top, horn.sides), 0.4 mm)
+  horn_screws = hole(horn.top, at: ring(center: [0, 0], d: 12 mm, count: 4, start: 45 deg), d: 1.6 mm, depth: 2.9 mm)
+  horn_centre = hole(horn.top, at: [0, 0], d: 4 mm, depth: 1.5 mm)
+  frame face = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

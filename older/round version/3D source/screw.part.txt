@@ -1,0 +1,18 @@
+partdown 3
+// Head above 0, shank below. Threads are left out.
+part "Screw" {
+  param d = 3 mm in 1.5..5 mm "Thread size"
+  param length = 8 mm in 3..20 mm "Length under the head"
+  param head_d = 5.5 mm in 2..9 mm "Head"
+  param head_h = 1.8 mm in 0.8..4 mm "Head height"
+  material "304 stainless"
+  color "#6f7378"
+  bought
+  designation "M{d:mm} x {length:mm}"
+  sketch head_plan on xy { head = circle(d: head_d) }
+  head = extrude(head_plan, head_h)
+  sketch shank_plan on xy { shank = circle(d: d) }
+  shank = extrude(shank_plan, length, down: true)
+  drive = hole(head.top, at: [0, 0], d: head_d * 0.42, depth: head_h * 0.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

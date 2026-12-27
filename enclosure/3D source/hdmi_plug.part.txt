@@ -1,0 +1,16 @@
+partdown 3
+// Coordinates: head frame. Origin on the tilt axis, front is -Y.
+part "Picture plug at the screen" {
+  mass 4 g
+  color "#16321f"
+  bought
+  designation "Waveshare HDMI Adapter Vertical, SKU 14527"
+  // rough: only what stands outside the socket, how far it stands out is worked out, not measured
+  sketch board_plan on xy(35.2 mm) { board = rect(18 mm, 16.5 mm, center: [-12.6 mm, -11.75 mm], corner: 1 mm) }
+  board = extrude(board_plan, 1.6 mm)
+  sketch plug_plan on xy(29.9 mm) { plug = rect(14.6 mm, 5.4 mm, center: [-12.6 mm, -16.7 mm], corner: 1 mm) }
+  plug = extrude(plug_plan, 5.4 mm)
+  sketch latch_plan on xy(32.4 mm) { latch = rect(14 mm, 5 mm, center: [-12.6 mm, -6.6 mm]) }
+  latch = extrude(latch_plan, 2.9 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

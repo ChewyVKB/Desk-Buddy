@@ -1,0 +1,14 @@
+partdown 3
+part "Glow ring" {
+  material "PETG"
+  color "#fff3dc"
+  made by print(walls: 3, infill: 100)
+  sketch ring_plan on xy(3.5 mm) { ring = circle(r: 74.1 mm) - circle(r: 72.3 mm) }
+  ring = extrude(ring_plan, 3 mm)
+  soft = fillet(edges(ring.top + ring.bottom, ring.side(ring)), 0.4 mm)
+  // tongue that sits in the floor
+  sketch tongue_plan on xy(2.8 mm) { tongue = circle(r: 73.15 mm) - circle(r: 72.3 mm) }
+  tongue = extrude(tongue_plan, 0.8 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 6.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

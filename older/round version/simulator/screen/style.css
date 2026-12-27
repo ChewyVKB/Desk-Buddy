@@ -1,0 +1,192 @@
+/* The robot's own style sheet. In the simulator every rule sits inside .glass, so two screens can share a page,
+   and the squarish glass has its own block at the end. Ten units are about 1.1 mm on both, so text is as big on one as on the other. */
+.glass {
+
+  --paper: linear-gradient(180deg, #ffffff 0%, #f3f4fd 46%, #dfe5fb 100%);
+  --ink: #1b1d2b; --soft: #6a6f88; --well: rgba(66, 78, 140, .085); --line: rgba(66, 78, 140, .16);
+  --main: #2a2d44; --on-main: #ffffff;
+  --good: #0f9d78; --good-bg: #cdf3e4; --close: #b26a00; --close-bg: #ffe9c2; --bad: #cf3d4f; --bad-bg: #ffdade;
+  --easy: #3e63dd; --easy-bg: #dbe4ff;
+  position: absolute; left: 0; top: 0; width: 800px; height: 800px; border-radius: 50%; overflow: hidden; background: #000;
+  color: var(--ink); font: 400 28px/1.34 Text, sans-serif; text-align: left; user-select: none; -webkit-user-select: none;
+  touch-action: none; -webkit-tap-highlight-color: transparent;
+  * { box-sizing: border-box; margin: 0; }
+  p, dl, dd, ul, ol { padding: 0; }
+&.night {
+  --paper: linear-gradient(180deg, #2a2d42 0%, #20233a 46%, #171a2c 100%);
+  --ink: #f1f2fb; --soft: #a5abc8; --well: rgba(190, 202, 255, .1); --line: rgba(190, 202, 255, .18);
+  --main: #dfe5ff; --on-main: #1b1d2b;
+  --good: #7fe6c4; --good-bg: #17453a; --close: #ffcb7a; --close-bg: #4a3713; --bad: #ff9aa6; --bad-bg: #55212a;
+  --easy: #b3c5ff; --easy-bg: #263466;
+}
+
+button { font: inherit; color: inherit; border: 0; background: none; cursor: inherit; touch-action: manipulation; }
+> .face { position: absolute; inset: 0; }
+
+/* What is being said, quietly, under the face. */
+.words { position: absolute; left: 150px; right: 150px; bottom: 92px; text-align: center; color: #b9c0dd; font-size: 30px;
+  line-height: 1.3; opacity: 0; transform: translateY(12px); transition: opacity .3s, transform .4s cubic-bezier(.2, .9, .3, 1);
+  text-wrap: balance; pointer-events: none; max-height: 120px; overflow: hidden; }
+.words.on { opacity: 1; transform: none; }
+.words.you { color: #7f87a8; }
+
+.chip { position: absolute; left: 50%; bottom: 44px; transform: translateX(-50%); height: 52px; padding: 0 24px;
+  border-radius: 26px; background: rgba(150, 165, 255, .13); color: #ccd4f6; font: 500 26px/52px Round; white-space: nowrap;
+  font-variant-numeric: tabular-nums; max-width: 330px; overflow: hidden; text-overflow: ellipsis; }
+
+/* The sheet: a pebble that rises from below, and the eyes make room for it. */
+.sheet { color: var(--ink); position: absolute; left: 28px; top: 208px; width: 744px; height: 564px; background: var(--paper);
+  border-radius: 50% / 34.043% 34.043% 65.957% 65.957%; overflow: hidden; transform: translateY(620px) scale(.86);
+  transition: transform .62s cubic-bezier(.22, 1.12, .32, 1), visibility 0s .62s; visibility: hidden; will-change: transform; }
+.sheet.up { transform: none; visibility: visible; transition: transform .62s cubic-bezier(.22, 1.12, .32, 1), visibility 0s; }
+.sheet.bare { background: none; }
+.sheet > .page { position: absolute; inset: 0; transition: opacity .22s, transform .42s cubic-bezier(.2, .9, .3, 1); }
+.sheet > .page.in { opacity: 0; transform: translateY(22px); }
+.sheet > .page.out { opacity: 0; transform: scale(.97); }
+.grab { position: absolute; left: 272px; top: 0; width: 200px; height: 46px; z-index: 5; }
+.grab::after { content: ""; position: absolute; left: 72px; top: 16px; width: 56px; height: 7px; border-radius: 4px;
+  background: var(--ink); opacity: .16; }
+
+.eyebrow { position: absolute; left: 176px; right: 176px; top: 46px; text-align: center; font: 500 25px/1.2 Round;
+  color: var(--soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.middle { position: absolute; left: 70px; right: 70px; top: 88px; bottom: 170px; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center; }
+.big { font: 500 72px/1.12 Round; letter-spacing: -.012em; text-wrap: balance; overflow-wrap: anywhere; max-width: 100%; }
+.mid { font: 500 40px/1.2 Round; text-wrap: balance; overflow-wrap: anywhere; }
+.dim { color: var(--soft); }
+.num { font: 300 150px/1 Round; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.scroll { overflow-y: auto; scrollbar-width: none; touch-action: pan-y; }
+.fade { mask-image: linear-gradient(180deg, transparent 0, #000 26px, #000 calc(100% - 54px), transparent 100%); }
+.prose.fade { mask-image: linear-gradient(180deg, transparent 0, #000 26px, #000 calc(100% - 118px), transparent 100%); }
+
+/* Buttons sit along the lower edge of the circle, where a finger naturally lands. */
+.dot { position: absolute; width: 94px; height: 94px; margin: -47px 0 0 -47px; border-radius: 50%; background: var(--well);
+  display: grid; place-items: center; font: 500 23px/1 Round; transition: transform .16s, background .2s; }
+.dot svg { width: 40px; height: 40px; }
+.dot.main { background: var(--main); color: var(--on-main); }
+.dot.again { background: var(--bad-bg); color: var(--bad); } .dot.hard { background: var(--close-bg); color: var(--close); }
+.dot.good { background: var(--good-bg); color: var(--good); } .dot.easy { background: var(--easy-bg); color: var(--easy); }
+.dot.hint { box-shadow: 0 0 0 5px currentColor; }
+.dot:active, .pill:active, .choice:active { transform: scale(.94); }
+.dock { position: absolute; left: 0; right: 0; bottom: 56px; display: flex; gap: 18px; justify-content: center; align-items: center; }
+.dock .dot { position: relative; margin: 0; width: 88px; height: 88px; flex: none; }
+.pill { position: relative; height: 88px; min-width: 210px; padding: 0 38px; border-radius: 44px; background: var(--main);
+  color: var(--on-main); font: 500 32px/1 Round; overflow: hidden; transition: transform .16s; }
+.pill.light { background: var(--well); color: var(--ink); }
+.pill > i { position: absolute; inset: 0; background: linear-gradient(90deg, #21c49a, #58e0bd); border-radius: 44px;
+  transform: translateX(-101%); transition: transform .22s; }
+.pill.holding > i { transform: none; transition: transform .85s linear; }
+.pill > span { position: relative; }
+
+/* cards */
+.said-good, .said-close, .said-missed { padding: 0 .06em .02em; border-radius: .3em; }
+.said-good { color: var(--good); }
+.said-close { color: var(--close); background: var(--close-bg); }
+.said-missed { color: var(--bad); background: var(--bad-bg); }
+.tips { display: grid; gap: 8px; margin-top: 22px; font-size: 26px; text-align: left; }
+.tips b { font: 500 27px/1.2 Round; margin-right: 10px; }
+
+.choices { position: absolute; left: 0; right: 0; display: grid; gap: 10px; justify-items: center; }
+.choice { height: 66px; border-radius: 33px; background: var(--well); display: flex; align-items: center; justify-content: center;
+  padding: 0 30px 0 14px; gap: 16px; font-size: 27px; line-height: 1.08; transition: transform .16s, background .25s, color .25s; }
+.choice b { flex: none; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: var(--line);
+  font: 500 23px/1 Round; }
+.choice span { flex: 1; text-align: center; padding-right: 28px; }
+.choice.right { background: var(--good-bg); color: var(--good); } .choice.wrong { background: var(--bad-bg); color: var(--bad); }
+.choice.other { opacity: .42; }
+.choice svg { width: 26px; height: 26px; }
+
+.rows { width: 100%; display: grid; gap: 10px; align-content: safe center; justify-items: center; min-height: 100%; padding: 22px 0 40px; }
+.row { display: flex; align-items: center; gap: 20px; min-height: 68px; padding: 11px 30px; border-radius: 36px; background: var(--well);
+  text-align: left; line-height: 1.18; }
+.row > .grow { flex: 1; min-width: 0; }
+.row small { display: block; font-size: 23px; color: var(--soft); margin-top: 3px; }
+.row .side { flex: none; font: 500 27px/1 Round; font-variant-numeric: tabular-nums; }
+.row .badge { flex: none; width: 46px; height: 46px; margin-left: -12px; border-radius: 50%; background: var(--line); display: grid;
+  place-items: center; font: 500 24px/1 Round; }
+.row.now { background: var(--main); color: var(--on-main); } .row.now small { color: inherit; opacity: .7; }
+.row.quiet { opacity: .55; }
+.day { font: 500 25px/1 Round; color: var(--soft); text-align: center; padding: 12px 0 2px; }
+
+.sky { display: flex; align-items: center; justify-content: center; gap: 26px; }
+.sky svg { width: 150px; height: 150px; }
+.sky .num sup { font: 400 46px/1 Round; vertical-align: 62px; margin-left: 4px; letter-spacing: 0; }
+.hours { display: flex; gap: 14px; margin-top: 30px; }
+.hour { width: 98px; padding: 16px 0 14px; border-radius: 49px; background: var(--well); display: grid; justify-items: center; gap: 9px;
+  font: 500 29px/1 Round; }
+.hour small { font: 400 22px/1 Text; color: var(--soft); }
+.hour svg { width: 44px; height: 44px; }
+.hour .wet { color: var(--easy); font: 500 21px/1 Round; }
+
+.prose { position: absolute; left: 102px; right: 102px; top: 84px; bottom: 56px; padding: 26px 0 120px; font-size: 29px; text-align: left;
+  user-select: text; }
+.prose > * + * { margin-top: .62em; }
+.prose h2 { font: 500 36px/1.2 Round; } .prose h3 { font: 500 31px/1.2 Round; }
+.prose ul, .prose ol { padding-left: 1.1em; } .prose li + li { margin-top: .3em; } .prose li::marker { color: var(--soft); }
+.prose code { font: 25px/1.4 Mono, monospace; background: var(--well); padding: .08em .34em; border-radius: .5em; }
+.prose pre { background: var(--well); border-radius: 30px; padding: 20px 26px; overflow-x: auto; touch-action: pan-x pan-y; }
+.prose pre code { background: none; padding: 0; }
+.prose table { border-collapse: collapse; width: 100%; font-size: 26px; } .prose td, .prose th { padding: 9px 10px; text-align: left; }
+.prose tr + tr td { border-top: 2px solid var(--line); } .prose th { font: 500 25px/1.2 Round; color: var(--soft); }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 6px 0; touch-action: pan-x pan-y; }
+
+.facts { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; text-align: left; font-size: 27px; line-height: 1.22; width: 100%; }
+.facts dt { color: var(--soft); font: 500 25px/1.32 Round; text-align: right; } .facts dd { overflow-wrap: anywhere; margin: 0; }
+.letter { width: 100%; margin-top: 16px; padding: 18px 28px; border-radius: 34px; background: var(--well); text-align: left;
+  white-space: pre-wrap; font-size: 27px; overflow-wrap: anywhere; }
+.careful { margin-top: 14px; padding: 10px 24px; border-radius: 28px; background: var(--close-bg); color: var(--close);
+  font-size: 24px; line-height: 1.24; }
+
+.cover { position: relative; width: 236px; height: 236px; border-radius: 50%; overflow: hidden; background: var(--well); margin-bottom: 20px;
+  display: grid; place-items: center; }
+.cover img { width: 100%; height: 100%; object-fit: cover; } .cover svg { width: 84px; height: 84px; opacity: .4; }
+
+.count { position: absolute; inset: 0; display: grid; place-items: center; font: 300 340px/1 Round; color: #fff; pointer-events: none; }
+.count[hidden] { display: none; }
+.count.flash { background: #fff; animation: flash .5s ease-out forwards; }
+.count span { animation: pop .78s cubic-bezier(.2, 1.2, .3, 1) both; }
+
+.toast { position: absolute; left: 50%; top: 40px; width: max-content; max-width: 520px; padding: 18px 38px; border-radius: 48px; background: #262a45;
+  color: #eef0ff; font-size: 27px; line-height: 1.24; text-align: center; transform: translate(-50%, -190px); z-index: 9;
+  transition: transform .5s cubic-bezier(.22, 1.12, .32, 1); text-wrap: balance; }
+.toast.on { transform: translate(-50%, 30px); }
+.toast b { display: block; font: 500 24px/1.3 Round; color: #a9b5ea; }
+
+/* A picture or a video. It has the glass to itself, and the eyes stay above it when there is room. */
+.show { position: absolute; overflow: hidden; background: #0b0d18; opacity: 0; visibility: hidden; transition: opacity .3s, left .5s, top .5s,
+  width .5s, height .5s, border-radius .5s, visibility 0s .5s; transition-timing-function: cubic-bezier(.22, 1, .32, 1); }
+.show.up { opacity: 1; visibility: visible; transition-delay: 0s; }
+.show > img, .show > video, .show > canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.credit { position: absolute; left: 50%; bottom: 40px; transform: translateX(-50%); max-width: 440px; padding: 12px 30px; z-index: 3;
+  border-radius: 40px; background: rgba(12, 14, 26, .66); color: #fff; font-size: 25px; line-height: 1.2; text-align: center;
+  opacity: 0; transition: opacity .4s; pointer-events: none; }
+.credit.on { opacity: 1; }
+.credit small { display: block; opacity: .7; font-size: 21px; }
+.paused { position: absolute; left: 50%; top: 50%; width: 110px; height: 110px; margin: -55px; border-radius: 50%; z-index: 3;
+  background: rgba(12, 14, 26, .6); color: #fff; display: grid; place-items: center; pointer-events: none; }
+.paused[hidden] { display: none; }
+.paused svg { width: 56px; height: 56px; }
+
+/* The squarish glass: 658 units across, which is 72 mm. */
+&.square { width: 658px; height: 658px; border-radius: 160px;
+  .words { left: 70px; right: 70px; bottom: 58px; }
+  .chip { bottom: 34px; }
+  .sheet { left: 18px; top: 150px; width: 622px; height: 490px; border-radius: 96px 96px 142px 142px; }
+  .grab { left: 211px; }
+  .eyebrow { left: 90px; right: 90px; top: 38px; }
+  .middle { left: 46px; right: 46px; top: 70px; }
+  .middle.wide { left: 24px; right: 24px; }
+  .dock { bottom: 32px; }
+  .choices { gap: 8px; }
+  .choice { height: 58px; }
+  .num { font-size: 122px; }
+  .sky svg { width: 116px; height: 116px; }
+  .hours { gap: 11px; margin-top: 18px; }
+  .prose { left: 62px; right: 62px; top: 66px; bottom: 22px; }
+  .cover { width: 176px; height: 176px; margin-bottom: 12px; }
+  .toast { max-width: 500px; top: 8px; }
+  .count { font-size: 290px; }
+}
+}
+@keyframes flash { to { opacity: 0; } }
+@keyframes pop { from { transform: scale(.6); opacity: 0; } 30% { opacity: 1; } to { transform: none; } }

@@ -1,0 +1,25 @@
+# Made again at any time: python making/build.py --go
+Desk Buddy kit.zip
+making/prod/stage/
+making/prod/drawings/cache/
+making/prod/drawings/final/
+making/prod/kit/site/
+
+__pycache__/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.venv/
+venv/
+Thumbs.db
+desktop.ini
+~$*
+
+# Your own settings and keys never go to GitHub
+.env
+.env.*
+buddy.yaml
+bridge.toml
+secrets/
+*.pem
+*.key

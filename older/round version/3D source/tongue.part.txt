@@ -1,0 +1,38 @@
+partdown 3
+// Coordinates: base frame at pan 0, as the neck.
+part "Slot cover" {
+  material "PETG"
+  color "#e9e6df"
+  made by print(walls: 4, infill: 100)
+  param reach = 82 deg in 81..84 deg "How far it reaches up behind the head"
+  param half = 28.3 mm in 28..29 mm "Half width"
+  let cy = -12 mm
+  let cz = 83.5 mm
+  // why: a slice of a ball about the tilt axis, so it stays 0.7 inside the shell at every tilt
+  sketch bowl_plan on place(origin: [0, cy, cz], z: [0, -1, 0], x: [1, 0, 0]) { half = path([0, -60.8 mm], arc([60.8 mm, 0], center: [0, 0], way: ccw), line([59.2 mm, 0]), arc([0, -59.2 mm], center: [0, 0], way: cw)) }
+  bowl = revolve(bowl_plan, axis: y)
+  sketch keep_side on yz { side = polygon([[cy + 2.5 mm, 10 mm], [100 mm, 10 mm], [cy + 110 mm * sin(reach), cz - 110 mm * cos(reach)], [cy + 25 mm * sin(reach), cz - 25 mm * cos(reach)], [cy + 2.5 mm, cz - 25 mm]]) }
+  strip_length = cut(keep_side, outside: true)
+  // why: beside the neck it is narrower than the slot, so the shell can still slide on from behind
+  sketch keep_width on xy(100 mm) { strip = rect(2 * half, 100 mm, center: [0, 59.6 mm]) + rect(54.2 mm, 60 mm, center: [0, -10 mm]) }
+  strip_width = cut(keep_width, outside: true)
+  sketch neck_plan on xy(100 mm) { neck = rect(41.9 mm, 40 mm, center: [4.05 mm, -7.6 mm]) }
+  neck_gap = cut(neck_plan)
+  end_corners = fillet(edges(near: [half, cy + 53 mm * sin(reach), cz - 53 mm * cos(reach)]) + edges(near: [-half, cy + 53 mm * sin(reach), cz - 53 mm * cos(reach)]), 9 mm)
+  // back plate and roof tab, held by the two rear screws of the pan servo
+  sketch plate_plan on xz(-14 mm) {
+    all = rect(40.4 mm, 18.7 mm, center: [4.2 mm, 37.65 mm])
+    plug = rect(21 mm, 9.5 mm, center: [8.5 mm, 36.25 mm], corner: 2 mm)
+    wires = rect(6 mm, 9.5 mm, center: [-11.5 mm, 36.25 mm], corner: 2 mm)
+    plate = all - plug - wires
+  }
+  plate = extrude(plate_plan, 1.6 mm)
+  sketch tab_plan on xy(45.4 mm) { tab = rect(36.2 mm, 9 mm, center: [7.1 mm, 9.5 mm]) - circle(d: 2.4 mm, center: [-7.5 mm, 8 mm]) - circle(d: 2.4 mm, center: [22.5 mm, 8 mm]) }
+  tab = extrude(tab_plan, 1.6 mm)
+  sketch ball_plan on place(origin: [0, cy, cz], z: [0, -1, 0], x: [1, 0, 0]) { half = path([0, -60.8 mm], arc([0, 60.8 mm], through: [60.8 mm, 0])) }
+  inside_ball = cut(ball_plan, axis: y, outside: true)
+  frame roof_screw_a = place(origin: [-7.5 mm, 8 mm, 47 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame roof_screw_b = place(origin: [22.5 mm, 8 mm, 47 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [half, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

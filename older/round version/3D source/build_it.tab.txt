@@ -1,0 +1,581 @@
+{
+ "title": "Build it",
+ "about": "Print it and put it together. Wiring, software and tests are in a separate PDF guide.",
+ "show": "build",
+ "format": "4.160",
+ "made": {
+  "screen.part": "none",
+  "ballast.part": "none",
+  "slip_ring.part": "none"
+ },
+ "buy": [
+  {
+   "name": "{material} filament, warm white",
+   "parts": [
+    "base_body.part",
+    "tongue.part",
+    "shell.part",
+    "switch_cap.part"
+   ],
+   "note": "About {parts.mass as mass} plus supports, for: {parts}",
+   "inputs": [
+    "material = PETG"
+   ]
+  },
+  {
+   "name": "{material} filament, dark gray",
+   "parts": [
+    "floor.part",
+    "deck_skin.part",
+    "neck.part",
+    "spine.part"
+   ],
+   "note": "About {parts.mass as mass} plus supports, for: {parts}",
+   "inputs": [
+    "material = PETG"
+   ]
+  },
+  {
+   "name": "{material} filament, glossy black",
+   "parts": [
+    "face_plate.part"
+   ],
+   "note": "About {parts.mass as mass} plus supports, for: {parts}",
+   "inputs": [
+    "material = PETG"
+   ]
+  },
+  {
+   "name": "{material} filament, clear or milky white",
+   "parts": [
+    "glow_ring.part"
+   ],
+   "note": "About {parts.mass as mass} plus supports, for: {parts}",
+   "inputs": [
+    "material = PETG"
+   ]
+  },
+  {
+   "name": "Slippery tape, about 0.3 mm thick",
+   "note": "PTFE or UHMW. Cut one ring, {slip_ring.xsize as length} across, for the neck to turn on."
+  },
+  {
+   "name": "Stick-on steel wheel weight, 5 g",
+   "count": 14,
+   "note": "19 × 12 × 3 mm each. They keep the base steady."
+  },
+  {
+   "name": "Thin double-sided tape",
+   "note": "For the speaker and regulator."
+  },
+  {
+   "name": "Plastic glue",
+   "note": "For the deck skin."
+  },
+  {
+   "name": "Wires and cables",
+   "note": "Listed in the separate PDF guide."
+  }
+ ],
+ "tools": [
+  "Soldering iron",
+  "Small screwdrivers and hex keys to fit your screws",
+  "Tweezers"
+ ],
+ "before": [
+  {
+   "title": "Print the ten parts",
+   "note": "PETG, 0.2 mm layers. Walls and infill are set for each part.\nSupports: body, neck, head frame, face plate, head shell, and a little for the slot cover.\nNo supports: floor, glow ring, deck skin, switch cap.\nAdd a brim to the slot cover and switch cap."
+  }
+ ],
+ "inputs": [
+  "body.xsize = 128 mm"
+ ],
+ "flexible": [
+  "light_strip",
+  "camera",
+  "switch"
+ ],
+ "steps": [
+  {
+   "title": "Slide the turning servo into the neck",
+   "note": "Leave the servo's horn on. The software has already turned it to the middle.\nServo and horn slide in together from the right.\nTwo M2 × 6 screws at the front, from above.",
+   "moves": [
+    {
+     "add": "pan_horn",
+     "on": "pan_servo",
+     "from": "-z"
+    },
+    {
+     "add": "pan_servo",
+     "on": "neck",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "roof_front_a",
+      "roof_front_b"
+     ],
+     "on": "neck",
+     "from": "+z",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Add the slot cover",
+   "note": "It shares the servo's two rear holes.\nTwo M2 × 8 screws.",
+   "moves": [
+    {
+     "add": "cover",
+     "on": "neck",
+     "from": "+z"
+    },
+    {
+     "add": [
+      "roof_rear_a",
+      "roof_rear_b"
+     ],
+     "on": "cover",
+     "from": "+z",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Fit the tilting servo",
+   "note": "Drop the M3 nut into its pocket first.\nLeave the horn on this servo too.\nFour M2 × 6 screws from the left.",
+   "moves": [
+    {
+     "add": "pivot_nut",
+     "on": "neck",
+     "from": "+x"
+    },
+    {
+     "add": "tilt_horn",
+     "on": "tilt_servo",
+     "from": "+x"
+    },
+    {
+     "add": "tilt_servo",
+     "on": "neck",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "cheek_screw_a",
+      "cheek_screw_b",
+      "cheek_screw_c",
+      "cheek_screw_d"
+     ],
+     "on": "neck",
+     "from": "-x",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Press four inserts into the body",
+   "note": "Turn the body upside down.\nPush each M3 insert in with a hot soldering iron until it sits flush.",
+   "moves": [
+    {
+     "on": "body",
+     "up": "-z"
+    },
+    {
+     "add": "floor_inserts",
+     "on": "body",
+     "from": "-z",
+     "by": "press",
+     "with": "soldering_iron"
+    }
+   ]
+  },
+  {
+   "title": "Lay the tape ring and deck skin",
+   "note": "Stick the slippery tape in the round seat.\nGlue the thin skin on with its notch at the back.",
+   "moves": [
+    {
+     "on": "body",
+     "up": "+z"
+    },
+    {
+     "add": "slip_ring",
+     "on": "body",
+     "from": "+z"
+    },
+    {
+     "add": "skin",
+     "on": "body",
+     "from": "+z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Lower the neck into the body",
+   "note": "Face the neck forward and feed the wires down the slot.\nLower it until the horn sits in its seat.",
+   "moves": [
+    {
+     "add": "neck",
+     "on": "body",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Screw the horn to the body",
+   "note": "From below, through the body into the horn.\nFour M2 × 6 screws.",
+   "moves": [
+    {
+     "on": "body",
+     "up": "-z"
+    },
+    {
+     "add": "horn_screws",
+     "on": "body",
+     "from": "-z",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Fit the privacy switch",
+   "note": "Take the nut off the thread and let it hang on the lever.\nBring the switch straight up from below, pulled 10.5 mm toward the middle. The lever goes through the bracket's open slot, and the nut stays on its outer side.\nPush the switch straight out, then screw the nut on.\nPush the cap onto the lever.",
+   "moves": [
+    {
+     "add": "switch",
+     "on": "body",
+     "from": "-z",
+     "slide": [
+      "4.44 mm",
+      "9.52 mm",
+      0
+     ]
+    },
+    {
+     "add": "cap",
+     "on": "switch",
+     "from": [
+      -0.423,
+      -0.906,
+      0
+     ],
+     "by": "press",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Fit the microphone ring",
+   "note": "Microphones face the holes in the deck.\nThree M2 × 3 screws, just snug.",
+   "moves": [
+    {
+     "add": "mic_ring",
+     "on": "body",
+     "from": "-z"
+    },
+    {
+     "add": "mic_screws",
+     "on": "mic_ring",
+     "from": "-z",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Press the glow ring onto the floor",
+   "note": "The tongue goes in the groove.\nStick the light strip around the inside.",
+   "moves": [
+    {
+     "add": "glow",
+     "on": "floor",
+     "from": "+z",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "light_strip",
+     "on": "floor",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Screw the boards to the floor",
+   "note": "Sound board: four flat M3 × 8 from below, with nuts.\nPower board: four M2.5 × 6.",
+   "moves": [
+    {
+     "add": "mic_board",
+     "on": "floor",
+     "from": "+z"
+    },
+    {
+     "add": "board_nuts",
+     "on": "mic_board",
+     "from": "+z"
+    },
+    {
+     "add": "board_screws",
+     "on": "floor",
+     "from": "-z",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "plug_board",
+     "on": "floor",
+     "from": "+z"
+    },
+    {
+     "add": [
+      "plug_screw_a",
+      "plug_screw_b",
+      "plug_screw_c",
+      "plug_screw_d"
+     ],
+     "on": "plug_board",
+     "from": "+z",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Stick in the rest of the base",
+   "note": "Speaker and regulator on thin double-sided tape.\nWeights: three stacks of four, and two singles on the speaker.\nSix feet underneath.",
+   "moves": [
+    {
+     "add": "speaker",
+     "on": "floor",
+     "from": "+z"
+    },
+    {
+     "add": "regulator",
+     "on": "floor",
+     "from": "+z"
+    },
+    {
+     "add": [
+      "weight_a",
+      "weight_b",
+      "weight_c"
+     ],
+     "on": "floor",
+     "from": "+z"
+    },
+    {
+     "add": [
+      "weight_e",
+      "weight_f"
+     ],
+     "on": "speaker",
+     "from": "+z"
+    },
+    {
+     "add": "feet",
+     "on": "floor",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Hang the head frame on the neck",
+   "note": "Press two M3 inserts into the back of the frame, and the bearing into its left side.\nLower the frame straight down over the neck.",
+   "moves": [
+    {
+     "on": "body",
+     "up": "+z"
+    },
+    {
+     "add": [
+      "shell_insert_a",
+      "shell_insert_b"
+     ],
+     "on": "frame_",
+     "from": "+y",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "bearing",
+     "on": "frame_",
+     "from": "-z",
+     "by": "press",
+     "slide": [
+      "5 mm",
+      0,
+      0
+     ],
+     "with": "hand"
+    },
+    {
+     "add": "frame_",
+     "on": "neck",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Join the tilting joint",
+   "note": "Right side: four M2 × 6 into the horn.\nLeft side: one M3 × 8 through the bearing into the nut.\nThe head should nod freely by hand.",
+   "moves": [
+    {
+     "add": "tilt_screws",
+     "on": "frame_",
+     "from": "+x",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "pivot_screw",
+     "on": "frame_",
+     "from": "-x",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Fit the camera, face and display",
+   "note": "Camera first, then the face plate, then the display from the front.\nFour M4 × 6 screws from behind hold it all.",
+   "moves": [
+    {
+     "add": "camera",
+     "on": "frame_",
+     "from": "-y"
+    },
+    {
+     "add": "camera_board",
+     "on": "frame_",
+     "from": "+y"
+    },
+    {
+     "add": "face",
+     "on": "frame_",
+     "from": "-y"
+    },
+    {
+     "add": [
+      "display",
+      "screen"
+     ],
+     "on": "frame_",
+     "from": "-y"
+    },
+    {
+     "add": "display_screws",
+     "on": "display",
+     "from": "+y",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Fit the computer",
+   "note": "Carrier board from behind, four M2.5 × 6 screws.\nThen the module, the cooler, the USB hub and the buzzer.",
+   "moves": [
+    {
+     "add": "computer_board",
+     "on": "frame_",
+     "from": "+y"
+    },
+    {
+     "add": [
+      "computer_screw_a",
+      "computer_screw_b",
+      "computer_screw_c",
+      "computer_screw_d"
+     ],
+     "on": "computer_board",
+     "from": "+y",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "computer",
+     "on": "computer_board",
+     "from": "+y"
+    },
+    {
+     "add": "cooler",
+     "on": "computer",
+     "from": "+y"
+    },
+    {
+     "add": "buzzer",
+     "on": "frame_",
+     "from": "+y"
+    },
+    {
+     "add": "hub",
+     "on": "frame_",
+     "from": "+x"
+    }
+   ]
+  },
+  {
+   "title": "Wire it up and test it",
+   "note": "Wiring, software and tests are in the separate PDF guide.\nDo them now, while everything is still open.\nUnplug it before you go on.",
+   "show": [
+    "computer_board",
+    "mic_board",
+    "plug_board",
+    "regulator"
+   ]
+  },
+  {
+   "title": "Close the floor",
+   "note": "Check that no wire is pinched.\nFour flat M3 × 10 screws from below.",
+   "moves": [
+    {
+     "on": "body",
+     "up": "-z"
+    },
+    {
+     "add": "floor",
+     "on": "body",
+     "from": "-z"
+    },
+    {
+     "add": "floor_screws",
+     "on": "floor",
+     "from": "-z",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Slide the head shell on",
+   "note": "Straight on from behind.\nTwo M3 × 8 button-head screws.",
+   "moves": [
+    {
+     "on": "body",
+     "up": "+z"
+    },
+    {
+     "add": "shell",
+     "on": "frame_",
+     "from": "+y"
+    },
+    {
+     "add": [
+      "shell_screw_a",
+      "shell_screw_b"
+     ],
+     "on": "shell",
+     "from": "+y",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  }
+ ]
+}

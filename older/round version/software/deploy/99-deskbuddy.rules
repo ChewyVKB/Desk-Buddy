@@ -1,0 +1,10 @@
+# The neck: the computer's own serial pins, or a USB servo adapter (U2D2) when one is plugged in.
+KERNEL=="ttyAMA0", SYMLINK+="buddy-neck", GROUP="dialout", MODE="0660"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6014", SYMLINK+="buddy-neck", OPTIONS+="link_priority=10", GROUP="dialout", MODE="0660"
+# The camera: the XIAO ESP32-S3 shows itself as Espressif's USB webcam.
+SUBSYSTEM=="video4linux", ATTRS{idVendor}=="303a", ATTR{index}=="0", SYMLINK+="buddy-eyes"
+# The reSpeaker XVF3800: where a voice comes from.
+SUBSYSTEM=="usb", ATTR{idVendor}=="2886", ATTR{idProduct}=="001a", GROUP="plugdev", MODE="0660", TAG+="uaccess"
+# The lights, and the lamp of the screen.
+SUBSYSTEM=="spidev", GROUP="spi", MODE="0660"
+SUBSYSTEM=="backlight", ACTION=="add|change", RUN+="/bin/chgrp video /sys/class/backlight/%k/brightness", RUN+="/bin/chmod g+w /sys/class/backlight/%k/brightness"

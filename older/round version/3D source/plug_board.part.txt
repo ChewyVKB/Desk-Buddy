@@ -1,0 +1,21 @@
+partdown 3
+// Coordinates: base frame. Origin on the pan axis at the desk, front is -Y.
+part "USB-C power board" {
+  mass 5 g
+  color "#111315"
+  bought
+  designation "Adafruit HUSB238 USB-C PD board"
+  sketch board_plan on xy(8 mm) { board = turn(rect(24.5 mm, 20.2 mm, center: [46.25 mm, 0], corner: 2 mm) - repeat(circle(d: 2.5 mm), at: grid(center: [46.25 mm, 0], count: [2, 2], step: [19.5 mm, 15.2 mm])), 50 deg) }
+  board = extrude(board_plan, 1.6 mm)
+  sketch usb_plan on place(origin: [51.5 mm * cos(50 deg), 51.5 mm * sin(50 deg), 11.1 mm], z: [cos(50 deg), sin(50 deg), 0], x: [-sin(50 deg), cos(50 deg), 0]) { usb = slot(from: [-2.9 mm, 0], to: [2.9 mm, 0], width: 3.2 mm) }
+  usb = extrude(usb_plan, 7.3 mm)
+  sketch mouth_plan on place(origin: [58.8 mm * cos(50 deg), 58.8 mm * sin(50 deg), 11.1 mm], z: [cos(50 deg), sin(50 deg), 0], x: [-sin(50 deg), cos(50 deg), 0]) { mouth = slot(from: [-2.8 mm, 0], to: [2.8 mm, 0], width: 2.6 mm) - rect(6.4 mm, 0.7 mm) }
+  mouth = cut(mouth_plan, depth: 5 mm)
+  sketch chip_plan on xy(9.5 mm) { block = turn(rect(7 mm, 9 mm, center: [39 mm, 0]), 50 deg) }
+  blocks = extrude(chip_plan, 3.4 mm)
+  frame screw_a = place(origin: [36.5 mm * cos(50 deg) - 7.6 mm * sin(50 deg), 36.5 mm * sin(50 deg) + 7.6 mm * cos(50 deg), 9.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_b = place(origin: [36.5 mm * cos(50 deg) - -7.6 mm * sin(50 deg), 36.5 mm * sin(50 deg) + -7.6 mm * cos(50 deg), 9.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_c = place(origin: [56 mm * cos(50 deg) - 7.6 mm * sin(50 deg), 56 mm * sin(50 deg) + 7.6 mm * cos(50 deg), 9.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_d = place(origin: [56 mm * cos(50 deg) - -7.6 mm * sin(50 deg), 56 mm * sin(50 deg) + -7.6 mm * cos(50 deg), 9.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

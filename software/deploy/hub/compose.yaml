@@ -1,0 +1,63 @@
+# The hub. From this folder:
+#   mkdir -p config/secrets data models && cp ../../config/buddy.example.yaml config/buddy.yaml
+#   docker compose run --rm hub fetch hub
+#   docker compose run --rm hub pair THE-ROBOTS-KEY
+#   docker compose up -d
+#
+# To give the tool servers with passwords a container each, so none can reach another's secrets:
+#   put MAIL_KEY= and CALENDAR_KEY= in .env, each from `openssl rand -hex 24`; set servers.mail.url to
+#   http://mail:8800/mcp and servers.calendar.url to http://calendar:8800/mcp in buddy.yaml; and start with:
+#   docker compose --profile apart up -d
+
+name: deskbuddy
+
+x-buddy: &buddy
+  build: { context: ../.., dockerfile: deploy/hub/Dockerfile }
+  image: deskbuddy
+  restart: unless-stopped
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+
+services:
+  hub:
+    <<: *buddy
+    ports: ["8790:8790"]
+    environment: { MAIL_KEY: "${MAIL_KEY:-}", CALENDAR_KEY: "${CALENDAR_KEY:-}" }
+    volumes:
+      - ./config:/config:ro
+      - ./data:/data
+      - ./models:/models
+    mem_limit: 5g
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1', 8790), 3).close()"]
+      interval: 30s
+      start_period: 60s
+
+  mail:
+    <<: *buddy
+    profiles: [apart]
+    command: [serve, mail]
+    environment: { SERVER_KEY: "${MAIL_KEY:-}" }
+    volumes: ["./config/buddy.yaml:/config/buddy.yaml:ro", "./config/secrets/mail.env:/config/secrets/mail.env:ro",
+              "./data/robot.pub:/data/robot.pub:ro", "mail:/data/servers"]
+
+  calendar:
+    <<: *buddy
+    profiles: [apart]
+    command: [serve, calendar]
+    environment: { SERVER_KEY: "${CALENDAR_KEY:-}" }
+    volumes: ["./config/buddy.yaml:/config/buddy.yaml:ro", "./config/secrets/calendar.env:/config/secrets/calendar.env:ro",
+              "./data/robot.pub:/data/robot.pub:ro", "calendar:/data/servers"]
+
+  # A language model in the house on an AMD card (needs Linux with the amdgpu driver). On Windows, install Ollama itself.
+  ollama:
+    profiles: [llm]
+    image: ollama/ollama:rocm
+    restart: unless-stopped
+    devices: ["/dev/kfd", "/dev/dri"]
+    ports: ["11434:11434"]
+    volumes: ["ollama:/root/.ollama"]
+
+volumes: { mail: {}, calendar: {}, ollama: {} }

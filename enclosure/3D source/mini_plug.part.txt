@@ -1,0 +1,14 @@
+partdown 3
+// Coordinates: head frame. Origin on the tilt axis, front is -Y.
+part "Picture plug at the computer" {
+  mass 3 g
+  color "#16321f"
+  bought
+  designation "Waveshare MINI HDMI Adapter Vertical, SKU 22623, with 0.2 m ribbon SKU 14721"
+  // rough: only what stands outside the socket. The ribbon is not drawn
+  sketch board_plan on xz(-37 mm) { board = rect(16 mm, 17.5 mm, center: [-28.7 mm, 20.55 mm], corner: 1 mm) }
+  board = extrude(board_plan, 1.6 mm)
+  sketch plug_plan on xz(-35.5 mm) { plug = rect(3.4 mm, 11.4 mm, center: [-34.9 mm, 20.55 mm]) }
+  plug = extrude(plug_plan, 4.1 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

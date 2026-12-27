@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=Desk Buddy's face
+Exec=@DESKBUDDY@ screen
+X-GNOME-Autostart-enabled=true

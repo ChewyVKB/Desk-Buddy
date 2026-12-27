@@ -1,0 +1,12 @@
+# On the machine with Claude Code and Codex: ~/.config/systemd/user/deskbuddy-bridge.service
+[Unit]
+Description=Desk Buddy's bridge to coding agents
+
+[Service]
+EnvironmentFile=%h/.config/deskbuddy/secrets/agents.env
+ExecStart=%h/.local/bin/deskbuddy bridge
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

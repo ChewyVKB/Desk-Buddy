@@ -1,0 +1,28 @@
+partdown 3
+// Coordinates: base frame at pan 0, as the neck. A curved lid that turns with the neck and hides the opening behind it.
+part "Slot cover" {
+  material "PETG"
+  color "#2b2d30"
+  made by print(walls: 4, infill: 100)
+  param reach = 70 deg in 66..71 deg "How far it reaches up behind the head"
+  let cy = -12 mm
+  let cz = 76.2 mm
+  let on_arc = formula(q, a, is: [cy + q * sin(a), cz - q * cos(a)])
+  // roof tab, then an arc about the tilt axis, so the gap to the head stays the same at every tilt
+  sketch side_plan on yz(-20.5 mm) {
+    arc_band = path(on_arc(42.2 mm, 40 deg), arc(on_arc(42.2 mm, reach), center: [cy, cz], way: ccw), line(on_arc(40.6 mm, reach)), arc(on_arc(40.6 mm, 42 deg), center: [cy, cz], way: cw))
+    tab = polygon([[5 mm, 45.4 mm], [12.7 mm, 45.4 mm], [12.7 mm, 43.9 mm], [15.6 mm, 43.9 mm], [16.2 mm, 45.6 mm], [15.6 mm, 47 mm], [5 mm, 47 mm]])
+    band = arc_band + tab
+  }
+  band = extrude(side_plan, 45.1 mm)
+  // beside the cheek only the arc stays, and the wires pass through a gap in it
+  sketch clear_plan on xy(60 mm) { cheek_room = rect(12 mm, 20 mm, center: [-15.2 mm, 2.8 mm])
+    wires = rect(7.2 mm, 14 mm, center: [-13 mm, 14.5 mm], corner: 2 mm) }
+  clear = cut(clear_plan, depth: 30 mm)
+  sketch hole_plan on xy(60 mm) { holes = circle(d: 2.4 mm, center: [-7.5 mm, 8 mm]) + circle(d: 2.4 mm, center: [22.5 mm, 8 mm]) }
+  holes = cut(hole_plan, depth: 20 mm)
+  frame roof_screw_a = place(origin: [-7.5 mm, 8 mm, 47 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame roof_screw_b = place(origin: [22.5 mm, 8 mm, 47 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [24.6 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

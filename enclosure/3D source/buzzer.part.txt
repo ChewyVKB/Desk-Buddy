@@ -1,0 +1,12 @@
+partdown 3
+// Coordinates: head frame. Origin on the tilt axis, front is -Y.
+part "Buzzer" {
+  mass 2 g
+  color "#17181a"
+  bought
+  designation "Adafruit 160 piezo buzzer"
+  sketch can_plan on xz(12 mm) { can = circle(d: 12 mm, center: [35 mm, -31 mm]) }
+  can = extrude(can_plan, 8.5 mm, down: true)
+  sound_hole = hole(can.back, at: [[35 mm, -3.5 mm, -31 mm]], d: 2 mm, depth: 2 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

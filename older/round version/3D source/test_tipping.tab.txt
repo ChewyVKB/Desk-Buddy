@@ -1,0 +1,762 @@
+{
+ "title": "Test tipping",
+ "about": "Press, push or tug it. Weight, feet and motors are simulated. The eyes and lights are illustrated.",
+ "show": "world",
+ "format": "4.160",
+ "physics": 8,
+ "result": "simulated",
+ "place": "desk",
+ "scaleProp": false,
+ "design": {
+  "friction": 0.6
+ },
+ "let": {
+  "grip_": "0.6",
+  "weight": "all.mass * gravity",
+  "slides": "grip_ * weight",
+  "back_edge": "feet.ymax - 0.3 mm - all.y",
+  "front_edge": "all.y - feet.ymin - 0.3 mm"
+ },
+ "props": {
+  "eye_l": {
+   "on": "screen",
+   "at": [
+    "-17 mm",
+    "-24.9 mm",
+    "2 mm"
+   ],
+   "ghost": true,
+   "shapes": [
+    {
+     "prism": [
+      [
+       "7.75 mm",
+       "4.50 mm"
+      ],
+      [
+       "7.62 mm",
+       "5.87 mm"
+      ],
+      [
+       "7.22 mm",
+       "7.18 mm"
+      ],
+      [
+       "6.57 mm",
+       "8.39 mm"
+      ],
+      [
+       "5.70 mm",
+       "9.45 mm"
+      ],
+      [
+       "4.64 mm",
+       "10.32 mm"
+      ],
+      [
+       "3.43 mm",
+       "10.97 mm"
+      ],
+      [
+       "2.12 mm",
+       "11.37 mm"
+      ],
+      [
+       "0.75 mm",
+       "11.50 mm"
+      ],
+      [
+       "-0.75 mm",
+       "11.50 mm"
+      ],
+      [
+       "-2.12 mm",
+       "11.37 mm"
+      ],
+      [
+       "-3.43 mm",
+       "10.97 mm"
+      ],
+      [
+       "-4.64 mm",
+       "10.32 mm"
+      ],
+      [
+       "-5.70 mm",
+       "9.45 mm"
+      ],
+      [
+       "-6.57 mm",
+       "8.39 mm"
+      ],
+      [
+       "-7.22 mm",
+       "7.18 mm"
+      ],
+      [
+       "-7.62 mm",
+       "5.87 mm"
+      ],
+      [
+       "-7.75 mm",
+       "4.50 mm"
+      ],
+      [
+       "-7.75 mm",
+       "-4.50 mm"
+      ],
+      [
+       "-7.62 mm",
+       "-5.87 mm"
+      ],
+      [
+       "-7.22 mm",
+       "-7.18 mm"
+      ],
+      [
+       "-6.57 mm",
+       "-8.39 mm"
+      ],
+      [
+       "-5.70 mm",
+       "-9.45 mm"
+      ],
+      [
+       "-4.64 mm",
+       "-10.32 mm"
+      ],
+      [
+       "-3.43 mm",
+       "-10.97 mm"
+      ],
+      [
+       "-2.12 mm",
+       "-11.37 mm"
+      ],
+      [
+       "-0.75 mm",
+       "-11.50 mm"
+      ],
+      [
+       "0.75 mm",
+       "-11.50 mm"
+      ],
+      [
+       "2.12 mm",
+       "-11.37 mm"
+      ],
+      [
+       "3.43 mm",
+       "-10.97 mm"
+      ],
+      [
+       "4.64 mm",
+       "-10.32 mm"
+      ],
+      [
+       "5.70 mm",
+       "-9.45 mm"
+      ],
+      [
+       "6.57 mm",
+       "-8.39 mm"
+      ],
+      [
+       "7.22 mm",
+       "-7.18 mm"
+      ],
+      [
+       "7.62 mm",
+       "-5.87 mm"
+      ],
+      [
+       "7.75 mm",
+       "-4.50 mm"
+      ]
+     ],
+     "width": "0.5 mm",
+     "finish": "glow",
+     "color": "#fff3e2"
+    }
+   ]
+  },
+  "eye_r": {
+   "on": "screen",
+   "at": [
+    "17 mm",
+    "-24.9 mm",
+    "2 mm"
+   ],
+   "ghost": true,
+   "shapes": [
+    {
+     "prism": [
+      [
+       "7.75 mm",
+       "4.50 mm"
+      ],
+      [
+       "7.62 mm",
+       "5.87 mm"
+      ],
+      [
+       "7.22 mm",
+       "7.18 mm"
+      ],
+      [
+       "6.57 mm",
+       "8.39 mm"
+      ],
+      [
+       "5.70 mm",
+       "9.45 mm"
+      ],
+      [
+       "4.64 mm",
+       "10.32 mm"
+      ],
+      [
+       "3.43 mm",
+       "10.97 mm"
+      ],
+      [
+       "2.12 mm",
+       "11.37 mm"
+      ],
+      [
+       "0.75 mm",
+       "11.50 mm"
+      ],
+      [
+       "-0.75 mm",
+       "11.50 mm"
+      ],
+      [
+       "-2.12 mm",
+       "11.37 mm"
+      ],
+      [
+       "-3.43 mm",
+       "10.97 mm"
+      ],
+      [
+       "-4.64 mm",
+       "10.32 mm"
+      ],
+      [
+       "-5.70 mm",
+       "9.45 mm"
+      ],
+      [
+       "-6.57 mm",
+       "8.39 mm"
+      ],
+      [
+       "-7.22 mm",
+       "7.18 mm"
+      ],
+      [
+       "-7.62 mm",
+       "5.87 mm"
+      ],
+      [
+       "-7.75 mm",
+       "4.50 mm"
+      ],
+      [
+       "-7.75 mm",
+       "-4.50 mm"
+      ],
+      [
+       "-7.62 mm",
+       "-5.87 mm"
+      ],
+      [
+       "-7.22 mm",
+       "-7.18 mm"
+      ],
+      [
+       "-6.57 mm",
+       "-8.39 mm"
+      ],
+      [
+       "-5.70 mm",
+       "-9.45 mm"
+      ],
+      [
+       "-4.64 mm",
+       "-10.32 mm"
+      ],
+      [
+       "-3.43 mm",
+       "-10.97 mm"
+      ],
+      [
+       "-2.12 mm",
+       "-11.37 mm"
+      ],
+      [
+       "-0.75 mm",
+       "-11.50 mm"
+      ],
+      [
+       "0.75 mm",
+       "-11.50 mm"
+      ],
+      [
+       "2.12 mm",
+       "-11.37 mm"
+      ],
+      [
+       "3.43 mm",
+       "-10.97 mm"
+      ],
+      [
+       "4.64 mm",
+       "-10.32 mm"
+      ],
+      [
+       "5.70 mm",
+       "-9.45 mm"
+      ],
+      [
+       "6.57 mm",
+       "-8.39 mm"
+      ],
+      [
+       "7.22 mm",
+       "-7.18 mm"
+      ],
+      [
+       "7.62 mm",
+       "-5.87 mm"
+      ],
+      [
+       "7.75 mm",
+       "-4.50 mm"
+      ]
+     ],
+     "width": "0.5 mm",
+     "finish": "glow",
+     "color": "#fff3e2"
+    }
+   ]
+  },
+  "mug": {
+   "model": "mug",
+   "at": [
+    "-215 mm",
+    "30 mm",
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    "35 deg"
+   ],
+   "color": "#d8cfc2"
+  },
+  "books": {
+   "model": "book_stack",
+   "at": [
+    "-265 mm",
+    "205 mm",
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    "-12 deg"
+   ]
+  },
+  "plant": {
+   "model": "desk_plant",
+   "at": [
+    "-255 mm",
+    "205 mm",
+    "100 mm"
+   ]
+  }
+ },
+ "grips": {
+  "screen": {
+   "kind": "finger",
+   "at": [
+    0,
+    "-24.5 mm",
+    0
+   ],
+   "from": [
+    0,
+    -1,
+    0
+   ]
+  },
+  "shell": {
+   "kind": "finger",
+   "at": [
+    0,
+    "63.5 mm",
+    0
+   ],
+   "from": [
+    0,
+    1,
+    0
+   ]
+  }
+ },
+ "electronics": {
+  "loop": {
+   "blink": "max(mod(time + 1 s, 4.3 s) < 0.2 s, mod(time + 2 s, 6.9 s) < 0.2 s)"
+  },
+  "outputs": [
+   {
+    "motor": "pan",
+    "to": "0 deg",
+    "speed": "130 deg/s",
+    "most": "0.3 N·m"
+   },
+   {
+    "motor": "tilt",
+    "to": "0 deg",
+    "speed": "130 deg/s",
+    "most": "0.3 N·m"
+   },
+   {
+    "change": "eye_l",
+    "glow": 1,
+    "color": "#fff3e2",
+    "scale": [
+     1,
+     1,
+     "if(blink, 0.12, 1)"
+    ]
+   },
+   {
+    "change": "eye_r",
+    "glow": 1,
+    "color": "#fff3e2",
+    "scale": [
+     1,
+     1,
+     "if(blink, 0.12, 1)"
+    ]
+   },
+   {
+    "change": "glow",
+    "glow": 0.9,
+    "color": "#ffd9a0"
+   }
+  ]
+ },
+ "camera": {
+  "from": [
+   "58 deg",
+   "9 deg"
+  ],
+  "at": [
+   "0 mm",
+   "-5 mm",
+   "80 mm"
+  ],
+  "span": "480 mm"
+ },
+ "scenes": [
+  {
+   "title": "Press the screen",
+   "duration": "4 s",
+   "expect": [
+    "design stays upright"
+   ],
+   "inputs": [
+    "body.xsize <= 135 mm"
+   ],
+   "sliders": [
+    {
+     "name": "Press",
+     "id": "press",
+     "range": [
+      0,
+      "600 g"
+     ],
+     "value": "300 g",
+     "step": "10 g",
+     "shownAs": "mass (g)"
+    },
+    {
+     "name": "Height",
+     "id": "h",
+     "range": [
+      "45 mm",
+      "127 mm"
+     ],
+     "value": "127 mm",
+     "step": "1 mm",
+     "shownAs": "length (mm)",
+     "at": [
+      "screen",
+      0,
+      "-24.5 mm",
+      "h - 83.5 mm"
+     ]
+    }
+   ],
+   "readouts": [
+    {
+     "name": "Tips over at",
+     "text": "{(weight * back_edge / h) / gravity as mass (g)}"
+    },
+    {
+     "name": "Slides at",
+     "text": "{slides / gravity as mass (g)}"
+    }
+   ],
+   "steps": [
+    {
+     "t": 0,
+     "for": "3 s",
+     "ramp": "1.5 s",
+     "push": [
+      "screen",
+      0,
+      "-24.5 mm",
+      "h - 83.5 mm"
+     ],
+     "force": [
+      0,
+      "press * gravity",
+      0
+     ],
+     "button": "Press",
+     "restarts": true
+    }
+   ]
+  },
+  {
+   "title": "Push from behind",
+   "duration": "4 s",
+   "expect": [
+    "design tips"
+   ],
+   "inputs": [
+    "body.xsize <= 135 mm"
+   ],
+   "camera": {
+    "from": [
+     "122 deg",
+     "9 deg"
+    ]
+   },
+   "sliders": [
+    {
+     "name": "Push",
+     "id": "shove",
+     "range": [
+      0,
+      "600 g"
+     ],
+     "value": "250 g",
+     "step": "10 g",
+     "shownAs": "mass (g)"
+    },
+    {
+     "name": "Height",
+     "id": "hb",
+     "range": [
+      "60 mm",
+      "145 mm"
+     ],
+     "value": "135 mm",
+     "step": "1 mm",
+     "shownAs": "length (mm)",
+     "at": [
+      "shell",
+      0,
+      "63.5 mm * sqrt(1 - ((hb - 83.5 mm) / 68.3 mm)^2)",
+      "hb - 83.5 mm"
+     ]
+    }
+   ],
+   "readouts": [
+    {
+     "name": "Tips over at",
+     "text": "{(weight * front_edge / hb) / gravity as mass (g)}"
+    },
+    {
+     "name": "Slides at",
+     "text": "{slides / gravity as mass (g)}"
+    }
+   ],
+   "steps": [
+    {
+     "t": 0,
+     "for": "3 s",
+     "ramp": "1.5 s",
+     "push": [
+      "shell",
+      0,
+      "63.5 mm * sqrt(1 - ((hb - 83.5 mm) / 68.3 mm)^2)",
+      "hb - 83.5 mm"
+     ],
+     "force": [
+      0,
+      "0 N - shove * gravity",
+      0
+     ],
+     "button": "Push",
+     "restarts": true
+    }
+   ]
+  },
+  {
+   "title": "Tug the cable",
+   "props": {
+    "cable": {
+     "on": "body",
+     "at": [
+      "66 mm * cos(50 deg)",
+      "66 mm * sin(50 deg)",
+      "11.2 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "50 deg"
+     ],
+     "ghost": true,
+     "shapes": [
+      {
+       "box": [
+        "22 mm",
+        "11 mm",
+        "6.5 mm"
+       ],
+       "round": "3 mm",
+       "at": [
+        "9 mm",
+        0,
+        0
+       ],
+       "color": "#e9e6df",
+       "material": "PVC"
+      },
+      {
+       "tube": [
+        [
+         "18 mm",
+         0,
+         0
+        ],
+        [
+         "45 mm",
+         0,
+         0
+        ],
+        [
+         "80 mm",
+         "2 mm",
+         "-6 mm"
+        ],
+        [
+         "125 mm",
+         "14 mm",
+         "-9 mm"
+        ],
+        [
+         "185 mm",
+         "52 mm",
+         "-9 mm"
+        ],
+        [
+         "260 mm",
+         "84 mm",
+         "-9 mm"
+        ],
+        [
+         "420 mm",
+         "120 mm",
+         "-9 mm"
+        ],
+        [
+         "700 mm",
+         "150 mm",
+         "-9 mm"
+        ]
+       ],
+       "d": "3.6 mm",
+       "color": "#e9e6df",
+       "material": "PVC"
+      }
+     ]
+    },
+    "mug": {
+     "at": [
+      "-215 mm",
+      "-30 mm",
+      0
+     ]
+    }
+   },
+   "duration": "4 s",
+   "expect": [
+    "design stays upright"
+   ],
+   "inputs": [
+    "body.xsize <= 135 mm"
+   ],
+   "camera": {
+    "from": [
+     "40 deg",
+     "16 deg"
+    ],
+    "at": [
+     "60 mm",
+     "40 mm",
+     "60 mm"
+    ],
+    "span": "620 mm"
+   },
+   "sliders": [
+    {
+     "name": "Tug",
+     "id": "tug",
+     "range": [
+      0,
+      "800 g"
+     ],
+     "value": "600 g",
+     "step": "10 g",
+     "shownAs": "mass (g)"
+    }
+   ],
+   "readouts": [
+    {
+     "name": "Slides at",
+     "text": "{slides / gravity as mass (g)}"
+    }
+   ],
+   "steps": [
+    {
+     "t": 0,
+     "for": "3 s",
+     "ramp": "1.5 s",
+     "push": [
+      "body",
+      "70 mm * cos(50 deg)",
+      "70 mm * sin(50 deg)",
+      "11.2 mm"
+     ],
+     "force": [
+      "tug * gravity * cos(50 deg)",
+      "tug * gravity * sin(50 deg)",
+      0
+     ],
+     "hand": false,
+     "button": "Tug",
+     "restarts": true
+    }
+   ]
+  }
+ ]
+}

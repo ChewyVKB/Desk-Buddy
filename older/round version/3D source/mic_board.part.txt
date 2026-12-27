@@ -1,0 +1,28 @@
+partdown 3
+// Coordinates: base frame. Origin on the pan axis at the desk, front is -Y.
+part "Microphone sound board" {
+  mass 35 g
+  color "#0f1a2a"
+  bought
+  designation "Seeed reSpeaker Flex main board"
+  // rough: heights of the parts read from photos
+  sketch board_plan on xy(4.6 mm) { board = rect(52.2 mm, 70.5 mm, center: [-16.9 mm, 0], corner: 2 mm) }
+  board = extrude(board_plan, 1.2 mm)
+  screw_holes = hole(board.top, at: grid(center: [-16.9 mm, 0], count: [2, 2], step: [44.2 mm, 62.5 mm]), d: 3.3 mm)
+  sketch power_plan on xy(5.7 mm) { terminal = rect(8 mm, 8 mm, center: [-39 mm, 19 mm]) }
+  power = extrude(power_plan, 10.3 mm)
+  sketch jst_plan on xy(5.7 mm) { jst = rect(5 mm, 6 mm, center: [-40.5 mm, -21 mm]) }
+  jst = extrude(jst_plan, 7.1 mm)
+  sketch flex_plan on xy(5.7 mm) { fpc = rect(6 mm, 19 mm, center: [-40 mm, 0.5 mm]) }
+  flex_socket = extrude(flex_plan, 2.6 mm)
+  sketch cap_plan on xy(5.7 mm) { caps = circle(d: 6.3 mm, center: [-29 mm, -25 mm]) + circle(d: 6.3 mm, center: [-29 mm, -12 mm]) }
+  caps = extrude(cap_plan, 7.8 mm)
+  sketch coil_plan on xy(5.7 mm) { coil = rect(8 mm, 6 mm, center: [-31 mm, 32 mm]) }
+  coil = extrude(coil_plan, 4.1 mm)
+  sketch usb_plan on xy(5.7 mm) { usb = rect(7.2 mm, 13 mm, center: [5.6 mm, -20.5 mm]) + rect(14 mm, 7 mm, center: [4 mm, 23.5 mm]) }
+  plugs = extrude(usb_plan, 6.1 mm)
+  sketch chip_plan on xy(5.7 mm) { chips = rect(8 mm, 8 mm, center: [-14 mm, 4 mm]) + rect(6 mm, 6 mm, center: [-16 mm, -16 mm]) + rect(6 mm, 9 mm, center: [7 mm, -0.5 mm]) }
+  chips = extrude(chip_plan, 1.8 mm)
+  frame nuts = axis(screw_holes, at: board.top)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

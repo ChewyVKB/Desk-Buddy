@@ -1,0 +1,21 @@
+partdown 3
+// Coordinates: head frame. Origin on the tilt axis, front is -Y.
+part "Round touch display" {
+  mass 200 g
+  color "#0b0c0e"
+  bought
+  designation "Waveshare 3.4-DSI-TOUCH-C"
+  // rough: outline, screw places and depth from the maker's drawing, the mass is a guess
+  sketch glass_plan on xz(16 mm) { disc = circle(r: 57.5 mm) }
+  disc = extrude(glass_plan, 8.5 mm)
+  edge = fillet(edges(disc.front, disc.sides), 0.4 mm)
+  sketch lit_plan on disc.front { lit = circle(d: 87.8 mm) }
+  lit = cut(lit_plan, depth: 0.3 mm)
+  sketch socket_plan on disc.back { recess = rect(21 mm, 38 mm, center: [32.5 mm, -1 mm], corner: 1 mm) }
+  socket_recess = cut(socket_plan, depth: 2 mm)
+  sketch standoff_plan on xz(16.5 mm) { posts = repeat(circle(d: 5 mm) - circle(d: 2.2 mm), at: [[-35 mm, 24.5 mm], [-35 mm, -24.5 mm], [23 mm, 24.5 mm], [23 mm, -24.5 mm]]) }
+  standoffs = extrude(standoff_plan, 3.4 mm, down: true)
+  m4 = hole(disc.back, at: grid(center: [0, 0], count: [2, 2], step: [75 mm, 75 mm]), thread: "M4", depth: 4 mm)
+  frame m4_screws = axis(m4, at: disc.back)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

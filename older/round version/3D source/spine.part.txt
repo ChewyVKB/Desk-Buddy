@@ -1,0 +1,82 @@
+partdown 3
+// Coordinates: head frame. Origin on the tilt axis, front is -Y.
+part "Head frame" {
+  material "PETG"
+  color "#2b2d30"
+  made by print(walls: 4, infill: 40)
+  param post_x = 24 mm in 23.5..24.5 mm "Computer screws, half spacing sideways"
+  param post_z = 16.5 mm in 16..17 mm "Computer screws, half spacing upward"
+  param pile_z = 17 mm in 16.5..17.5 mm "Middle of the computer above the tilt axis"
+  let wedge = formula(a, b, s, is: polygon([[0, 0], [100 mm * sin(a), s * 100 mm * cos(a)], [100 mm * sin(b), s * 100 mm * cos(b)]]))
+  // plate behind the display
+  sketch plate_plan on xz(13 mm) {
+    rim = circle(r: 56.5 mm) - circle(r: 46 mm) - rect(45 mm, 30 mm, center: [5 mm, -55 mm])
+    crown = rect(57 mm, 31 mm, center: [0, 31.5 mm], corner: 3 mm)
+    bar_l = rect(5.5 mm, 68 mm, center: [-18.75 mm, -12 mm])
+    bar_r = rect(5.5 mm, 63 mm, center: [17.25 mm, -9.5 mm])
+    foot_r = rect(22 mm, 7 mm, center: [25.5 mm, -37.5 mm])
+    shelf_r = rect(32 mm, 34 mm, center: [32 mm, 0]) & circle(r: 50 mm)
+    plate = rim + crown + bar_l + bar_r + foot_r + shelf_r
+  }
+  plate = extrude(plate_plan, 3 mm)
+  // finger behind the camera
+  sketch finger_plan on xz(13 mm) { finger = rect(13 mm, 20 mm, center: [0, 54.6 mm], corner: 2 mm) }
+  finger = extrude(finger_plan, 2.4 mm)
+  // two side walls that carry the tilt axis, with the neck between them
+  let wall_side = formula(is: polygon([[-14 mm, 36 mm], [15 mm, 36 mm], [15 mm, -5 mm], [8 mm, -9 mm], [0, -9.5 mm], [-14 mm, -30 mm]], corner: [0, 4 mm, 3 mm, 6 mm, 6 mm, 0]))
+  sketch wall_l_plan on yz(-21.2 mm) { wall = wall_side() }
+  wall_l = extrude(wall_l_plan, 5.2 mm)
+  sketch wall_r_plan on yz(14.5 mm) { wall = wall_side() }
+  wall_r = extrude(wall_r_plan, 3.5 mm)
+  // cross shelf, which ties the two walls
+  sketch shelf_plan on xy(17 mm) { shelf = rect(32 mm, 28 mm, center: [-0.75 mm, 0.5 mm]) }
+  shelf = extrude(shelf_plan, 2.4 mm)
+  // posts for the computer board
+  sketch top_post_plan on xz(13.5 mm) {
+    post = circle(r: 3.4 mm, center: [post_x, pile_z + post_z]) + rect(6 mm, 2.4 mm, center: [20 mm, pile_z + post_z])
+    posts = post + mirror(post, across: y)
+  }
+  top_posts = extrude(top_post_plan, 34.5 mm, down: true)
+  sketch low_post_plan on xy(pile_z - post_z - 3.4 mm) {
+    r = polygon([[17 mm, 8.6 mm], [27.4 mm, 19 mm], [27.4 mm, 21 mm], [21 mm, 21 mm], [18 mm, 15 mm], [17 mm, 15 mm]])
+    l = polygon([[-18 mm, 9 mm], [-27.4 mm, 18.4 mm], [-27.4 mm, 21 mm], [-21.2 mm, 21 mm], [-21.2 mm, 15 mm], [-18 mm, 15 mm]])
+  }
+  low_posts = extrude(low_post_plan, 6.8 mm)
+  sketch m25_plan on xz(-15.5 mm) { holes = repeat(circle(d: 2.1 mm), at: grid(center: [0, pile_z], count: [2, 2], step: [2 * post_x, 2 * post_z])) }
+  m25_holes = cut(m25_plan, depth: 6 mm)
+  // two arms that hold the shell from behind
+  sketch wing_plan on xy(11 mm) {
+    r = polygon([[17 mm, 4 mm], [37.2 mm, 24.2 mm], [37.2 mm, 45 mm], [29.3 mm, 45 mm], [29.3 mm, 20.4 mm], [17 mm, 12 mm]])
+    both_sides = r + mirror(r, across: y)
+  }
+  wings = extrude(wing_plan, 8 mm)
+  sketch insert_plan on xz(-37 mm) { holes = circle(d: 4 mm, center: [33.5 mm, 15 mm]) + circle(d: 4 mm, center: [-33.5 mm, 15 mm]) }
+  inserts = cut(insert_plan, depth: 9 mm)
+  // seat for the ball bearing on the left, open toward the neck
+  sketch bearing_plan on yz(-16 mm) { seat = circle(d: 10.1 mm) }
+  bearing_seat = cut(bearing_plan, depth: 4 mm)
+  sketch bearing_out on yz(-16 mm) { hole = circle(d: 7 mm) }
+  bearing_hole = cut(bearing_out, depth: 6 mm)
+  // servo horn on the right
+  sketch horn_plan on yz(18 mm) { holes = repeat(circle(d: 2.2 mm), at: ring(center: [0, 0], d: 12 mm, count: 4, start: 45 deg)) + circle(d: 6 mm) }
+  horn_holes = cut(horn_plan, depth: 5 mm)
+  // openings: display screws, display standoffs, seats for the ears of the face plate
+  m4_holes = hole(plate.back, at: [[37.5 mm, -13 mm, 37.5 mm], [-37.5 mm, -13 mm, 37.5 mm], [37.5 mm, -13 mm, -37.5 mm], [-37.5 mm, -13 mm, -37.5 mm]], d: 4.4 mm)
+  sketch standoff_plan on xz(16.5 mm) { hole = circle(d: 7.5 mm, center: [23 mm, 24.5 mm]) + circle(d: 7.5 mm, center: [23 mm, -24.5 mm]) + circle(d: 7.5 mm, center: [-35 mm, 24.5 mm]) + circle(d: 7.5 mm, center: [-35 mm, -24.5 mm]) }
+  standoff_holes = cut(standoff_plan, depth: 5 mm)
+  sketch ear_plan on xz(16 mm) { ears = (circle(r: 60 mm) - circle(r: 47 mm)) & (wedge(25 deg, 53 deg, -1) + wedge(-25 deg, -53 deg, -1) + wedge(31 deg, 53 deg, 1) + wedge(-31 deg, -53 deg, 1)) }
+  ear_seats = cut(ear_plan, depth: 1.25 mm)
+  // cable windows
+  sketch cable_plan on yz { window = slot(from: [-3 mm, 26.5 mm], to: [7 mm, 26.5 mm], width: 9 mm) }
+  cable_windows = cut(cable_plan)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame tilt = place(origin: [0, 0, 0], z: [-1, 0, 0], x: [0, 0, 1])
+  frame m4_screws = axis(m4_holes, at: plate.back)
+  frame bearing_place = place(origin: [-20 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame pivot_screw = place(origin: [-20 mm, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  frame insert_r = place(origin: [33.5 mm, 45 mm, 15 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame insert_l = place(origin: [-33.5 mm, 45 mm, 15 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame horn_place = place(origin: [11.5 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame horn_screw_seats = spin(place(origin: [18 mm, 6 mm * cos(45 deg), 6 mm * sin(45 deg)], z: [1, 0, 0], x: [0, 1, 0]), count: 4, about: x)
+  frame print_bed = place(origin: [0, -16 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

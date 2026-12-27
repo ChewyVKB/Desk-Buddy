@@ -1,0 +1,92 @@
+# Desk Buddy's settings. The same file works on the robot and on the hub.
+# Copy it to ~/.config/deskbuddy/buddy.yaml. A misspelled name is an error, so nothing is silently ignored.
+# Passwords and keys never go here: they live in secrets/, one small file per service.
+
+you:
+  name: friend
+  timezone: America/Chicago
+  latitude: 41.88
+  longitude: -87.63
+  place: Chicago
+  units: imperial            # or metric
+  french_level: A1           # A0, A1, A2, B1, B2, C1
+  about: ""                  # a few words it should always know about you
+
+hub:
+  # `deskbuddy pair` fills in the address on the robot. With no address the robot runs everything itself.
+  host: 0.0.0.0              # the hub's side: listen on the home network
+  names: [buddy-hub.local]   # names and addresses in its certificate; add its IP address, like 192.168.1.20
+  failover_seconds: 4
+
+robot:
+  voice_may_approve: true    # false: every approval needs a finger on the screen, even an email
+  screen: { brightness: 0.85, night: 0.25, asleep: 0.03 }
+  audio:
+    input_device: reSpeaker  # part of the device's name
+    output_device: reSpeaker
+    echo_cancelled: true     # the XVF3800 removes the robot's own voice
+    volume: 0.8
+  neck:
+    port: /dev/buddy-neck
+    echo: true               # false with a USB servo adapter such as the U2D2
+    max_speed: 140           # degrees per second
+  eyes:
+    camera: /dev/buddy-eyes
+    follow: speaker          # speaker, anyone or off
+    recognise_people: false  # true lets it greet people it was taught, with `deskbuddy learn NAME`
+  ring: { leds: 56, brightness: 0.35 }
+
+brain:
+  default: claude            # any name below
+  fallbacks: [home]          # tried in order when the one above can't answer
+  claude:
+    model: claude-opus-5-6
+    daily_budget_usd: 3.0    # then it moves on to the fallbacks
+  others:
+    # Anything that speaks the OpenAI protocol: Ollama, LM Studio, llama.cpp, vLLM, OpenAI.
+    home:
+      base_url: http://192.168.1.50:11434/v1
+      model: qwen3:14b       # whatever that server has; it must support tools
+      local: true            # runs in the house, so it still works when the internet is away
+      tools: true
+      vision: false
+
+speech:
+  wake_phrases: [hey buddy]
+  wake_sensitivity: 0.5      # higher hears more, and is fooled more
+  # server: http://192.168.1.50:8000/v1   # another OpenAI-compatible speech server, instead of the hub's
+
+study:
+  homework_style: guide      # guide asks questions back; answer just answers
+  pop_quizzes: false
+  new_cards_per_day: 15
+
+quiet: { start: "22:30", end: "07:30" }
+
+servers:
+  calendar:
+    enabled: false           # then run: deskbuddy google
+    feeds: {}                # read-only calendars, like { school: SCHOOL_LINK }
+  mail:
+    enabled: false
+    address: ""              # you@gmail.com, with an app password in secrets/mail.env
+    important_senders: []
+  messages: { enabled: false, homeserver: "" }   # Matrix
+  shopping:
+    domain: www.amazon.com
+    per_order_usd: 60
+    per_day_usd: 100
+    per_month_usd: 250
+  media: { jellyfin_url: "", searxng_url: "" }
+
+# Any other MCP server. Tools that aren't in `allow` need a finger on the screen every time.
+mcp: {}
+#  house:
+#    url: http://192.168.1.30:8123/api/mcp
+#    token: HOUSE_TOKEN      # the NAME of a line in secrets/mcp.env
+#    allow: [GetLiveContext]
+
+# The machine that runs `deskbuddy bridge`, with Claude Code and Codex on it.
+agents: { url: "" }          # http://192.168.1.50:8799
+
+memory: { embeddings_url: "", embeddings_model: "", notes_folder: "" }

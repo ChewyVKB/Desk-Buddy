@@ -1,0 +1,772 @@
+{
+ "title": "Build it",
+ "about": "Print it and put it together. Wiring, software and tests are in a separate PDF guide.",
+ "show": "build",
+ "format": "4.160",
+ "made": {
+  "screen.part": "none",
+  "slip_ring.part": "none",
+  "ballast.part": "none"
+ },
+ "buy": [
+  {
+   "name": "{material} filament, warm white",
+   "parts": [
+    "base_body.part",
+    "shell.part",
+    "switch_cap.part"
+   ],
+   "note": "About {parts.mass as mass} plus supports, for: {parts}",
+   "inputs": [
+    "material = PETG"
+   ]
+  },
+  {
+   "name": "{material} filament, dark gray",
+   "parts": [
+    "floor.part",
+    "port_lid.part",
+    "deck_skin.part",
+    "neck.part",
+    "tongue.part",
+    "yoke.part",
+    "spine.part",
+    "cooler_clip.part"
+   ],
+   "note": "About {parts.mass as mass} plus supports, for: {parts}",
+   "inputs": [
+    "material = PETG"
+   ]
+  },
+  {
+   "name": "{material} filament, glossy black",
+   "parts": [
+    "face_plate.part"
+   ],
+   "note": "About {parts.mass as mass} plus supports, for: {parts}",
+   "inputs": [
+    "material = PETG"
+   ]
+  },
+  {
+   "name": "{material} filament, clear or milky white",
+   "parts": [
+    "glow_ring.part"
+   ],
+   "note": "About {parts.mass as mass} plus supports, for: {parts}",
+   "inputs": [
+    "material = PETG"
+   ]
+  },
+  {
+   "name": "Slippery tape, about 0.3 mm thick",
+   "note": "PTFE or UHMW. Cut one ring, {slip_ring.xsize as length} across, for the neck to turn on."
+  },
+  {
+   "name": "Stick-on steel wheel weight, 5 g",
+   "count": 23,
+   "note": "19 × 12 × 3 mm each. They keep the robot steady. Measure one before you print the floor."
+  },
+  {
+   "name": "Double-sided foam tape, 0.8 mm thick",
+   "note": "For the speaker, microphone ring, camera board, buzzer and capacitor."
+  },
+  {
+   "name": "Plastic glue",
+   "note": "For the deck skin and the switch cap."
+  },
+  {
+   "name": "Insulating tape or heat-shrink",
+   "note": "For every bare joint that could touch steel or another wire."
+  },
+  {
+   "name": "Wires and cables",
+   "note": "Listed in the separate PDF guide."
+  }
+ ],
+ "tools": [
+  "3D printer with a bed of at least 180 × 180 mm",
+  "Soldering iron",
+  "Small screwdrivers and hex keys to fit your screws",
+  "Tweezers",
+  "File or fine sandpaper",
+  "Two thin thermometer probes"
+ ],
+ "before": [
+  {
+   "title": "Print the thirteen parts",
+   "note": "Measure one steel weight first. The floor's pockets are drawn for 19 × 12 × 3 mm.\nPETG, 0.2 mm layers. Walls and infill are set for each part.\nThe page lays each part the right way up. Print two of the cooler clip.\nSupports: body, head shell, black frame, head frame, neck, and a little for the slot cover. They all sit inside or behind.\nNo supports: floor, tilt yoke, glow ring, deck skin, small lid, cooler clips, switch cap.\nAdd a brim to the slot cover, yoke and switch cap."
+  }
+ ],
+ "inputs": [
+  "body.xsize = 150 mm"
+ ],
+ "flexible": [
+  "light_strip",
+  "camera",
+  "switch"
+ ],
+ "steps": [
+  {
+   "title": "Slide the turning motor into the neck",
+   "note": "First smooth the edges of both wire openings with a file or fine sandpaper, so nothing can cut the soft insulation: the narrow slot in the neck and the hole in the body's deck.\nLeave the round horn on the motor. The software has already turned it to its middle.\nMotor and horn slide in together from the right.\nFeed the ten head wires up through the narrow slot on the left.\nTwo M2 × 8 screws at the front, from above.",
+   "moves": [
+    {
+     "add": "pan_horn",
+     "on": "pan_servo",
+     "from": "-z"
+    },
+    {
+     "add": "pan_servo",
+     "on": "neck",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "roof_front_a",
+      "roof_front_b"
+     ],
+     "on": "neck",
+     "from": "+z",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Add the slot cover",
+   "note": "It shares the motor's two rear holes.\nThe wires go through the gap on its left.\nTwo M2 × 8 screws.",
+   "moves": [
+    {
+     "add": "cover",
+     "on": "neck",
+     "from": "+z"
+    },
+    {
+     "add": [
+      "roof_rear_a",
+      "roof_rear_b"
+     ],
+     "on": "cover",
+     "from": "+z",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Fit the tilting motor",
+   "note": "Drop an M3 nut into its pocket first.\nLeave the horn on this motor too.\nLower the motor between the cheek and the short post.\nFour M2 × 8 screws from the left, one from the right.",
+   "moves": [
+    {
+     "add": "pivot_nut",
+     "on": "neck",
+     "from": "+x"
+    },
+    {
+     "add": "tilt_horn",
+     "on": "tilt_servo",
+     "from": "+x"
+    },
+    {
+     "add": "tilt_servo",
+     "on": "neck",
+     "from": "+z"
+    },
+    {
+     "add": [
+      "cheek_screw_a",
+      "cheek_screw_b",
+      "cheek_screw_c",
+      "cheek_screw_d"
+     ],
+     "on": "neck",
+     "from": "-x",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "post_screw",
+     "on": "neck",
+     "from": "+x",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Hang the tilt yoke on the motor",
+   "note": "Press the ball bearing into the yoke's left wall, from inside.\nLower the yoke straight down over the motor.\nRight: four M2 × 8 screws into the horn.\nLeft: one M3 × 8 screw through the bearing into the nut. The yoke must still nod freely.",
+   "moves": [
+    {
+     "add": "bearing",
+     "on": "yoke",
+     "from": "-z",
+     "by": "press",
+     "with": "hand",
+     "slide": [
+      "5 mm",
+      0,
+      0
+     ]
+    },
+    {
+     "add": "yoke",
+     "on": "neck",
+     "from": "+z"
+    },
+    {
+     "add": "tilt_screws",
+     "on": "yoke",
+     "from": "+x",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "pivot_screw",
+     "on": "yoke",
+     "from": "-x",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Press four inserts into the body",
+   "note": "Turn the body upside down.\nPush each M3 insert in with a hot soldering iron until it sits flush.",
+   "moves": [
+    {
+     "on": "body",
+     "up": "-z"
+    },
+    {
+     "add": "floor_inserts",
+     "on": "body",
+     "from": "-z",
+     "by": "press",
+     "with": "soldering_iron"
+    }
+   ]
+  },
+  {
+   "title": "Lay the tape ring and deck skin",
+   "note": "Stick the slippery tape in the round seat.\nGlue the thin skin on with its notch at the back.",
+   "moves": [
+    {
+     "on": "body",
+     "up": "+z"
+    },
+    {
+     "add": "slip_ring",
+     "on": "body",
+     "from": "+z"
+    },
+    {
+     "add": "skin",
+     "on": "body",
+     "from": "+z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Lower the neck into the body",
+   "note": "Face the neck forward and feed the wires down the hole.\nUnder the turntable, lay the four thick wires flat side by side and the six thin ones in a second layer on top. Leave them in one loose loop, not tied.\nLower it until the horn sits in its seat.",
+   "moves": [
+    {
+     "add": "neck",
+     "on": "body",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Screw the horn to the body",
+   "note": "From below, through the body into the horn.\nFour M2 × 8 screws.",
+   "moves": [
+    {
+     "on": "body",
+     "up": "-z"
+    },
+    {
+     "add": "horn_screws",
+     "on": "body",
+     "from": "-z",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Fit the privacy switch",
+   "note": "Take the nut off the thread and let it hang on the lever.\nBring the switch straight up from below, pulled 10.5 mm toward the middle. The lever goes through the bracket's open slot, and the nut stays on its outer side.\nPush the switch straight out, then screw the nut on.\nPush the cap onto the lever with a drop of glue: it's small and must not come off.",
+   "moves": [
+    {
+     "add": "switch",
+     "on": "body",
+     "from": "-z",
+     "slide": [
+      "4.44 mm",
+      "9.52 mm",
+      0
+     ]
+    },
+    {
+     "add": "cap",
+     "on": "switch",
+     "from": [
+      -0.423,
+      -0.906,
+      0
+     ],
+     "by": "press",
+     "with": "hand",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Fit the microphone ring",
+   "note": "Microphones face the holes in the deck.\nHold it at a slant, push the side with its socket under the small hook, then swing it up onto the three pins.\nSmall pieces of 0.8 mm foam tape hold it, none at the hook.",
+   "moves": [
+    {
+     "add": "mic_ring",
+     "on": "body",
+     "from": "-z",
+     "by": "snap",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Get the floor ready",
+   "note": "Press four M3 inserts into the floor. They're spare places for a later helping hand.\nPress the glow ring into its groove.\nStick the light strip around the inside.\nCover both leads of its capacitor with heat-shrink, then lay it on foam tape in its small cradle.\nTwo flat M2 × 4 screws from below hold the two nylon spacers: finger tight plus a quarter turn, because nylon threads strip.\nClick the small lid in from below.",
+   "moves": [
+    {
+     "add": "arm_inserts",
+     "on": "floor",
+     "from": "+z",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "glow",
+     "on": "floor",
+     "from": "+z",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "light_strip",
+     "on": "floor",
+     "from": "+z"
+    },
+    {
+     "add": "capacitor",
+     "on": "floor",
+     "from": "+z"
+    },
+    {
+     "add": [
+      "reg_stand_a",
+      "reg_stand_b"
+     ],
+     "on": "floor",
+     "from": "+z"
+    },
+    {
+     "add": "reg_low_screws",
+     "on": "floor",
+     "from": "-z",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "lid",
+     "on": "floor",
+     "from": "-z",
+     "by": "snap"
+    }
+   ]
+  },
+  {
+   "title": "Screw the four boards to the floor",
+   "note": "Push the microphone plug into the sound board first. Then four flat M3 × 10 from below, with nuts.\nPower board: four M2.5 × 6.\nSoldered base board: two M2.5 × 6 with washers. Lead its wires off sideways: only 2.9 mm is free above its front half.\nRegulator: two M2 × 4 into the nylon spacers, finger tight plus a quarter turn, its row of wire holes toward the back.\nIt gets hot, so keep wires off it.",
+   "moves": [
+    {
+     "add": "mic_usb",
+     "on": "mic_board",
+     "from": "+x"
+    },
+    {
+     "add": "mic_board",
+     "on": "floor",
+     "from": "+z"
+    },
+    {
+     "add": "mic_screws",
+     "on": "floor",
+     "from": "-z",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "mic_nuts",
+     "on": "mic_board",
+     "from": "+z"
+    },
+    {
+     "add": "plug_board",
+     "on": "floor",
+     "from": "+z"
+    },
+    {
+     "add": [
+      "plug_screw_a",
+      "plug_screw_b",
+      "plug_screw_c",
+      "plug_screw_d"
+     ],
+     "on": "plug_board",
+     "from": "+z",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "base_board",
+     "on": "floor",
+     "from": "+z"
+    },
+    {
+     "add": [
+      "board_washer_a",
+      "board_washer_b"
+     ],
+     "on": "base_board",
+     "from": "+z"
+    },
+    {
+     "add": [
+      "board_screw_a",
+      "board_screw_b"
+     ],
+     "on": "base_board",
+     "from": "+z",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "regulator",
+     "on": "floor",
+     "from": "+z"
+    },
+    {
+     "add": [
+      "reg_screw_a",
+      "reg_screw_b"
+     ],
+     "on": "regulator",
+     "from": "+z",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Stick in the speaker and the feet",
+   "note": "Foam tape holds the speaker.\nTwelve rubber feet go in the round marks underneath.\nLeave the steel weights out for now. They go in after the wiring, because steel can short open solder joints.",
+   "moves": [
+    {
+     "add": "speaker",
+     "on": "floor",
+     "from": "+z"
+    },
+    {
+     "add": "feet",
+     "on": "floor",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Put the screen in its black frame",
+   "note": "Lay a soft cloth on the table.\nThe glass goes in from the front and lies level with the black strips.\nPush in the two small power and touch plugs.",
+   "moves": [
+    {
+     "add": "display",
+     "on": "face",
+     "from": "-y"
+    },
+    {
+     "add": "screen",
+     "on": "display",
+     "from": "-y"
+    },
+    {
+     "add": "power_plug",
+     "on": "display",
+     "from": "+z"
+    },
+    {
+     "add": "touch_plug",
+     "on": "display",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Fit the camera and the head frame",
+   "note": "The camera looks through the hole in the top strip.\nPress two M3 inserts into the back of the frame first.\nPass the plugs through the frame's openings.\nSeven M2.5 × 6 screws into the black frame, then six with washers into the screen. Two of its eight posts stay empty: the frame has no hole for them. Tighten those last, a little at a time.",
+   "moves": [
+    {
+     "add": "camera",
+     "on": "face",
+     "from": "+y"
+    },
+    {
+     "add": [
+      "shell_insert_r",
+      "shell_insert_l"
+     ],
+     "on": "frame_",
+     "from": "+y",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "frame_",
+     "on": "face",
+     "from": "+y"
+    },
+    {
+     "add": "face_screws",
+     "on": "frame_",
+     "from": "+y",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "washers",
+     "on": "frame_",
+     "from": "+y"
+    },
+    {
+     "add": "screen_screws",
+     "on": "washers",
+     "from": "+y",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Fit the small boards in the head",
+   "note": "Camera board on thin foam tape, between the low walls of its platform.\nHead board first: two M2.5 × 6. Then the USB hub: four M2.5 × 6.\nPut foam tape under the buzzer and click it into its clip.",
+   "moves": [
+    {
+     "add": "camera_board",
+     "on": "frame_",
+     "from": "+z"
+    },
+    {
+     "add": "camera_usb",
+     "on": "camera_board",
+     "from": "+y"
+    },
+    {
+     "add": "picture_plug",
+     "on": "display",
+     "from": "+y"
+    },
+    {
+     "add": "head_board",
+     "on": "frame_",
+     "from": "+x"
+    },
+    {
+     "add": "head_board_screws",
+     "on": "head_board",
+     "from": "+x",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "hub",
+     "on": "frame_",
+     "from": "+y"
+    },
+    {
+     "add": "hub_screws",
+     "on": "hub",
+     "from": "+y",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "buzzer",
+     "on": "frame_",
+     "from": "+y",
+     "by": "snap",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Clip the computer in",
+   "note": "Join the module, its cooler and the carrier board first, and push in the 20-pin plug.\nThe stack goes in from the left, between the two arms.\nTwo flat clips hold it, with four M2.5 × 6 screws.\nThen push in the picture and USB plugs.",
+   "moves": [
+    {
+     "add": "computer",
+     "on": "computer_board",
+     "from": "-x"
+    },
+    {
+     "add": "cooler",
+     "on": "computer",
+     "from": "-x"
+    },
+    {
+     "add": "header_plug",
+     "on": "computer_board",
+     "from": "+x"
+    },
+    {
+     "add": "computer_board",
+     "on": "frame_",
+     "from": "-x"
+    },
+    {
+     "add": "clip_top",
+     "on": "frame_",
+     "from": "-x"
+    },
+    {
+     "add": "clip_low",
+     "on": "frame_",
+     "from": "-x"
+    },
+    {
+     "add": "clip_screws_top",
+     "on": "clip_top",
+     "from": "-x",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "clip_screws_low",
+     "on": "clip_low",
+     "from": "-x",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "mini_plug",
+     "on": "computer_board",
+     "from": "+y"
+    },
+    {
+     "add": "usb_plug",
+     "on": "computer_board",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Wire it up and test it",
+   "note": "Wiring, software and tests are in the separate PDF guide.\nDo them now, while everything is still open and before the steel weights go in.\nThen unplug it, and take the ten neck wires off the head board again.",
+   "show": [
+    "head_board",
+    "base_board",
+    "plug_board",
+    "regulator"
+   ]
+  },
+  {
+   "title": "Put in the steel weights",
+   "note": "Keep the robot unplugged.\nFirst cover every bare joint near the steel: heat-shrink at the hot regulator, tape elsewhere. Some stacks stand only about 3 mm from the base board, the power board and the regulator.\nThen 23 weights, one stack in each of the eight walled pockets. In the narrow front pocket, two stand on edge.\nIf a stack is higher than drawn, leave its top piece out: the body must close without force.",
+   "moves": [
+    {
+     "add": [
+      "weight_a",
+      "weight_b",
+      "weight_c",
+      "weight_d",
+      "weight_e",
+      "weight_f",
+      "weight_g",
+      "weight_h"
+     ],
+     "on": "floor",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Close the floor",
+   "note": "Check that no wire is pinched.\nFour flat M3 × 10 screws from below.",
+   "moves": [
+    {
+     "on": "body",
+     "up": "-z"
+    },
+    {
+     "add": "floor",
+     "on": "body",
+     "from": "-z"
+    },
+    {
+     "add": "floor_screws",
+     "on": "floor",
+     "from": "-z",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Lower the head shell over the neck",
+   "note": "Turn the yoke level first, then lower the shell straight down.\nPull the ten wires out through its open front.",
+   "moves": [
+    {
+     "on": "body",
+     "up": "+z"
+    },
+    {
+     "add": "shell",
+     "on": "yoke",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Slide the head in from the front",
+   "note": "Lay the head on the cloth in front of the robot and plug the ten wires in again.\nPush it straight in, so its tongue runs into the yoke's two rails. Tuck the wire loop behind the computer.\nTwo M3 × 8 screws from behind hold everything.\nTo open it again, undo just these two.",
+   "moves": [
+    {
+     "add": "frame_",
+     "on": "yoke",
+     "from": "-y"
+    },
+    {
+     "add": [
+      "shell_screw_r",
+      "shell_screw_l"
+     ],
+     "on": "shell",
+     "from": "+y",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Check the heat before you use it",
+   "note": "Tape two thin thermometer probes to the closed base: one underneath, below the regulator, and one on top, right above it. The regulator sits on the right, seen from the front.\nRun it at full load for an hour in a room of 25 °C, and stay with it. Both must stay below 60 °C.\nIf one gets hotter, turn the light ring down and test again. Don't use the robot before it passes.\nUntil the plastic is flame-retardant (UL 94 V-0) and it has a main fuse and a heat cut-out, don't run it unattended or overnight.",
+   "show": [
+    "body",
+    "floor",
+    "regulator"
+   ]
+  }
+ ]
+}

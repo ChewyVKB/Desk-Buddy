@@ -1,0 +1,8 @@
+/* The robot's own page: the glass, drawn so that it fills the whole screen. */
+@font-face { font-family: Round; src: url(fonts/Fredoka.woff2) format("woff2"); font-weight: 300 700; }
+@font-face { font-family: Text; src: url(fonts/Atkinson.woff2) format("woff2"); font-weight: 200 800; }
+@font-face { font-family: Text; src: url(fonts/Atkinson-Italic.woff2) format("woff2"); font-weight: 200 800; font-style: italic; }
+@font-face { font-family: Mono; src: url(fonts/AtkinsonMono.woff2) format("woff2"); font-weight: 200 800; }
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; cursor: none; }
+body.mouse { cursor: default; }
+body > .glass { left: 50%; top: 50%; transform-origin: 0 0; }

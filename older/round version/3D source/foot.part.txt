@@ -1,0 +1,11 @@
+partdown 3
+part "Rubber foot" {
+  mass 0.2 g
+  color "#1a1a1a"
+  bought
+  designation "Stick-on rubber foot 8 x 1.5 mm"
+  sketch pad_plan on xy { pad = circle(d: 8 mm) }
+  pad = extrude(pad_plan, 1.5 mm)
+  soft = fillet(edges(pad.bottom, pad.sides), 0.3 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

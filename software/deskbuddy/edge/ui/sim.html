@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desk Buddy simulator</title>
+<link rel="stylesheet" href="/ui/body.css">
+<link rel="stylesheet" href="/ui/sim.css">
+<script type="module" src="/ui/sim.js"></script>
+</head>
+<body>
+<div id="room"><iframe id="screen" title="The robot's screen" allow="autoplay"></iframe><p id="away" hidden>The robot’s program has stopped. Start <b>deskbuddy sim</b> again.</p></div>
+<form id="talk"><input id="say" autocomplete="off" placeholder="Type what you’d say to it" aria-label="Say something to the robot"><button>Say</button></form>
+<nav aria-label="Things to try">
+  <button data-say="review my flashcards">Flashcards</button>
+  <button data-say="practise my French speaking">Speaking</button>
+  <button data-say="set a timer for two minutes">Timer</button>
+  <button data-say="what's the weather">Weather</button>
+  <button data-say="add milk and eggs to my shopping list">Add to a list</button>
+  <button data-say="what's on my shopping list">Shopping list</button>
+  <i></i>
+  <button id="two" aria-pressed="false">Two people talk</button>
+  <button id="walk" aria-pressed="false">Somebody walks by</button>
+  <button id="privacy" aria-pressed="false">Privacy switch</button>
+</nav>
+</body>
+</html>

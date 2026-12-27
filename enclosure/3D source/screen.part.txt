@@ -1,0 +1,12 @@
+partdown 3
+// Coordinates: head frame. Origin on the tilt axis, front is -Y.
+part "Lit area of the screen" {
+  mass 1 g
+  color "#15171b"
+  bought
+  designation ""
+  // a separate piece, so pictures can show the eyes here
+  sketch lit_plan on xz(24.2 mm) { lit = rect(121.76 mm, 68.7 mm) }
+  lit = extrude(lit_plan, 0.3 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

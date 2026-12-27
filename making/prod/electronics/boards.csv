@@ -1,0 +1,147 @@
+﻿board,kind,id,lead,holes,net,note
+base,part,U1,1,g4,GND,"SN74AHCT125N, soldered straight in, no socket. Notch and pin 1 toward column f"
+base,part,U1,2,h4,RING_3V3,"SN74AHCT125N, soldered straight in, no socket. Notch and pin 1 toward column f"
+base,part,U1,3,i4,RING_OUT,"SN74AHCT125N, soldered straight in, no socket. Notch and pin 1 toward column f"
+base,part,U1,4,j4,5V,"SN74AHCT125N, soldered straight in, no socket. Notch and pin 1 toward column f"
+base,part,U1,5,k4,5V,"SN74AHCT125N, soldered straight in, no socket. Notch and pin 1 toward column f"
+base,part,U1,6,l4,not connected,"SN74AHCT125N, soldered straight in, no socket. Notch and pin 1 toward column f"
+base,part,U1,7,m4,GND,"SN74AHCT125N, soldered straight in, no socket. Notch and pin 1 toward column f"
+base,part,U1,8,m1,not connected,"SN74AHCT125N, soldered straight in, no socket. Notch and pin 1 toward column f"
+base,part,U1,9,l1,5V,"SN74AHCT125N, soldered straight in, no socket. Notch and pin 1 toward column f"
+base,part,U1,10,k1,5V,"SN74AHCT125N, soldered straight in, no socket. Notch and pin 1 toward column f"
+base,part,U1,11,j1,not connected,"SN74AHCT125N, soldered straight in, no socket. Notch and pin 1 toward column f"
+base,part,U1,12,i1,5V,"SN74AHCT125N, soldered straight in, no socket. Notch and pin 1 toward column f"
+base,part,U1,13,h1,5V,"SN74AHCT125N, soldered straight in, no socket. Notch and pin 1 toward column f"
+base,part,U1,14,g1,5V,"SN74AHCT125N, soldered straight in, no socket. Notch and pin 1 toward column f"
+base,part,F1,in,f9,5V,"MF-R050, 0.5 A, lying flat toward column a"
+base,part,F1,out,f11,5V_F1,"MF-R050, 0.5 A, lying flat toward column a"
+base,part,F2,in,f4,5V,"MF-R110, 1.1 A, lying flat toward column a"
+base,part,F2,out,f2,5V_F2,"MF-R110, 1.1 A, lying flat toward column a"
+base,part,C3,1,k5,5V,"100 nF, either way round"
+base,part,C3,2,l5,GND,"100 nF, either way round"
+base,part,R2,1,h6,RING_3V3,10 k
+base,part,R2,2,h9,GND,10 k
+base,part,R4,1,i5,RING_OUT,330 ohm
+base,part,R4,2,i8,RING_5V,330 ohm
+base,part,D2,stripe,j6,SENSE_A,"1N4148, stripe at j6"
+base,part,D2,plain,j9,5V_PRIVATE,"1N4148, stripe at j6"
+base,part,R5,1,k6,SENSE_A,10 k
+base,part,R5,2,k9,SENSE,10 k
+base,part,R6,1,l6,GND,22 k
+base,part,R6,2,l9,SENSE,22 k
+base,part,R3,1,j11,5V_PRIVATE,330 ohm
+base,part,R3,2,m11,LED,330 ohm
+base,wire,B07,,e6,5V,
+base,wire,B08,,e7,5V,
+base,wire,N1,,d6,5V,
+base,wire,N2,,d7,5V,
+base,wire,B15,,e8,5V,
+base,wire,B09,,g5,GND,
+base,wire,B10,,g6,GND,
+base,wire,N3,,g7,GND,
+base,wire,N4,,g8,GND,
+base,wire,B16,,g9,GND,
+base,wire,B18,,g10,GND,
+base,wire,B14,,h10,GND,
+base,wire,B23,,h11,GND,
+base,wire,B11,,g11,5V_F1,
+base,wire,B19,,f1,5V_F2,
+base,wire,B12,,j10,5V_PRIVATE,
+base,wire,B13,,n11,LED,
+base,wire,N8,,h5,RING_3V3,
+base,wire,B17,,i9,RING_5V,
+base,wire,N9,,l10,SENSE,
+base,bridge,S1,,f4 f5 f6 f7 f8 f9,5V,"THICK: bare tinned 22 AWG wire, soldered at every hole"
+base,bridge,S2,,d6 e6 f6,5V,"THICK: bare tinned 22 AWG wire, soldered at every hole"
+base,bridge,S3,,d7 e7 f7,5V,"THICK: bare tinned 22 AWG wire, soldered at every hole"
+base,bridge,S4,,g4 g5 g6 g7 g8 g9 g10,GND,"THICK: bare tinned 22 AWG wire, soldered at every hole"
+base,bridge,S5,,e8 f8,5V,solder or a thin bare wire
+base,bridge,S6,,f4 f3 g3 g2,5V,solder or a thin bare wire
+base,bridge,S7,,g2 h2 i2 j2 k2 l2,5V,solder or a thin bare wire
+base,bridge,S8,,g1 g2,5V,solder or a thin bare wire
+base,bridge,S9,,h1 h2,5V,solder or a thin bare wire
+base,bridge,S10,,i1 i2,5V,solder or a thin bare wire
+base,bridge,S11,,k1 k2,5V,solder or a thin bare wire
+base,bridge,S12,,l1 l2,5V,solder or a thin bare wire
+base,bridge,S13,,k2 k3 k4 k5,5V,solder or a thin bare wire
+base,bridge,S14,,j4 k4,5V,solder or a thin bare wire
+base,bridge,S15,,g7 h7 i7 j7 k7 l7,GND,solder or a thin bare wire
+base,bridge,S16,,l7 l6 l5 m5 m4,GND,solder or a thin bare wire
+base,bridge,S17,,g9 h9 h10 h11,GND,solder or a thin bare wire
+base,bridge,S18,,f1 f2,5V_F2,solder or a thin bare wire
+base,bridge,S19,,f11 g11,5V_F1,solder or a thin bare wire
+base,bridge,S20,,h4 h5 h6,RING_3V3,solder or a thin bare wire
+base,bridge,S21,,i4 i5,RING_OUT,solder or a thin bare wire
+base,bridge,S22,,i8 i9,RING_5V,solder or a thin bare wire
+base,bridge,S23,,j6 k6,SENSE_A,solder or a thin bare wire
+base,bridge,S24,,k9 l9 l10,SENSE,solder or a thin bare wire
+base,bridge,S25,,j9 j10 j11,5V_PRIVATE,solder or a thin bare wire
+base,bridge,S26,,m11 n11,LED,solder or a thin bare wire
+head,part,J1,1,b2,5V,"JST XH 4-pin socket, the wall with the two slots toward the upper edge"
+head,part,J1,2,c2,5V,"JST XH 4-pin socket, the wall with the two slots toward the upper edge"
+head,part,J1,3,d2,GND,"JST XH 4-pin socket, the wall with the two slots toward the upper edge"
+head,part,J1,4,e2,GND,"JST XH 4-pin socket, the wall with the two slots toward the upper edge"
+head,part,J2,1,h2,CAM5V,"JST XH 6-pin socket, the wall with the two slots toward the upper edge"
+head,part,J2,2,i2,SENSE,"JST XH 6-pin socket, the wall with the two slots toward the upper edge"
+head,part,J2,3,j2,RING_3V3,"JST XH 6-pin socket, the wall with the two slots toward the upper edge"
+head,part,J2,4,k2,ARM_DATA,"JST XH 6-pin socket, the wall with the two slots toward the upper edge"
+head,part,J2,5,l2,USB_MIC_DP,"JST XH 6-pin socket, the wall with the two slots toward the upper edge"
+head,part,J2,6,m2,USB_MIC_DM,"JST XH 6-pin socket, the wall with the two slots toward the upper edge"
+head,part,J3,1,f9,GND,"JST EH 3-pin socket, the wall with the open corners toward the upper edge"
+head,part,J3,2,e9,5V,"JST EH 3-pin socket, the wall with the open corners toward the upper edge"
+head,part,J3,3,d9,SERVO_DATA,"JST EH 3-pin socket, the wall with the open corners toward the upper edge"
+head,part,C2,plus,d6,5V,"470 uF 16 V, standing, stripe at e6"
+head,part,C2,stripe,e6,GND,"470 uF 16 V, standing, stripe at e6"
+head,part,D1,plain,h4,CAM5V,"1N5817, stripe at h7"
+head,part,D1,stripe,h7,CAM5V_D,"1N5817, stripe at h7"
+head,part,R8,1,i4,SENSE,1 k
+head,part,R8,2,i7,SENSE_PIN,1 k
+head,part,R7,1,j4,RING_3V3,330 ohm
+head,part,R7,2,j7,RING_PIN,330 ohm
+head,part,R1,1,k8,SERVO_DATA,1 k
+head,part,R1,2,n8,SERVO_TX,1 k
+head,part,R9,1,k10,BUZZ_PIN,330 ohm
+head,part,R9,2,n10,BUZZ,330 ohm
+head,part,JP1,a,k4,ARM_DATA,two bare pads. Do NOT join them: that is for a future arm
+head,part,JP1,b,k5,SERVO_DATA,two bare pads. Do NOT join them: that is for a future arm
+head,wire,H01,,a4,5V,
+head,wire,H02,,b4,5V,
+head,wire,H12,,c4,5V,
+head,wire,H13,,e4,GND,
+head,wire,H03,,f4,GND,
+head,wire,H04,,g4,GND,
+head,wire,H21,,g5,GND,
+head,wire,H26,,g6,GND,
+head,wire,H11,,g7,GND,
+head,wire,H25,,h8,CAM5V_D,
+head,wire,H07,,i8,SENSE_PIN,
+head,wire,H08,,j8,RING_PIN,
+head,wire,H06,,k7,SERVO_DATA,
+head,wire,H05,,n7,SERVO_TX,
+head,wire,H09,,j10,BUZZ_PIN,
+head,wire,H10,,n9,BUZZ,
+head,wire,H19,,l4,USB_MIC_DP,
+head,wire,H20,,m4,USB_MIC_DM,
+head,bridge,T1,,b2 c2 c3 c4,5V,"THICK: bare tinned 22 AWG wire, soldered at every hole"
+head,bridge,T2,,a4 b4 c4 d4,5V,"THICK: bare tinned 22 AWG wire, soldered at every hole"
+head,bridge,T3,,d4 d5 d6 d7 d8 e8 e9,5V,"THICK: bare tinned 22 AWG wire, soldered at every hole"
+head,bridge,T4,,d2 e2 e3 e4,GND,"THICK: bare tinned 22 AWG wire, soldered at every hole"
+head,bridge,T5,,e4 f4 g4,GND,"THICK: bare tinned 22 AWG wire, soldered at every hole"
+head,bridge,T6,,g4 g5 g6 g7 g8 g9 f9,GND,"THICK: bare tinned 22 AWG wire, soldered at every hole"
+head,bridge,T7,,e4 e5 e6,GND,solder or a thin bare wire
+head,bridge,T8,,h2 h3 h4,CAM5V,solder or a thin bare wire
+head,bridge,T9,,i2 i3 i4,SENSE,solder or a thin bare wire
+head,bridge,T10,,j2 j3 j4,RING_3V3,solder or a thin bare wire
+head,bridge,T11,,k2 k3 k4,ARM_DATA,solder or a thin bare wire
+head,bridge,T12,,l2 l3 l4,USB_MIC_DP,solder or a thin bare wire
+head,bridge,T13,,m2 m3 m4,USB_MIC_DM,solder or a thin bare wire
+head,bridge,T14,,h7 h8,CAM5V_D,solder or a thin bare wire
+head,bridge,T15,,i7 i8,SENSE_PIN,solder or a thin bare wire
+head,bridge,T16,,j7 j8,RING_PIN,solder or a thin bare wire
+head,bridge,T17,,k5 k6 k7 k8 k9,SERVO_DATA,solder or a thin bare wire
+head,bridge,T18,,k9 j9 i9 i10,SERVO_DATA,solder or a thin bare wire
+head,bridge,T19,,i10 h10 g10 f10 e10 d10,SERVO_DATA,solder or a thin bare wire
+head,bridge,T20,,d10 d9,SERVO_DATA,solder or a thin bare wire
+head,bridge,T21,,n7 n8,SERVO_TX,solder or a thin bare wire
+head,bridge,T22,,j10 k10,BUZZ_PIN,solder or a thin bare wire
+head,bridge,T23,,n9 n10,BUZZ,solder or a thin bare wire

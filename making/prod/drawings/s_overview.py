@@ -1,0 +1,14 @@
+from final_base import *
+import shutil
+SH, BB = 'Head shell', 'Base body'; TILT = cyl('Ball bearing', (-17, -12, 76.2), d=10); PAN = cyl('Servo horn#1', (0, 0, 17), d=16); DESK = ext('-z', 'Rubber foot'); MV, OV, MA = J['movement'], J['overall'], J['masses']
+SHEET = dict(id='o-overview', title='Overview: size, weight, movement', scale=.4, places=1, guess='Assumed. The wires and the solder (40 g) are a guess, not weighed.', items=[
+    view('Front', 'front', (84, 126), 'outside', dims=[hor(ext('-x', SH), ext('+x', SH), 'top'), hor(ext('-x', BB), ext('+x', BB), t='Ø{}'), ver(DESK, ext('+z')), ver(DESK, ext('+z', BB), 'right')]),
+    view('Right side', 'right', (218, 'Front'), 'outside', phantom=[dict(parts=OUTER, pose=dict(tilt=35)), dict(parts=OUTER, pose=dict(tilt=-15))],
+        dims=[swing('tilt', 52, words=('{}° down', '{}° up')), ver(DESK, TILT, 'right'), hor(TILT, PAN), hor(ext('-y', SH), ext('+y', SH), 'top')]),
+    view('Top', 'top', ('Front', 224), 'outside', dims=[swing('pan', 50, words=('{}° to its right', '{}° to its left'))]),
+    view('Three-quarter view', 'iso', (218, 236), 'outside', scale=.4),
+    table((296, 281), ['Movement', 'Software limit', 'Hard stop'], [['Turning, each way', '±%d°' % MV['pan_limits'][1], '±%s°' % num(MV['hard_stop_pan'])], ['Nodding down', '%d°' % MV['tilt_limits'][0], '%s°' % num(MV['hard_stop_tilt_down'])], ['Nodding up', '+%d°' % MV['tilt_limits'][1], '+%s°' % num(MV['hard_stop_tilt_up'])]], align='lrr'),
+    table((296, 240), ['Size and weight', ''], [['Width', '%s mm' % num(OV['width'], 1)], ['Height on its feet', '%s mm' % num(OV['height_on_its_feet'], 1)], ['Head, width × height × depth', '%s × %s × %s' % tuple(num(OV[k], 1) for k in ('head_width', 'head_height', 'head_depth'))], ['Switch cap stands out', '%s mm' % num(OV['switch_cap_stands_out_mm'], 1)],
+        ['Farthest reach from the middle', '%s mm' % num(OV['deepest_reach_from_pan_axis_mm'], 1)], ['Printed parts', '%d g' % MA['printed_parts_as_printed']], ['Steel weights, 23 pieces', '%d to 123 g' % (sum(s['pieces'] for s in MA['steel_weights']['stacks'].values()) * MA['steel_weights']['grams_each'])], ['All parts of the 3D model', '%d g' % round(MA['model_total'])], ['Expected with wires and solder', 'about %d g %s' % (MA['expected_total'], GS)]], align='ll'),
+    words((296, 172), ['Dash-dot outlines: the head all the way up and down.', 'Left and right are meant as seen from the front,', 'except “its left” and “its right” in the top view.', 'Turning the head by hand past a limit strains the motor.', 'Lift the robot by its base, never by its head.'], title='Notes'),
+    words((296, 128), ['Head and base were checked against each other in the', '3D model in every position: they stay %s apart or more.' % num(J['clearances']['base_to_head_least']['tilt_plus35']), 'A real robot has not been built yet.'])])

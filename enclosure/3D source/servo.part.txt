@@ -1,0 +1,16 @@
+partdown 3
+part "Servo" {
+  mass 18 g
+  color "#1d1f22"
+  bought
+  designation "ROBOTIS XL330-M288-T"
+  // Coordinates: the shaft is +Z, the front face lies at 0, the long end points to +X.
+  sketch body_plan on xy(-23 mm) { body = rect(34 mm, 20 mm, center: [7.5 mm, 0], corner: 1 mm) }
+  body = extrude(body_plan, 23 mm)
+  front_screws = hole(body.top, at: grid(center: [7.5 mm, 0], count: [2, 2], step: [30 mm, 16 mm]), d: 1.6 mm, depth: 4.5 mm)
+  back_screws = hole(body.bottom, at: grid(center: [7.5 mm, 0], count: [2, 2], step: [30 mm, 16 mm]), d: 1.6 mm, depth: 4.5 mm)
+  // rough: cable sockets, one on each long side
+  sketch socket_plan on xz { socket = rect(9 mm, 4.5 mm, center: [8 mm, -17 mm]) }
+  sockets = cut(socket_plan, from: -10 mm, depth: 5 mm)
+  frame face = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

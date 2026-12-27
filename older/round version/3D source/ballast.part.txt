@@ -1,0 +1,11 @@
+partdown 3
+part "Steel weights" {
+  material "1018 steel"
+  color "#8d9196"
+  bought
+  designation "Stick-on steel wheel weights 5 g, 19 x 12 x 3 mm"
+  param stack: count = 4 in 1..5 "Weights on top of each other"
+  sketch bar_plan on xy { bar = rect(19 mm, 12 mm, corner: 1 mm) }
+  bar = extrude(bar_plan, 3 mm * stack)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

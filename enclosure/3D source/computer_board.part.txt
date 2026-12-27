@@ -1,0 +1,30 @@
+partdown 3
+// Coordinates: head frame. Origin on the tilt axis, front is -Y. Stands on edge, sockets toward the neck, picture and USB sockets toward the back.
+part "Computer carrier board" {
+  mass 25 g
+  color "#14301f"
+  bought
+  designation "Waveshare CM5-NANO-B"
+  // rough: outline from the maker's drawing, sockets read from its photo and drawn as blocks
+  let face = -36.7 mm
+  let yb = -10.2 mm
+  let zt = 28 mm
+  // a block on the board, by its place on the maker's drawing: x0..x1 along the 56 side, y0..y1 along the 41 side
+  let block = formula(x0, x1, y0, y1, is: rect(y1 - y0, x1 - x0, center: [yb + (y0 + y1) / 2, zt - (x0 + x1) / 2]))
+  sketch board_plan on yz(face - 1.6 mm) { board = rect(41 mm, 56 mm, center: [yb + 20.5 mm, zt - 28 mm], corner: 3 mm) }
+  board = extrude(board_plan, 1.6 mm)
+  sketch lan_plan on yz(face - 0.1 mm) { lan = block(38.5 mm, 56 mm, -2.3 mm, 12.5 mm) }
+  lan = extrude(lan_plan, 13.6 mm)
+  sketch usb_plan on yz(face - 0.1 mm) { usb = block(40.6 mm, 54.7 mm, 27 mm, 43.3 mm) }
+  usb = extrude(usb_plan, 7.3 mm)
+  sketch low_plan on yz(face - 0.1 mm) { hdmi = block(1.5 mm, 13.4 mm, 33.5 mm, 41.5 mm)
+    power = block(2.9 mm, 11.9 mm, -1 mm, 7 mm) }
+  low = extrude(low_plan, 3.5 mm)
+  sketch mid_plan on yz(face - 0.1 mm) { flex = block(20 mm, 36.5 mm, 28 mm, 40 mm)
+    jack = block(0 mm, 12 mm, 11 mm, 18 mm)
+    fan = block(31 mm, 37.5 mm, 0 mm, 6 mm) }
+  mid = extrude(mid_plan, 5.1 mm)
+  sketch joint_plan on yz(face - 3.1 mm) { strips = rect(22 mm, 4 mm, center: [10.3 mm, 16 mm]) + rect(22 mm, 4 mm, center: [10.3 mm, -16 mm]) }
+  board_joints = extrude(joint_plan, 1.6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,15 @@
+partdown 3
+// Coordinates: head frame. Origin on the tilt axis, front is -Y. The wires are soldered to its back.
+part "USB hub" {
+  mass 6 g
+  color "#101214"
+  bought
+  designation "Adafruit CH334F USB hub, 5997"
+  sketch board_plan on xz(8.2 mm) { board = rect(20.4 mm, 31.6 mm, center: [57 mm, 12 mm], corner: 2 mm) }
+  board = extrude(board_plan, 1.6 mm)
+  holes = hole(board.back, at: [[64.65 mm, -8.2 mm, 25.25 mm], [49.35 mm, -8.2 mm, 25.25 mm], [64.65 mm, -8.2 mm, -1.25 mm], [49.35 mm, -8.2 mm, -1.25 mm]], d: 2.7 mm)
+  sketch chip_plan on xz(8.3 mm) { chips = rect(6 mm, 6 mm, center: [57 mm, 12 mm]) + rect(5 mm, 3.4 mm, center: [57 mm, 4 mm]) }
+  chips = extrude(chip_plan, 1.6 mm, down: true)
+  frame screws = axis(holes, at: board.back)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

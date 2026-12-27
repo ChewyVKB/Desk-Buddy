@@ -1,0 +1,11 @@
+partdown 3
+// Mouth level with 0, body below. Drawn 4 mm across: the outer 0.3 mm melts into the wall.
+part "Heat-set insert" {
+  material "360 brass"
+  color "#c9a24a"
+  bought
+  designation "M3 heat-set insert, 4.6 mm across, 5.7 mm long, for a 4 mm hole"
+  sketch ring_plan on xy(-5.7 mm) { ring = circle(d: 4 mm) - circle(d: 3 mm) }
+  ring = extrude(ring_plan, 5.7 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

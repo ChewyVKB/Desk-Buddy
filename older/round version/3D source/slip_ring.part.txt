@@ -1,0 +1,10 @@
+partdown 3
+// Coordinates: base frame. Origin on the pan axis at the desk, front is -Y.
+part "Slippery tape ring" {
+  mass 0.3 g
+  color "#f5f5f2"
+  bought
+  sketch ring_plan on xy(16.7 mm) { ring = circle(r: 22.7 mm) - circle(r: 21.6 mm) }
+  ring = extrude(ring_plan, 0.3 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

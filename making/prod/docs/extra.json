@@ -1,0 +1,221 @@
+{
+ "printed": [
+  [
+   "shell.stl",
+   "Head shell",
+   1,
+   "143.2 × 90.4 × 83.6",
+   77,
+   "PETG, warm white",
+   "front (open side)",
+   "yes: 606 mm² inside, under the block for the two rear screws and at the back wall"
+  ],
+  [
+   "body.stl",
+   "Base body",
+   1,
+   "150 × 150 × 13.5",
+   56,
+   "PETG, warm white",
+   "bottom (open side)",
+   "yes: 8200 mm², the whole underside of the deck"
+  ],
+  [
+   "floor.stl",
+   "Floor",
+   1,
+   "148.2 × 148.2 × 13.8",
+   51,
+   "PETG, dark gray",
+   "bottom",
+   "none (bridges up to 12 mm)"
+  ],
+  [
+   "frame.stl",
+   "Head frame",
+   1,
+   "139.8 × 86.8 × 58.8",
+   69,
+   "PETG, dark gray",
+   "front (flat side)",
+   "almost none: 8 mm² at one small lip"
+  ],
+  [
+   "neck.stl",
+   "Neck",
+   1,
+   "49.2 × 48.4 × 70.8",
+   28.7,
+   "PETG, dark gray",
+   "bottom (turntable)",
+   "small: 31 mm² (two edges beside the turntable, one 63 degree slope)"
+  ],
+  [
+   "yoke.stl",
+   "Tilt yoke",
+   1,
+   "42.2 × 34.6 × 52",
+   16.6,
+   "PETG, dark gray",
+   "front",
+   "none; use a brim"
+  ],
+  [
+   "face.stl",
+   "Face plate",
+   1,
+   "139.4 × 87.5 × 8.7",
+   20,
+   "PETG, glossy black",
+   "front, on a smooth plate",
+   "yes: 653 mm², only under the two side rails (hidden behind the glass)"
+  ],
+  [
+   "cover.stl",
+   "Slot cover",
+   1,
+   "22.7 × 18.4 × 45.1",
+   2.64,
+   "PETG, dark gray",
+   "right side",
+   "a little: 16 mm²; use a brim"
+  ],
+  [
+   "glow.stl",
+   "Glow ring",
+   1,
+   "148.2 × 148.2 × 3.7",
+   3.43,
+   "PETG, clear or milky white",
+   "bottom",
+   "none"
+  ],
+  [
+   "skin.stl",
+   "Deck skin",
+   1,
+   "83.6 × 83.6 × 0.3",
+   1.4,
+   "PETG, dark gray",
+   "bottom",
+   "none (0.3 thick: one or two layers)"
+  ],
+  [
+   "lid.stl",
+   "Plug lid",
+   1,
+   "19.5 × 15.5 × 5.8",
+   0.62,
+   "PETG, dark gray",
+   "bottom (outside)",
+   "none"
+  ],
+  [
+   "clip.stl",
+   "Computer clip",
+   2,
+   "25.5 × 8.5 × 2.2",
+   0.56,
+   "PETG, dark gray",
+   "flat side",
+   "none"
+  ],
+  [
+   "cap.stl",
+   "Switch cap",
+   1,
+   "4.6 × 4.6 × 9.2",
+   0.12,
+   "PETG, warm white",
+   "inner end",
+   "none; use a brim"
+  ]
+ ],
+ "printed_note": "Weights as printed, without supports. 0.4 mm nozzle, 0.2 mm layers.",
+ "screws": [
+  [
+   17,
+   "M2 × 8 self-tapping, pan head",
+   "from below through the base body (4); right wall of the yoke (4); roof of the neck; the two rear ones also hold the slot cover (4); left cheek of the neck (4); right post of the neck (1)",
+   "in the servo boxes"
+  ],
+  [
+   2,
+   "M2 × 4 machine screw, pan head",
+   "5 V regulator (2)",
+   "parts list"
+  ],
+  [
+   2,
+   "M2 × 4 machine screw, flat head (DIN 965)",
+   "floor (2)",
+   "parts list"
+  ],
+  [
+   29,
+   "M2.5 × 6 pan head",
+   "head frame, each with a washer (6); head frame, sunk heads (7); USB hub (4); soldered head board (2); two computer clips (4); USB-C power board (HUSB238) (4); soldered base board, each with a washer (2)",
+   "parts list"
+  ],
+  [
+   3,
+   "M3 × 8 pan head",
+   "left pivot, through the ball bearing (1); back of the head (2)",
+   "parts list"
+  ],
+  [
+   8,
+   "M3 × 10 flat head (ISO 10642)",
+   "floor (4); microphone sound board (4)",
+   "parts list"
+  ],
+  [
+   5,
+   "M3 nut (ISO 4032)",
+   "four under the microphone board, one in the neck",
+   "parts list"
+  ],
+  [
+   10,
+   "M3 heat-set insert, 4.6 across x 5.7 long, 4.0 hole",
+   "base body (4), floor (4, for a later arm), back of the head frame (2)",
+   "parts list"
+  ],
+  [
+   8,
+   "M2.5 washer, 6 across x 0.5",
+   "six at the screen, two at the base board",
+   "parts list"
+  ],
+  [
+   2,
+   "Nylon spacer M2 × 5, inside thread both ends, 4 across flats",
+   "under the 5 V regulator",
+   "parts list"
+  ]
+ ],
+ "qty": {
+  "M2.5 x 6 pan head": 32,
+  "M3 x 8 round head": 5,
+  "M3 x 10 flat head": 10,
+  "M3 nuts": 10,
+  "Rubber feet": 3,
+  "M2 x 8 self-tapping": 20
+ },
+ "note": {
+  "M2.5 x 6 pan head": "29 are used.",
+  "M3 x 8 round head": "3 are used.",
+  "M3 x 10 flat head": "8 are used.",
+  "M3 nuts": "5 are used.",
+  "Rubber feet": "Three packs of four. Sold out here on 27 December 2026. Any stick-on foot 8 mm across will do.",
+  "M2 x 8 self-tapping": "17 are used. The two servo boxes are said to hold ten each. No separate shop found.",
+  "M2 x 4 flat head, 100 pieces": "2 are used, under the regulator.",
+  "M2 x 4 pan head, 25 pieces": "2 are used, on the regulator.",
+  "M2.5 washers": "8 are used. No price found; expect a few dollars.",
+  "Nylon spacers M2, 5 mm": "2 are used. Nylon, not brass: metal would lead the regulator’s heat into the floor. The price is the lowest in a listing with several sizes.",
+  "Extra weight for the base": "23 pieces of 5 g are used. Steel, not lead. Any 5 g steel stick-on wheel weights of about 19 × 12 × 3 mm will do; measure one before printing the floor.",
+  "Heat-set inserts M3, 100 pieces": "10 are used. 4.6 mm outside, 5.7 mm long.",
+  "Board for the two small circuits": "Each small board is cut from the middle of its own piece. Two of the three pieces are used."
+ },
+ "drop": []
+}

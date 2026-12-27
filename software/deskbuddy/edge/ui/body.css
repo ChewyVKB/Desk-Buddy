@@ -1,0 +1,25 @@
+/* The robot on a page. It is added to the picture of its glass, as light is: where the screen is black you see the glass
+   itself, so no edge shows. */
+.robot { position: absolute; left: 0; top: 0; width: 950px; height: 800px; transform-origin: 0 0; isolation: isolate; }
+.robot > canvas, .robot > .glow { position: absolute; inset: 0; }
+.robot > .head { transform-origin: 0 0; pointer-events: none; }
+.robot > canvas[hidden] { display: none; }
+.robot > .shadow { position: absolute; left: -275px; top: 0; width: 1500px; height: 800px; max-width: none; pointer-events: none;
+  -webkit-mask: linear-gradient(#000 90%, transparent); mask: linear-gradient(#000 90%, transparent); }
+.robot > .glow { width: 950px; height: 800px; transition: background-color .4s, opacity .6s; pointer-events: none; }
+.robot > .screen { position: absolute; left: 0; top: 0; transform-origin: 0 0; cursor: pointer; mix-blend-mode: screen; }
+.robot > .lever { position: absolute; left: 246px; top: 680px; width: 112px; height: 70px; border: 0; border-radius: 33px; background: none; cursor: pointer; }
+.robot.private > .lever::after { content: ""; position: absolute; left: 98px; top: 30px; width: 11px; height: 11px; border-radius: 50%; background: #ff3b47;
+  box-shadow: 0 0 12px 5px rgb(255 59 71 / .6); }
+
+/* Somebody in the room. */
+.person { position: absolute; left: 0; top: 0; display: grid; justify-items: center; gap: 2px; border: 0; background: none; padding: 6px; color: #fff;
+  font: 500 16px/1 Round, system-ui, sans-serif; cursor: grab; touch-action: none; z-index: 3; }
+.person > svg { width: 62px; height: 62px; border-radius: 50%; fill: #fff; background: rgb(255 255 255 / .26); }
+.person.speaks > svg { fill: #22242f; background: #fff; box-shadow: 0 0 0 7px rgb(255 255 255 / .3); }
+.person > p { position: absolute; left: 0; bottom: calc(100% + 6px); width: max-content; max-width: 210px; margin: 0; padding: 10px 16px; border-radius: 22px;
+  background: #fff; color: #22242f; font: 500 16px/1.25 Round, system-ui, sans-serif; text-align: left; opacity: 0; transition: opacity .2s; pointer-events: none; }
+.person.right > p { left: auto; right: 0; }
+.person.high > p { bottom: auto; top: calc(100% + 6px); }
+.person.speaks > p { opacity: 1; }
+.person[hidden] { display: none; }

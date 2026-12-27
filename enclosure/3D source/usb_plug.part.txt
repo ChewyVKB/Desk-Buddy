@@ -1,0 +1,12 @@
+partdown 3
+// Coordinates: head frame. Origin on the tilt axis, front is -Y.
+part "USB plug at the computer" {
+  mass 3 g
+  color "#c9ccd1"
+  bought
+  designation "Adafruit 1827 USB-A plug, used without its shell"
+  // rough: only what stands outside the socket
+  sketch plug_plan on xz(-42.1 mm) { plug = rect(4.5 mm, 12 mm, center: [-33.1 mm, -19.65 mm]) }
+  plug = extrude(plug_plan, 8.9 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,5 @@
+#!/bin/sh
+# Puts the screen's description into the start-up image, because the picture driver asks for it that early.
+[ "$1" = prereqs ] && exit 0
+. /usr/share/initramfs-tools/hook-functions
+copy_file firmware /usr/lib/firmware/edid/buddy-1440x2560.bin

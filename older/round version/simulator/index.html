@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Desk Buddy simulator</title>
+<meta name="claude:search" content="A working simulator of Desk Buddy, a small desk robot with a face on its screen. Tap a request and the robot listens, answers out loud and shows cards: flashcards, a quiz, French practice, pictures, a video, mail, shopping, timers. Switch between a round and a squarish screen, see them side by side or at real size, and try your own photo or video.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="katex/katex.css">
+<link rel="stylesheet" href="screen/style.css">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<main>
+  <section id="stage" aria-label="The robot">
+    <header>
+      <h1>Desk Buddy</h1>
+      <div class="pick" role="group" aria-label="Screen shape">
+        <button type="button" data-shape="round" aria-pressed="true">Round</button>
+        <button type="button" data-shape="square" aria-pressed="false">Squarish</button>
+        <button type="button" data-shape="both" aria-pressed="false">Both</button>
+      </div>
+      <div class="pick" role="group" aria-label="Size on this page">
+        <button type="button" data-view="robot" aria-pressed="true">Robot</button>
+        <button type="button" data-view="close" aria-pressed="false">Close up</button>
+        <button type="button" data-view="real" aria-pressed="false">Real size</button>
+      </div>
+    </header>
+    <div id="room">
+      <div id="robots"></div>
+      <div id="you" hidden><i></i>You</div>
+      <div id="phone" role="status" hidden><b>Desk Buddy</b><span>2 items are ready at Amazon. Tap to look them over and pay.</span></div>
+      <p id="heard" aria-live="polite"></p>
+    </div>
+    <div id="ruler" hidden>
+      <label for="card">Hold a bank card against the bar and slide until they match.</label>
+      <input id="card" type="range" min="0.6" max="1.9" step="0.005" value="1">
+      <i id="bar"></i>
+    </div>
+    <div id="tray">
+      <div id="fit" hidden>
+        <div class="pick" role="group" aria-label="Picture size">
+          <button type="button" data-size="whole" aria-pressed="true">Whole picture</button>
+          <button type="button" data-size="fill" aria-pressed="false">Fill the screen</button>
+        </div>
+        <p id="measure"></p>
+      </div>
+      <div id="replies" aria-label="What you could say now"></div>
+    </div>
+    <form id="talk">
+      <button type="button" id="mic" hidden aria-label="Talk to it" title="Talk to it"></button>
+      <input id="say" autocomplete="off" placeholder="Type what you’d say to it" aria-label="Say something to the robot">
+      <button type="submit">Say</button>
+    </form>
+  </section>
+  <aside id="panel" aria-label="Things to try">
+    <div id="groups"></div>
+    <p class="small">The people, mail and shops are made up. The screen is built from the robot’s own code and voice. How fast the real one answers is still a guess.</p>
+  </aside>
+</main>
+<input id="file" type="file" accept="image/*,video/*" hidden>
+<script src="katex/katex.min.js"></script>
+<script src="voice.js"></script>
+<script id="turning" src="packs/robot.js" async></script>
+<script src="packs/voice.js" async></script>
+<script src="robot.js"></script>
+<script src="lines.js"></script>
+<script src="screen/text.js"></script>
+<script src="screen/face.js"></script>
+<script src="screen/cards.js"></script>
+<script src="screen/glass.js"></script>
+<script src="film.js"></script>
+<script src="music.js"></script>
+<script src="hub.js"></script>
+<script src="stage.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

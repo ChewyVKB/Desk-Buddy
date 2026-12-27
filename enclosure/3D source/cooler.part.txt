@@ -1,0 +1,16 @@
+partdown 3
+// Coordinates: head frame. Origin on the tilt axis, front is -Y. The fan looks at the side wall.
+part "Computer cooler with fan" {
+  mass 45 g
+  color "#2f3236"
+  bought
+  designation "Waveshare CM5-FAN-3007-B-5V"
+  // rough: outside size from the maker, fins and fan drawn simply, the mass is a guess
+  sketch base_plan on yz(-55.7 mm) { base = rect(40 mm, 55 mm, center: [10.3 mm, 0], corner: 3 mm) }
+  base = extrude(base_plan, 13 mm)
+  sketch fan_plan on yz(-48.7 mm) { opening = circle(d: 29 mm, center: [10.3 mm, 0]) - circle(d: 13 mm, center: [10.3 mm, 0]) }
+  opening = cut(fan_plan, depth: 10 mm)
+  sketch fin_plan on yz(-46.7 mm) { gaps = repeat(rect(45 mm, 1.8 mm), at: [[10.3 mm, 18 mm], [10.3 mm, 21.5 mm], [10.3 mm, 25 mm], [10.3 mm, -18 mm], [10.3 mm, -21.5 mm], [10.3 mm, -25 mm]]) }
+  gaps = cut(fin_plan, depth: 12 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

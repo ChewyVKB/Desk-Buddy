@@ -1,0 +1,12 @@
+partdown 3
+// Coordinates: head frame. Origin on the tilt axis, front is -Y.
+part "Touch plug" {
+  mass 3 g
+  color "#1a1b1d"
+  bought
+  designation "Adafruit 1826 micro-USB plug, used without its shell"
+  // rough: only what stands outside the socket
+  sketch plug_plan on yz(46.5 mm) { plug = rect(6 mm, 8.5 mm, center: [-18.25 mm, -18.8 mm], corner: 0.5 mm) }
+  plug = extrude(plug_plan, 7.9 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

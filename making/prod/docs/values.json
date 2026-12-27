@@ -1,0 +1,169 @@
+{
+ "date": "27 December 2026",
+ "wiring_pages": [
+  "wiring",
+  "power",
+  "pinout",
+  "boards"
+ ],
+ "body": [
+  [
+   "Size",
+   "150 wide, 122 high; base ⌀ 150 mm"
+  ],
+  [
+   "Head",
+   "143 × 90 × 84 mm"
+  ],
+  [
+   "Weight",
+   "about 0.97 kg"
+  ],
+  [
+   "Material",
+   "PETG, 13 printed parts, 328 g"
+  ],
+  [
+   "Colour",
+   "warm white with a black front"
+  ]
+ ],
+ "screen": [
+  [
+   "Panel",
+   "5.5 inch IPS, 16:9, 1440 × 2560 used on its side"
+  ],
+  [
+   "Picture",
+   "121.0 × 68.0, 260 cd/m², 50 Hz"
+  ],
+  [
+   "Touch",
+   "10 points, through one clear film"
+  ],
+  [
+   "Edge",
+   "one black front, an even 1.2 of white around it"
+  ],
+  [
+   "Night",
+   "IPS cannot burn in like OLED; it dims and goes dark"
+  ]
+ ],
+ "movement": [
+  [
+   "Pan",
+   "±150°"
+  ],
+  [
+   "Tilt",
+   "−15° to +35°"
+  ],
+  [
+   "Motors",
+   "2 × ROBOTIS XL330-M288-T"
+  ],
+  [
+   "Follows",
+   "a face or a voice, sideways and up and down"
+  ]
+ ],
+ "senses": [
+  [
+   "Microphones",
+   "4 in a ring, with echo removal and direction of the voice"
+  ],
+  [
+   "Camera",
+   "5 MP with autofocus, hidden in the black strip"
+  ],
+  [
+   "Speaker",
+   "4 Ω in its own chamber, about 2 W used"
+  ],
+  [
+   "Light",
+   "70 lights in a ring under the base"
+  ]
+ ],
+ "computer": [
+  [
+   "Module",
+   "Raspberry Pi CM5 Lite, 4 GB, on CM5-NANO-B"
+  ],
+  [
+   "Links",
+   "Wi-Fi and Bluetooth from the module"
+  ],
+  [
+   "System",
+   "Raspberry Pi OS, 64 bit"
+  ],
+  [
+   "Helper",
+   "optional hub in Docker on a home server"
+  ]
+ ],
+ "power": [
+  [
+   "Input",
+   "USB-C, 12 V, at least 2 A (Raspberry Pi 27 W supply)"
+  ],
+  [
+   "Normal",
+   "12.5 W (calculated)"
+  ],
+  [
+   "Worst second",
+   "23.7 W, 1.97 A (calculated)"
+  ],
+  [
+   "Inside",
+   "5 V, 5 A regulator; fuses 0.5 A and 1.1 A"
+  ],
+  [
+   "PRIVATE",
+   "switch opens the power wires of microphones, speaker and camera"
+  ]
+ ],
+ "limits": [
+  [
+   "Tips over at",
+   "4.1 N at the top edge (calculated)"
+  ],
+  [
+   "Neck",
+   "30 N sideways with a factor of 2.2 (estimate)"
+  ],
+  [
+   "Inside air",
+   "about 45 °C head, 48 °C base (rough estimate)"
+  ],
+  [
+   "Room",
+   "15 to 30 °C, dry, indoors"
+  ],
+  [
+   "Lift it",
+   "by the base, never by the head"
+  ]
+ ],
+ "build": [
+  [
+   "Printer",
+   "180 × 180 bed, PETG"
+  ],
+  [
+   "Parts",
+   "about $751, tools extra"
+  ],
+  [
+   "Skills",
+   "soldering, a multimeter, patience"
+  ],
+  [
+   "Later",
+   "threads and a spare plug for a helping hand"
+  ]
+ ]
+}

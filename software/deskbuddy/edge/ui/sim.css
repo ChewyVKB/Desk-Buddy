@@ -1,0 +1,17 @@
+@font-face { font-family: Round; src: url(fonts/Fredoka.woff2) format("woff2"); font-weight: 300 700; }
+@font-face { font-family: Text; src: url(fonts/Atkinson.woff2) format("woff2"); font-weight: 200 800; }
+* { box-sizing: border-box; }
+body { margin: 0; height: 100vh; overflow: hidden; font: 400 17px/1.4 Text, system-ui, sans-serif; color: #22242f; display: grid;
+  grid-template-rows: minmax(0, 1fr) auto auto; background: linear-gradient(#a99c8f 0 56%, #b8ab9d 78%); }
+#room { position: relative; min-height: 0; }
+#screen { width: 1104px; height: 621px; border: 0; border-radius: 30px; background: #000; }
+#away { position: absolute; left: 50%; top: 24px; transform: translateX(-50%); margin: 0; padding: 12px 24px; border-radius: 24px; background: #22242f; color: #fff; z-index: 5; }
+#talk { display: flex; gap: 10px; width: min(620px, 92vw); margin: 0 auto; padding: 12px 0; }
+#talk input { flex: 1; min-width: 0; height: 52px; font: inherit; border: 0; border-radius: 26px; padding: 0 24px; background: #fff; color: inherit; }
+#talk input::placeholder { color: #6b6d77; }
+button { font: 500 16px/1.2 Round, system-ui, sans-serif; color: inherit; cursor: pointer; }
+#talk button, nav button { min-height: 44px; border: 0; border-radius: 26px; padding: 8px 20px; background: #fff; }
+#talk button, nav button[aria-pressed=true] { background: #22242f; color: #fff; }
+nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; padding: 0 12px 20px; }
+nav i { width: 18px; }
+:is(button, input):focus-visible { outline: 3px solid #ff9c57; outline-offset: 2px; }

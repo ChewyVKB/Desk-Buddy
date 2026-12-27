@@ -1,0 +1,14 @@
+partdown 3
+// Coordinates: head frame. Origin on the tilt axis, front is -Y.
+part "Computer cooler" {
+  mass 45 g
+  color "#2f3236"
+  bought
+  designation "Waveshare CM5 cooler"
+  // rough: fins drawn as a comb, no fan blades
+  sketch base_plan on xz(-40 mm) { base = rect(56 mm, 41 mm, center: [0, 17 mm], corner: 2 mm) }
+  base = extrude(base_plan, 12.7 mm)
+  sketch fin_plan on xz(-31 mm) { gaps = repeat(rect(2.2 mm, 45 mm), at: row(from: [-24 mm, 17 mm], to: [24 mm, 17 mm], count: 13)) }
+  gaps = cut(fin_plan, depth: 10 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

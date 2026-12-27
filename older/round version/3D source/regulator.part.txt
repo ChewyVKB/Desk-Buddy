@@ -1,0 +1,13 @@
+partdown 3
+// Coordinates: base frame. Origin on the pan axis at the desk, front is -Y.
+part "5 V regulator" {
+  mass 4 g
+  color "#123a2c"
+  bought
+  designation "Pololu D24V50F5"
+  sketch board_plan on xy(3.6 mm) { board = turn(rect(17.8 mm, 17.8 mm, center: [47 mm, 0]), 12 deg) }
+  board = extrude(board_plan, 1.6 mm)
+  sketch coil_plan on xy(5.1 mm) { coil = turn(rect(8 mm, 8 mm, center: [45 mm, 2 mm], corner: 1 mm), 12 deg) + turn(circle(d: 6.3 mm, center: [52 mm, -4 mm]), 12 deg) }
+  coil = extrude(coil_plan, 7.2 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

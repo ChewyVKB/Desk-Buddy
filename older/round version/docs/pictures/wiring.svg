@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 800" font-family="'Atkinson Hyperlegible',Arial,sans-serif"><style>.t{font-size:15px;font-weight:700;fill:#1F2430;text-anchor:middle}.s{font-size:12.5px;fill:#5B6270;text-anchor:middle}.l{font-size:12.5px;font-weight:700}.h{font-size:19px;font-weight:700;fill:#1F2430}</style><rect width="1160" height="800" fill="#fff"/>
+<rect x="16" y="16" width="590" height="690" rx="28" fill="#F5F6F8"/><text x="40" y="48" class="h">Base</text>
+<rect x="626" y="16" width="128" height="690" rx="28" fill="#ECEEF2"/><text x="690" y="48" class="h" text-anchor="middle">Neck</text><text x="690" y="68" class="s">9 wires, one loop</text>
+<rect x="774" y="16" width="370" height="690" rx="28" fill="#F5F6F8"/><text x="798" y="48" class="h">Head</text>
+<path d="M170 105 L230 105" fill="none" stroke="#E07A1F" stroke-width="3" stroke-linecap="round" />
+<path d="M300 130 L300 196" fill="none" stroke="#E07A1F" stroke-width="3" stroke-linecap="round" />
+<circle cx="300" cy="163" r="4.5" fill="#E07A1F"/>
+<path d="M300 163 L109 163 Q100 163 100 172 L100 215" fill="none" stroke="#E07A1F" stroke-width="3" stroke-linecap="round" />
+<text x="312" y="152" class="l" fill="#E07A1F" text-anchor="start">12 V</text>
+<path d="M100 275 L100 330" fill="none" stroke="#E07A1F" stroke-width="3" stroke-linecap="round" />
+<text x="112" y="308" class="l" fill="#E07A1F" text-anchor="start">12 V while LIVE</text>
+<path d="M178 372 L222 372" fill="none" stroke="#8B5CF6" stroke-width="3" stroke-linecap="round" />
+<path d="M100 414 L100 468" fill="none" stroke="#8A93A5" stroke-width="3" stroke-linecap="round" />
+<path d="M370 226 L681 226 Q690 226 699 226 L850 226" fill="none" stroke="#D33A3A" stroke-width="5" stroke-linecap="round" />
+<text x="490" y="216" class="l" fill="#D33A3A" text-anchor="middle">5 V and GND, two wires each</text>
+<circle cx="415" cy="226" r="4.5" fill="#D33A3A"/>
+<path d="M415 226 L415 300" fill="none" stroke="#D33A3A" stroke-width="3" stroke-linecap="round" />
+<circle cx="560" cy="226" r="4.5" fill="#D33A3A"/>
+<path d="M560 226 L560 551 Q560 560 551 560 L520 560" fill="none" stroke="#D33A3A" stroke-width="3" stroke-linecap="round" />
+<path d="M490 330 L681 330 Q690 330 699 330 L941 330 Q950 330 950 339 L950 380" fill="none" stroke="#D33A3A" stroke-width="3" stroke-linecap="round" />
+<text x="690" y="320" class="l" fill="#D33A3A" text-anchor="middle">camera 5 V</text>
+<path d="M415 360 L415 410" fill="none" stroke="#D33A3A" stroke-width="3" stroke-linecap="round" />
+<text x="425" y="392" class="l" fill="#D33A3A" text-anchor="start">5 V while PRIVATE</text>
+<path d="M498 440 L591 440 Q600 440 609 440 L681 440 Q690 440 699 440 L791 440 Q800 440 800 431 L800 309 Q800 300 809 300 L850 300" fill="none" stroke="#1C9A6C" stroke-width="3" stroke-linecap="round" />
+<text x="690" y="430" class="l" fill="#1C9A6C" text-anchor="middle">sense</text>
+<path d="M520 590 L681 590 Q690 590 699 590 L813 590 Q822 590 822 581 L822 285 Q822 276 831 276 L850 276" fill="none" stroke="#1C9A6C" stroke-width="3" stroke-linecap="round" />
+<text x="690" y="580" class="l" fill="#1C9A6C" text-anchor="middle">ring light data</text>
+<path d="M178 390 L191 390 Q200 390 200 399 L200 679 Q200 688 209 688 L681 688 Q690 688 699 688 L1051 688 Q1060 688 1060 679 L1060 592" fill="none" stroke="#2F6FDB" stroke-width="3" stroke-linecap="round" />
+<text x="690" y="678" class="l" fill="#2F6FDB" text-anchor="middle">USB, D+ and D−</text>
+<path d="M345 575 L300 575" fill="none" stroke="#D33A3A" stroke-width="3" stroke-linecap="round" />
+<path d="M345 590 L300 590" fill="none" stroke="#1C9A6C" stroke-width="3" stroke-linecap="round" />
+<path d="M1030 532 L1030 440" fill="none" stroke="#2F6FDB" stroke-width="3" stroke-linecap="round" />
+<path d="M1085 532 L1085 289 Q1085 280 1076 280 L1050 280" fill="none" stroke="#2F6FDB" stroke-width="3" stroke-linecap="round" />
+<path d="M950 190 L950 142" fill="none" stroke="#8A93A5" stroke-width="5" stroke-linecap="round" />
+<text x="960" y="170" class="l" fill="#8A93A5" text-anchor="start">22-pin flat cable</text>
+<path d="M850 250 L843.0 250.0 Q836 250 836.0 257.0 L836.0 553.0 Q836 560 843.0 560.0 L850 560" fill="none" stroke="#1C9A6C" stroke-width="3" stroke-linecap="round" />
+<path d="M910 592 L910 622" fill="none" stroke="#1C9A6C" stroke-width="3" stroke-linecap="round" />
+<rect x="32" y="75" width="138" height="58" rx="14" fill="#FFFFFF" stroke="#C9CFDA" stroke-width="1.5"/>
+<text x="101.0" y="101.0" class="t">USB-C supply</text>
+<text x="101.0" y="117.0" class="s">27 W, asks for 12 V</text>
+<rect x="230" y="80" width="140" height="50" rx="14" fill="#FFFFFF" stroke="#C9CFDA" stroke-width="1.5"/>
+<text x="300.0" y="102.0" class="t">HUSB238</text>
+<text x="300.0" y="118.0" class="s">jumper: 12 V only</text>
+<rect x="230" y="196" width="140" height="58" rx="14" fill="#FFFFFF" stroke="#C9CFDA" stroke-width="1.5"/>
+<text x="300.0" y="222.0" class="t">5 V regulator</text>
+<text x="300.0" y="238.0" class="s">Pololu, 5 A</text>
+<rect x="36" y="215" width="128" height="60" rx="14" fill="#FDECEC" stroke="#E9A0A0" stroke-width="1.5"/>
+<text x="100.0" y="242.0" class="t">Switch, side 1</text>
+<text x="100.0" y="258.0" class="s">cuts the ears</text>
+<rect x="26" y="330" width="152" height="84" rx="14" fill="#FFFFFF" stroke="#C9CFDA" stroke-width="1.5"/>
+<text x="102.0" y="361.0" class="t">Microphone board</text>
+<text x="102.0" y="377.0" class="s">sound chip</text>
+<text x="102.0" y="393.0" class="s">and amplifier</text>
+<rect x="222" y="347" width="100" height="50" rx="14" fill="#FFFFFF" stroke="#C9CFDA" stroke-width="1.5"/>
+<text x="272.0" y="369.0" class="t">Speaker</text>
+<text x="272.0" y="385.0" class="s">4 Ω</text>
+<rect x="26" y="468" width="152" height="50" rx="14" fill="#FFFFFF" stroke="#C9CFDA" stroke-width="1.5"/>
+<text x="102.0" y="490.0" class="t">Microphone ring</text>
+<text x="102.0" y="506.0" class="s">24-pin flat cable</text>
+<rect x="340" y="300" width="150" height="60" rx="14" fill="#FDECEC" stroke="#E9A0A0" stroke-width="1.5"/>
+<text x="415.0" y="327.0" class="t">Switch, side 2</text>
+<text x="415.0" y="343.0" class="s">cuts the camera</text>
+<rect x="332" y="410" width="166" height="60" rx="14" fill="#FFFFFF" stroke="#C9CFDA" stroke-width="1.5"/>
+<text x="415.0" y="437.0" class="t">Red light</text>
+<text x="415.0" y="453.0" class="s">and two resistors</text>
+<rect x="345" y="545" width="175" height="60" rx="14" fill="#FFFFFF" stroke="#C9CFDA" stroke-width="1.5"/>
+<text x="432.5" y="572.0" class="t">Level shifter</text>
+<text x="432.5" y="588.0" class="s">330 Ω, 470 µF</text>
+<rect x="215" y="555" width="85" height="56" rx="14" fill="#FFFFFF" stroke="#C9CFDA" stroke-width="1.5"/>
+<text x="257.5" y="580.0" class="t">Glow ring</text>
+<text x="257.5" y="596.0" class="s">56 lights</text>
+<rect x="850" y="92" width="200" height="50" rx="14" fill="#FFFFFF" stroke="#C9CFDA" stroke-width="1.5"/>
+<text x="950.0" y="114.0" class="t">Round touch screen</text>
+<text x="950.0" y="130.0" class="s">its 5 V comes from pins 2 and 6</text>
+<rect x="850" y="190" width="200" height="130" rx="14" fill="#FFFFFF" stroke="#C9CFDA" stroke-width="1.5"/>
+<text x="950.0" y="236.0" class="t">CM5 on CM5-NANO-A</text>
+<text x="950.0" y="252.0" class="s">5 V: pins 2, 4 · GND: 6, 9</text>
+<text x="950.0" y="268.0" class="s">servos: pins 8, 10 · ring: 19</text>
+<text x="950.0" y="284.0" class="s">sense: 11 · buzzer: 12</text>
+<rect x="890" y="380" width="165" height="60" rx="14" fill="#FFFFFF" stroke="#C9CFDA" stroke-width="1.5"/>
+<text x="972.5" y="407.0" class="t">Camera</text>
+<text x="972.5" y="423.0" class="s">XIAO + OV5640</text>
+<rect x="850" y="532" width="120" height="60" rx="14" fill="#FFFFFF" stroke="#C9CFDA" stroke-width="1.5"/>
+<text x="910.0" y="559.0" class="t">Tilt servo</text>
+<text x="910.0" y="575.0" class="s">ID 2</text>
+<rect x="850" y="622" width="120" height="50" rx="14" fill="#FFFFFF" stroke="#C9CFDA" stroke-width="1.5"/>
+<text x="910.0" y="644.0" class="t">Pan servo</text>
+<text x="910.0" y="660.0" class="s">ID 1, in the neck</text>
+<rect x="1000" y="532" width="126" height="60" rx="14" fill="#FFFFFF" stroke="#C9CFDA" stroke-width="1.5"/>
+<text x="1063.0" y="559.0" class="t">USB hub</text>
+<text x="1063.0" y="575.0" class="s">CH334F</text>
+<line x1="30" y1="735" x2="56" y2="735" stroke="#E07A1F" stroke-width="4" stroke-linecap="round"/><text x="64" y="739.5" font-size="13.5" fill="#1F2430">12 V</text>
+<line x1="124" y1="735" x2="150" y2="735" stroke="#D33A3A" stroke-width="4" stroke-linecap="round"/><text x="158" y="739.5" font-size="13.5" fill="#1F2430">5 V</text>
+<line x1="210" y1="735" x2="236" y2="735" stroke="#2F6FDB" stroke-width="4" stroke-linecap="round"/><text x="244" y="739.5" font-size="13.5" fill="#1F2430">USB data</text>
+<line x1="336" y1="735" x2="362" y2="735" stroke="#1C9A6C" stroke-width="4" stroke-linecap="round"/><text x="370" y="739.5" font-size="13.5" fill="#1F2430">signals</text>
+<line x1="454" y1="735" x2="480" y2="735" stroke="#8B5CF6" stroke-width="4" stroke-linecap="round"/><text x="488" y="739.5" font-size="13.5" fill="#1F2430">speaker</text>
+<line x1="572" y1="735" x2="598" y2="735" stroke="#8A93A5" stroke-width="4" stroke-linecap="round"/><text x="606" y="739.5" font-size="13.5" fill="#1F2430">flat cable</text>
+<text x="30" y="768" font-size="13.5" fill="#1F2430"><tspan font-weight="700">Leave out on purpose:</tspan> the red 5 V wire in the USB cables to the microphone board and to the camera. With it, the switch would not cut them off.</text>
+<text x="30" y="788" font-size="13.5" fill="#5B6270">Every board also shares GND. The camera's 5 V passes through a 1N5817 diode. The servos take 5 V and GND from the head side of the neck wires.</text></svg>

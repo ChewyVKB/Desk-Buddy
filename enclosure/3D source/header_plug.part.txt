@@ -1,0 +1,12 @@
+partdown 3
+// Coordinates: head frame. Origin on the tilt axis, front is -Y.
+part "Computer plug" {
+  mass 4 g
+  color "#1a1b1d"
+  bought
+  designation "2 x 10 crimp plug and pin strip, 2.54 mm"
+  // rough: drawn over pins 1 to 20 if they are at the upper end. Not known which end: both are kept free
+  sketch plug_plan on yz(-36.7 mm) { plug = rect(5.1 mm, 25.6 mm, center: [11.8 mm, 12.8 mm]) }
+  plug = extrude(plug_plan, 14 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

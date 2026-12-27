@@ -1,0 +1,125 @@
+partdown 3
+// Coordinates: head frame. Origin on the tilt axis, front is -Y.
+part "Head shell" {
+  material "PETG"
+  color "#e9e6df"
+  // rough: supports go inside only, under the closed back
+  made by print(walls: 4, infill: 25, supports: true)
+  // rows of the outline: depth, half width, half height, corner radius
+  let front_rows = [
+    [-24.100 mm, 71.194 mm, 44.744 mm, 11.994 mm],
+    [-23.950 mm, 71.305 mm, 44.855 mm, 12.105 mm],
+    [-23.750 mm, 71.417 mm, 44.967 mm, 12.217 mm],
+    [-23.500 mm, 71.512 mm, 45.062 mm, 12.312 mm],
+    [-23.200 mm, 71.579 mm, 45.129 mm, 12.379 mm],
+    [-22.900 mm, 71.600 mm, 45.150 mm, 12.400 mm]]
+  let mid_rows = [
+    [-22.900 mm, 71.600 mm, 45.150 mm, 12.400 mm],
+    [-19.500 mm, 71.600 mm, 45.150 mm, 12.662 mm],
+    [-15.500 mm, 71.600 mm, 45.150 mm, 13.573 mm],
+    [-11.900 mm, 71.600 mm, 45.150 mm, 14.855 mm]]
+  let back_rows = [
+    [-11.900 mm, 71.600 mm, 45.150 mm, 14.855 mm],
+    [-1.322 mm, 71.445 mm, 45.052 mm, 20.257 mm],
+    [5.425 mm, 70.980 mm, 44.759 mm, 24.104 mm],
+    [11.175 mm, 70.207 mm, 44.271 mm, 27.010 mm],
+    [16.322 mm, 69.129 mm, 43.592 mm, 28.945 mm],
+    [21.021 mm, 67.752 mm, 42.724 mm, 29.898 mm],
+    [25.354 mm, 66.081 mm, 41.670 mm, 29.904 mm],
+    [29.367 mm, 64.123 mm, 40.435 mm, 29.113 mm],
+    [33.088 mm, 61.888 mm, 39.025 mm, 28.098 mm],
+    [36.537 mm, 59.383 mm, 37.446 mm, 26.961 mm],
+    [39.724 mm, 56.622 mm, 35.705 mm, 25.708 mm],
+    [42.658 mm, 53.614 mm, 33.809 mm, 24.342 mm],
+    [45.344 mm, 50.375 mm, 31.766 mm, 22.871 mm],
+    [47.785 mm, 46.916 mm, 29.585 mm, 21.301 mm],
+    [49.986 mm, 43.255 mm, 27.276 mm, 19.639 mm],
+    [51.947 mm, 39.405 mm, 24.848 mm, 17.891 mm],
+    [53.672 mm, 35.385 mm, 22.313 mm, 16.066 mm],
+    [55.163 mm, 31.211 mm, 19.682 mm, 14.171 mm],
+    [56.422 mm, 26.902 mm, 16.964 mm, 12.214 mm],
+    [57.454 mm, 22.477 mm, 14.174 mm, 10.205 mm],
+    [58.265 mm, 17.954 mm, 11.321 mm, 8.151 mm],
+    [58.861 mm, 13.352 mm, 8.420 mm, 6.062 mm],
+    [59.253 mm, 8.693 mm, 5.482 mm, 3.947 mm],
+    [59.455 mm, 3.997 mm, 2.520 mm, 1.815 mm]]
+  let inner_mid = [
+    [-14.100 mm, 69.600 mm, 43.150 mm, 12.113 mm],
+    [-12.200 mm, 69.600 mm, 43.150 mm, 12.855 mm]]
+  let inner_back = [
+    [-12.200 mm, 69.600 mm, 43.150 mm, 12.855 mm],
+    [-1.874 mm, 69.449 mm, 43.056 mm, 18.262 mm],
+    [4.712 mm, 68.997 mm, 42.776 mm, 22.121 mm],
+    [10.326 mm, 68.246 mm, 42.310 mm, 25.049 mm],
+    [15.350 mm, 67.198 mm, 41.661 mm, 27.014 mm],
+    [19.937 mm, 65.860 mm, 40.831 mm, 28.006 mm],
+    [24.167 mm, 64.235 mm, 39.824 mm, 28.058 mm],
+    [28.084 mm, 62.332 mm, 38.644 mm, 27.322 mm],
+    [31.717 mm, 60.159 mm, 37.297 mm, 26.370 mm],
+    [35.084 mm, 57.725 mm, 35.788 mm, 25.303 mm],
+    [38.195 mm, 55.040 mm, 34.123 mm, 24.126 mm],
+    [41.059 mm, 52.117 mm, 32.311 mm, 22.845 mm],
+    [43.681 mm, 48.968 mm, 30.358 mm, 21.464 mm],
+    [46.064 mm, 45.606 mm, 28.274 mm, 19.991 mm],
+    [48.212 mm, 42.046 mm, 26.068 mm, 18.430 mm],
+    [50.127 mm, 38.305 mm, 23.748 mm, 16.790 mm],
+    [51.811 mm, 34.397 mm, 21.325 mm, 15.077 mm],
+    [53.266 mm, 30.340 mm, 18.810 mm, 13.299 mm],
+    [54.495 mm, 26.151 mm, 16.213 mm, 11.463 mm],
+    [55.503 mm, 21.849 mm, 13.546 mm, 9.577 mm],
+    [56.294 mm, 17.452 mm, 10.820 mm, 7.650 mm],
+    [56.876 mm, 12.979 mm, 8.047 mm, 5.689 mm],
+    [57.259 mm, 8.451 mm, 5.239 mm, 3.704 mm],
+    [57.456 mm, 3.885 mm, 2.409 mm, 1.703 mm]]
+  let clip01 = formula(v, is: min(1, max(0, v)))
+  // a rounded rectangle as one closed line: s runs from the middle of a side, around a corner, to the middle of the top
+  let along = formula(s, w, h, r, is: [(w - r) * (1 - clip01((s - 11 / 16) * 16 / 5)) + r * cos(90 deg * clip01((s - 3 / 16) * 2)), (h - r) * clip01(s * 16 / 3) + r * sin(90 deg * clip01((s - 3 / 16) * 2))])
+  let odd = formula(q, is: q - 2 * floor(q / 2))
+  let quarter = formula(q, f, y, w, h, r, is: [(2 * floor((q - 1.5) * (q - 1.5) / 2 + 0.001) - 1) * along(f + odd(q) * (1 - 2 * f), w, h, r)[0], y, (1 - 2 * odd(floor(q / 2 + 0.001))) * along(f + odd(q) * (1 - 2 * f), w, h, r)[1]])
+  let loop = formula(row, is: plot(t, from: 0, to: 4, count: 65, at: quarter(floor(t + 0.001) - 4 * floor(t / 4 + 0.001), t - floor(t + 0.001), row[0], row[1], row[2], row[3])))
+  let front_skin = plot(j, from: 0, to: 5, count: 6, at: loop(front_rows[j]))
+  let mid_skin = plot(j, from: 0, to: 3, count: 4, at: loop(mid_rows[j]))
+  let back_skin = plot(j, from: 0, to: 23, count: 24, at: loop(back_rows[j]))
+  outside = sew([front_skin, mid_skin, back_skin])
+  let in_mid = plot(j, from: 0, to: 1, count: 2, at: loop(inner_mid[j]))
+  let in_back = plot(j, from: 0, to: 23, count: 24, at: loop(inner_back[j]))
+  hollow = cut(sew: [in_mid, in_back])
+  param screw_x = 5.5 mm in 5..6 mm "Rear screws, half spacing"
+  // front pocket: a thin wall stands around the black face and the frame behind it
+  sketch pocket_plan on xz(24.6 mm) { pocket = rect(140.8 mm, 87.9 mm, corner: 11.2 mm) }
+  front_pocket = cut(pocket_plan, depth: 8.9 mm)
+  // why: rounder corners at the back of the pocket keep the wall there as thick as elsewhere
+  sketch deep_plan on xz(15.7 mm) { deep = rect(140.8 mm, 87.9 mm, corner: 13.4 mm) }
+  deep_pocket = cut(deep_plan, depth: 3 mm)
+  // ledge all round that the head frame rests against, so a push on the screen goes into the shell. Its front slopes, so it prints without supports
+  sketch ledge_plan on xz(10.6 mm) { ledge = rect(142 mm, 89.2 mm, corner: 14 mm) - rect(137.4 mm, 84.4 mm, corner: 12 mm) }
+  ledge = extrude(ledge_plan, 2.55 mm)
+  ledge_slope = chamfer(edges(ledge.front, ledge.sides), 1.7 mm)
+  sketch head_room_plan on xz(13.3 mm) { heads = repeat(circle(d: 5.6 mm), at: [[52 mm, 40.2 mm], [12 mm, 40.2 mm], [-52 mm, 40.2 mm], [52 mm, -40.2 mm], [29 mm, -40.2 mm], [-29 mm, -40.2 mm], [-52 mm, -40.2 mm]]) }
+  head_room = cut(head_room_plan, depth: 2.8 mm)
+  // why: the hole for the neck is closed at the front, so the white edge around the face has no seam. Its rear edge clears the neck when the head looks fully up
+  sketch slot_side on yz { side = polygon([[-15.7 mm, -60 mm], [-15.7 mm, -38 mm], [10 mm, -30 mm], [42.8 mm, -14 mm], [60 mm, -38.6 mm], [60 mm, -60 mm]]) }
+  neck_slot = cut(slot_side, depth: 51.2 mm, both: true)
+  // block for the two rear screws. It also holds the yoke in place from behind
+  sketch block_near on xz(-43.2 mm) { b = rect(22 mm, 12.4 mm, center: [0, 21.6 mm], corner: 3 mm) }
+  sketch block_far on place(origin: [0, 52.9 mm, 21.6 mm], z: [0, -0.857, -0.514], x: [1, 0, 0]) { b = rect(24 mm, 14.4 mm, corner: 3 mm) }
+  block = loft([block_near, block_far])
+  sketch screw_plan on xz(-40 mm) { holes = circle(d: 3.4 mm, center: [screw_x, 22.8 mm]) + circle(d: 3.4 mm, center: [-screw_x, 22.8 mm]) }
+  screw_holes = cut(screw_plan, depth: 30 mm)
+  sketch head_plan on xz(-45.7 mm) { holes = circle(d: 6.4 mm, center: [screw_x, 22.8 mm]) + circle(d: 6.4 mm, center: [-screw_x, 22.8 mm]) }
+  head_recesses = cut(head_plan, depth: 20 mm)
+  // warm air leaves through the back
+  let tall = formula(x, is: 13 mm * sqrt(1 - x * x / (50 mm * 50 mm)))
+  let pill = formula(x, is: slot(from: [x, -tall(x)], to: [x, tall(x)], width: 2.4 mm))
+  sketch vent_plan on xz(-20 mm) { vents = pill(0 mm) + pill(8 mm) + pill(-8 mm) + pill(16 mm) + pill(-16 mm) + pill(24 mm) + pill(-24 mm) + pill(32 mm) + pill(-32 mm) + pill(40 mm) + pill(-40 mm) }
+  vents = cut(vent_plan, depth: 45 mm)
+  // cool air enters from below, beside the fan
+  let gill = formula(x, is: slot(from: [x, -4 mm], to: [x, 20 mm], width: 2.6 mm))
+  sketch intake_plan on xy(-30 mm) { slots = gill(-35 mm) + gill(-41 mm) + gill(-47 mm) + gill(-53 mm) + gill(-59 mm) }
+  intake = cut(intake_plan, depth: 20 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_r = place(origin: [screw_x, 45.7 mm, 22.8 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame screw_l = place(origin: [-screw_x, 45.7 mm, 22.8 mm], z: [0, 1, 0], x: [1, 0, 0])
+  // printed with the face opening on the bed
+  frame print_bed = place(origin: [0, -24.1 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

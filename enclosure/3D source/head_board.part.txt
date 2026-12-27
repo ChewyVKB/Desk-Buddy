@@ -1,0 +1,22 @@
+partdown 3
+// Coordinates: head frame. Origin on the tilt axis, front is -Y. Stands on edge beside the neck.
+part "Head board" {
+  mass 12 g
+  color "#1d5a3a"
+  bought
+  designation "Perfboard cut to 35 x 25 mm, soldered by hand"
+  // rough: parts drawn as blocks at the places of the wiring plan, each with its plug in
+  sketch board_plan on yz(30.4 mm) { board = rect(35 mm, 25 mm, center: [7.5 mm, 1 mm], corner: 1 mm) }
+  board = extrude(board_plan, 1.6 mm)
+  holes = hole(board.right, at: [[32 mm, -7 mm, 1 mm], [32 mm, 22 mm, 1 mm]], d: 2.7 mm)
+  sketch plug_plan on yz(31.9 mm) { neck_plugs = rect(12.4 mm, 5.8 mm, center: [-2.7 mm, 9.6 mm]) + rect(17.4 mm, 5.8 mm, center: [15.1 mm, 9.6 mm]) }
+  neck_plugs = extrude(plug_plan, 9.9 mm)
+  sketch servo_plan on yz(31.9 mm) { servo_plug = rect(10 mm, 4 mm, center: [1.1 mm, -7.4 mm]) }
+  servo_plug = extrude(servo_plan, 9.1 mm)
+  sketch can_plan on yz(31.9 mm) { can = circle(d: 8 mm, center: [-0.1 mm, 0]) }
+  can = extrude(can_plan, 11.6 mm)
+  sketch low_plan on yz(31.9 mm) { low = rect(8 mm, 7.6 mm, center: [11 mm, 0.6 mm]) + rect(8 mm, 7 mm, center: [20 mm, -7.6 mm]) }
+  low_parts = extrude(low_plan, 3.6 mm)
+  frame screws = axis(holes, at: board.right)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,15 @@
+[Unit]
+Description=Desk Buddy
+After=pipewire.service wireplumber.service
+
+[Service]
+ExecStart=%h/.local/share/deskbuddy/venv/bin/deskbuddy robot
+Environment=PYTHONUNBUFFERED=1
+Restart=always
+RestartSec=4
+# The neck lowers the head before it lets go.
+TimeoutStopSec=15
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target

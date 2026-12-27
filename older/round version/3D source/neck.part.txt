@@ -1,0 +1,78 @@
+partdown 3
+// Coordinates: base frame at pan 0. Origin on the pan axis at the desk, front is -Y.
+part "Neck" {
+  material "PETG"
+  color "#2b2d30"
+  made by print(walls: 4, infill: 50)
+  param lean = 5 deg in 4..8 deg "Lean of the tilt servo"
+  let cy = -12 mm
+  let cz = 83.5 mm
+  let ly = sin(lean)
+  let lz = -cos(lean)
+  // turntable, which rides on a thin slippery tape on the base
+  sketch disc_plan on xy(17 mm) { disc = circle(r: 22.8 mm) }
+  disc = extrude(disc_plan, 1.9 mm)
+  // hood over the pan servo, open at its right end where the servo slides in
+  sketch hood_plan on xy(18.5 mm) { hood = rect(41.1 mm, 24 mm, center: [4.05 mm, 0.4 mm], corner: [6 mm, 1.5 mm, 1.5 mm, 6 mm]) }
+  hood = extrude(hood_plan, 26.9 mm)
+  // why: outside the turntable the hood stays 0.5 above the dark deck skin
+  sketch hover_plan on xy(19.3 mm) { outer = circle(r: 40 mm) - circle(r: 22.8 mm) }
+  hover = cut(hover_plan, depth: 5 mm)
+  // why: this tab meets a block in the base at 157 degrees, so turning the head by hand can't wind up the wires
+  sketch stop_plan on xy(17 mm) { stop = (circle(r: 24.6 mm) - circle(r: 21 mm)) & polygon([[0, 0], [100 mm * sin(7 deg), 100 mm * cos(7 deg)], [-100 mm * sin(7 deg), 100 mm * cos(7 deg)]]) }
+  stop_tab = extrude(stop_plan, 1.1 mm)
+  // left cheek, which holds the tilt servo by its back
+  sketch cheek_plan on yz(-15.5 mm) {
+    foot = polygon([[-11.6 mm, 40 mm], [12.4 mm, 40 mm], [12.4 mm, 46 mm], [cy + 14 mm * ly + 10.7 mm * cos(lean), cz + 14 mm * lz + 10.7 mm * ly], [cy + 20 mm * ly - 10.7 mm * cos(lean), cz + 20 mm * lz - 10.7 mm * ly], [-11.6 mm, 46 mm]], corner: [0, 0, 0, 5 mm, 5 mm, 0])
+    pad = rect(22.2 mm, 37 mm, center: [cy + 7.65 mm * ly, cz + 7.65 mm * lz], turn: lean, corner: 2.5 mm)
+    cheek = foot + pad
+  }
+  cheek = extrude(cheek_plan, 4 mm)
+  // web that stiffens the cheek
+  sketch web_plan on xz(2.5 mm) { web = polygon([[-12.5 mm, 44 mm], [10 mm, 44 mm], [-12.5 mm, 58 mm]]) }
+  web = extrude(web_plan, 5 mm, down: true)
+  // pocket for the pan servo and the wires beside it
+  sketch pocket_plan on xy(42.2 mm) { pocket = rect(40 mm, 20.4 mm, center: [10.3 mm, 0])
+    wires = rect(5.4 mm, 16 mm, center: [-11.8 mm, 0], corner: 2 mm) }
+  pocket = cut(pocket_plan, depth: 23.3 mm)
+  // opening for the horn, and the hole for the wires
+  sketch horn_plan on xy(19.2 mm) { horn = slot(from: [0, 0], to: [40 mm, 0], width: 17.4 mm)
+    mouth = rect(20 mm, 20.4 mm, center: [31.6 mm, 0])
+    wires = rect(4.6 mm, 14 mm, center: [-12.2 mm, 0], corner: 2 mm) }
+  horn_slot = cut(horn_plan, depth: 3.2 mm)
+  // windows for the servo plug and the wires
+  sketch window_plan on xz(-5 mm) { plug = rect(21 mm, 11 mm, center: [8.5 mm, 35.5 mm], corner: 2 mm)
+    wires = rect(6 mm, 11 mm, center: [-11.5 mm, 35.5 mm], corner: 2 mm) }
+  windows = cut(window_plan, depth: 9 mm)
+  // four screws through the roof into the back of the pan servo
+  sketch roof_plan on xy(45.4 mm) { holes = repeat(circle(d: 2.3 mm), at: grid(center: [7.5 mm, 0], count: [2, 2], step: [30 mm, 16 mm])) }
+  roof_holes = cut(roof_plan, depth: 5 mm)
+  sketch roof_heads on xy(45.4 mm) { heads = circle(d: 4.4 mm, center: [-7.5 mm, -8 mm]) + slot(from: [22.5 mm, -8 mm], to: [32 mm, -8 mm], width: 4.4 mm) }
+  roof_recess = cut(roof_heads, depth: 1.2 mm)
+  // four screws through the cheek into the back of the tilt servo
+  let at_servo = formula(u, v, is: [cy + u * ly + v * cos(lean), cz + u * lz + v * ly])
+  let cheek_points = [at_servo(-7.5 mm, -8 mm), at_servo(-7.5 mm, 8 mm), at_servo(22.5 mm, -8 mm), at_servo(22.5 mm, 8 mm)]
+  sketch cheek_hole_plan on yz(-10.5 mm) { holes = repeat(circle(d: 2.3 mm), at: cheek_points) }
+  cheek_holes = cut(cheek_hole_plan, depth: 6 mm)
+  sketch cheek_head_plan on yz(-14 mm) { heads = repeat(circle(d: 4.4 mm), at: cheek_points) }
+  cheek_heads = cut(cheek_head_plan, depth: 3 mm)
+  // left pivot: raised ring for the bearing, a screw hole and a pocket for its nut
+  sketch pivot_plan on yz(-16 mm) { ring = circle(d: 5.2 mm, center: [cy, cz]) }
+  pivot_ring = extrude(pivot_plan, 1 mm)
+  sketch pivot_hole on yz(-11 mm) { hole = circle(d: 3.3 mm, center: [cy, cz]) }
+  pivot_screw = cut(pivot_hole, depth: 6 mm)
+  sketch nut_plan on yz(-11.5 mm) { nut = move(ngon(6, across: 5.7 mm), by: [cy, cz]) }
+  nut_pocket = cut(nut_plan, depth: 2.6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame pan_seat = place(origin: [0, 0, 19.2 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame tilt_seat = place(origin: [11.5 mm, cy, cz], z: [1, 0, 0], x: [0, ly, lz])
+  frame tilt = place(origin: [0, cy, cz], z: [-1, 0, 0], x: [0, 0, 1])
+  frame roof_screw_a = place(origin: [-7.5 mm, -8 mm, 44.2 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame roof_screw_b = place(origin: [22.5 mm, -8 mm, 44.2 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame cheek_screw_a = place(origin: [-14 mm, cheek_points[0][0], cheek_points[0][1]], z: [-1, 0, 0], x: [0, 1, 0])
+  frame cheek_screw_b = place(origin: [-14 mm, cheek_points[1][0], cheek_points[1][1]], z: [-1, 0, 0], x: [0, 1, 0])
+  frame cheek_screw_c = place(origin: [-14 mm, cheek_points[2][0], cheek_points[2][1]], z: [-1, 0, 0], x: [0, 1, 0])
+  frame cheek_screw_d = place(origin: [-14 mm, cheek_points[3][0], cheek_points[3][1]], z: [-1, 0, 0], x: [0, 1, 0])
+  frame nut_seat = place(origin: [-14 mm, cy, cz], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(origin: [0, 0, 17 mm], z: [0, 0, -1], x: [1, 0, 0])
+}

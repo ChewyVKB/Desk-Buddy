@@ -1,0 +1,16 @@
+partdown 3
+// Coordinates: base frame. Origin on the pan axis at the desk, front is -Y.
+part "Base board" {
+  mass 14 g
+  color "#1d5a3a"
+  bought
+  designation "Perfboard cut to 40 x 30 mm, soldered by hand"
+  // rough: parts drawn as blocks at the places of the wiring plan, none more than 6 mm above the board
+  sketch board_plan on xy(6 mm) { board = rect(40 mm, 30 mm, center: [-1 mm, 50.8 mm], corner: 3.5 mm) - circle(d: 2.7 mm, center: [-18 mm, 51 mm]) - circle(d: 2.7 mm, center: [16 mm, 51 mm]) }
+  board = extrude(board_plan, 1.6 mm)
+  sketch high_plan on xy(7.5 mm) { high = rect(14 mm, 8.9 mm, center: [-12.3 mm, 58.4 mm], corner: 1 mm) + rect(14 mm, 7.9 mm, center: [-12.3 mm, 40.6 mm], corner: 1 mm) + rect(19.3 mm, 6.6 mm, center: [5.3 mm, 59.7 mm]) + rect(5 mm, 2.4 mm, center: [9.2 mm, 53.3 mm]) }
+  high_parts = extrude(high_plan, 6.1 mm)
+  sketch low_plan on xy(7.5 mm) { low = rect(12.5 mm, 8.8 mm, center: [5.4 mm, 47.8 mm]) + rect(6.3 mm, 2.4 mm, center: [9.2 mm, 38.1 mm]) }
+  low_parts = extrude(low_plan, 2.6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

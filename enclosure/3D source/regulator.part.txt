@@ -1,0 +1,18 @@
+partdown 3
+// Coordinates: base frame. Origin on the pan axis at the desk, front is -Y.
+part "5 V regulator" {
+  mass 4 g
+  color "#123a2c"
+  bought
+  designation "Pololu D24V50F5"
+  // board, holes and total height from the maker's page; the row of wire holes faces the back. rough: parts on both sides drawn as blocks
+  sketch board_plan on xy(8.5 mm) { board = turn(rect(17.8 mm, 20.3 mm, center: [58 mm, 0]) - circle(d: 2.18 mm, center: [64.73 mm, 8 mm]) - circle(d: 2.18 mm, center: [51.27 mm, -8 mm]), 1 deg) }
+  board = extrude(board_plan, 1.6 mm)
+  sketch coil_plan on xy(10 mm) { coil = turn(rect(7 mm, 7 mm, center: [54.4 mm, 1 mm], corner: 1 mm), 1 deg) + turn(circle(d: 6.3 mm, center: [62.4 mm, 0.5 mm]), 1 deg) + turn(circle(d: 6.3 mm, center: [60 mm, -6.6 mm]), 1 deg) }
+  coil = extrude(coil_plan, 6.3 mm)
+  sketch chip_plan on xy(7.5 mm) { chips = turn(rect(11 mm, 12 mm, center: [58 mm, 0]), 1 deg) }
+  chips = extrude(chip_plan, 1.1 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_a = place(origin: [64.73 mm * cos(1 deg) - 8 mm * sin(1 deg), 64.73 mm * sin(1 deg) + 8 mm * cos(1 deg), 10.1 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_b = place(origin: [51.27 mm * cos(1 deg) + 8 mm * sin(1 deg), 51.27 mm * sin(1 deg) - 8 mm * cos(1 deg), 10.1 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

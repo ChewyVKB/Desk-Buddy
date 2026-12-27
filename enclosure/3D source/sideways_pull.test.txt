@@ -1,0 +1,60 @@
+{
+ "title": "Pull on the head",
+ "format": "5.160",
+ "target": 2,
+ "body": "neck",
+ "inputs": [
+  "shell.mass + display.mass + frame_.mass"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=dt3ry8n2166136261;axis=z;parts=067zc,1,1 1t0rn,1,0 2blx4,1,0 3pyn6,1,0 4h9r5,2,2 4iv5w,8,1 4ogih,2,0 6jxvo,2,0 7n5jg,1,1 7w25x,1,0 8fuu8,1,0 8q8dn,2,0 bnyp0,1,0 cie9w,12,0 czyni,51,19 dx7hp,2,2 fcib6,1,0 gzcab,5,1 h1tgr,2,0 hog37,1,1 j841z,1,1 jup99,1,1 kg11u,1,0 kg9dn,1,0 l06al,1,0 l5ops,1,1 l7dy2,1,0 m0qi7,1,0 modrc,8,0 mvgdy,1,0 o3t56,1,0 ojlhd,1,0 otr1t,1,0 q1b6r,1,0 rrmd8,1,0 s2uxo,1,1 st93s,1,1 swmsk,1,0 syq3g,1,0 ub3i2,1,0 vgill,1,0 vlkmn,1,0 vqtfi,1,1 vs39u,1,1 wi3sj,10,0 wwq0e,1,0 wz857,8,0 xn2uk,1,1 y568m,1,0 yn7b3,1,0 zco49,1,0;067zc:contact=-24.6,24.6,-19.2,-15.2 -23.8,24.6,-17,-7 17,87.8,71.2,81.2;4h9r5:contact=-24.6,24.6,-9.5,-9.5,13.5,24.5 -23.8,24.6,-22.8,-10,0.1,10 17,87.8,19.2,50.9,42.2,86.5;4iv5w:contact=-24.6,24.6,15.1,21.1 -23.8,24.6,-23.8,-23.8 17,87.8,48.1,54.1;7n5jg:contact=-24.6,24.6,-24.6,24.6 -23.8,24.6,-23.8,24.6 17,87.8,31,87.8;czyni:contact=-24.6,24.6,-21,0.9,7.6,24.4 -23.8,24.6,-23.8,-8.8,-5,9.9 17,87.8,17,50.6,55.3,86.3;dx7hp:contact=-24.6,24.6,-8,13.5,8,16.5 -23.8,24.6,-20,-8,-4,8 17,87.8,17,68.2,19.2,84.2;gzcab:contact=-24.6,24.6,-13.2,-10.8 -23.8,24.6,-15.2,-8.8 17,87.8,73.5,79;hog37:contact=-24.6,24.6,-24.6,24.6 -23.8,24.6,-23.8,24.6 17,87.8,18.5,18.8;j841z:contact=-24.6,24.6,-24.6,24.6 -23.8,24.6,-23.8,24.6 17,87.8,32.8,87.8;jup99:contact=-24.6,24.6,-22.7,22.7 -23.8,24.6,-22.7,22.7 17,87.8,17,17;l5ops:contact=-24.6,24.6,-20.5,24.6 -23.8,24.6,5,24.6 17,87.8,43.9,62.3;s2uxo:contact=-24.6,24.6,-24.6,-22.7 -23.8,24.6,-2.8,2.4 17,87.8,76.2,87.8;st93s:contact=-24.6,24.6,-24.6,24.6 -23.8,24.6,-23.8,24.6 17,87.8,17,20;vqtfi:contact=-24.6,24.6,-24.6,-20.7 -23.8,24.6,19.4,24.6 17,87.8,87.8,87.8;vs39u:contact=-24.6,24.6,-24.6,-23.2 -23.8,24.6,-23.8,21.1 17,87.8,48.2,87.8;xn2uk:contact=-24.6,24.6,-20.4,21.8 -23.8,24.6,-20.8,24.6 17,87.8,66.2,87.8;l5ops:material=PETG;j841z:material=PETG;7n5jg:material=PETG;czyni:material=304 stainless;shell.mass + display.mass + frame_.mass @ shell.mass:g1:76.96819 display.mass:g1:170 frame_.mass:g1:68.06254 @ shell.mass+display.mass+frame_.mass=315.0307;xn2uk:layout=2190,0,0.7,5.2,83.5,49.2,48.4,70.8;j841z:layout=12100,0,0,1.6,76.2,49.2,48.4,70.8;7n5jg:layout=12900,0,0,5.7,76.2,49.2,48.4,70.8;2blx4:layout=10500,0,0,-31.1,76.2,49.2,48.4,70.8;4h9r5:layout=1560,20,4.8,-5.7,49.7,49.2,48.4,70.8;czyni:layout=1780,51.7,7.1,-5,57.8,49.2,48.4,70.8;making=1m1iik0;weighed=i3fuk1,kaify3 227w81,kaify3 rbgr3z,qhhciq;#=a44ukm",
+  "touches": "0=1;0:l5ops=0.38;0:j841z=1;0:7n5jg=1;0:4h9r5=0.27;0:czyni=1;1=1;1:j841z=1;1:7n5jg=1;1:4h9r5=1;2=1;2:xn2uk=0.4;2:j841z=1;2:7n5jg=1;2:4h9r5=0.27;2:czyni=1",
+  "strength": "formed=",
+  "answer": "source=dt3ry8n2166136261;axis=z;solid=2497245672;strength=2496372735;up=[0,0,1];asked=4257005388;seconds=23",
+  "edges": "7moihg=x -9.5~24 -16.2~24.6 middle max0:-6.35 min1:21.35|roof_holes hole [0,0,-1] from [-8.65,-9.15,42.2] to [-6.35,-6.85,46] 0t7z-c520-314-c1a1-bc5u-@nioz|roof_holes hole [0,0,-1] from [21.35,-9.15,42.2] to [23.65,-6.85,46] 0t7z-nsam-314-sn75-bvlm-@kzjg;1uvxbiy=x 2~2 -13.2~17.5 median min0:-9.5 max:17.5,y -12~-12 -21.77~-0.92 middle min:-21.77 max:-0.92,z 76.2~76.2 51.94~85.52 near max:85.52 min1:73.35|cheek flat [1,0,0] from [-9.5,-23.79,45.4] to [-9.5,12.4,87.76] 0t7z-lpm3-58-@hxra|nut_pocket flat [0,0,1] from [-13.2,-13.65,73.35] to [-9.5,-10.35,73.35] 0t7z-lpm3-100-@fi7i"
+ },
+ "partBox": [
+  [-24.6,-23.79,17],
+  [24.6,24.6,87.76]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": "60 s",
+ "temperature": "45 °C",
+ "clamps": [
+  {
+   "name": "Motor screws",
+   "faces": [
+    "roof_holes hole [0,0,-1] from [-8.65,-9.15,42.2] to [-6.35,-6.85,46] 0t7z-c520-314-c1a1-bc5u-@nioz",
+    "roof_holes hole [0,0,-1] from [21.35,-9.15,42.2] to [23.65,-6.85,46] 0t7z-nsam-314-sn75-bvlm-@kzjg",
+    "roof_holes hole [0,0,-1] from [-8.65,6.85,42.2] to [-6.35,9.15,45.4] 0t7z-bkrc-314-bvlm-sn75-@91xt",
+    "roof_holes hole [0,0,-1] from [21.35,6.85,42.2] to [23.65,9.15,45.4] 0t7z-seke-314-bc5u-c1a1-@saci"
+   ]
+  },
+  {
+   "name": "Motor's back",
+   "faces": [
+    "pocket flat [0,0,-1] from [-16.2,-10.2,42.2] to [24.6,10.2,42.2] 0t7z-lpm3-94-@vx6x"
+   ],
+   "rests": true,
+   "between": {
+    "x": ["-9.5 mm","24 mm"]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Pull on the head",
+   "faces": [
+    "cheek_holes hole [-1,0,0] from [-13.2,-21.77,81.82] to [-9.5,-19.47,84.12] 0t7z-c520-314-dwpz-le20-@bial",
+    "cheek_holes hole [-1,0,0] from [-13.2,-5.83,83.22] to [-9.5,-3.53,85.52] 0t7z-ag7t-314-y08o-dpsl-@qugu",
+    "cheek_holes hole [-1,0,0] from [-13.2,-19.16,51.94] to [-9.5,-16.86,54.24] 0t7z-nbtd-314-dpsl-y08o-@ae73",
+    "cheek_holes hole [-1,0,0] from [-13.2,-3.22,53.33] to [-9.5,-0.92,55.63] 0t7z-nayw-314-le20-dwpz-@621k",
+    "post_hole hole [-1,0,0] from [13.7,-3.22,53.33] to [17.5,-0.92,55.63] 0t7z-lpm3-314-@5gw7"
+   ],
+   "through": ["2 mm","-12 mm","76.2 mm"],
+   "force": ["30 N",0,"-10 N"]
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+partdown 3
+part "Ball bearing" {
+  mass 1.5 g
+  color "#c9ccd1"
+  bought
+  designation "623ZZ"
+  sketch ring_plan on xy {
+    outer = circle(d: 10 mm) - circle(d: 8.2 mm)
+   
+    inner = circle(d: 5 mm) - circle(d: 3 mm) }
+  rings = extrude(ring_plan, 4 mm)
+  sketch shield_plan on xy(0.5 mm) { shield = circle(d: 8.6 mm) - circle(d: 4.6 mm) }
+  shield = extrude(shield_plan, 3 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

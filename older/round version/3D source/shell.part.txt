@@ -1,0 +1,61 @@
+partdown 3
+// Coordinates: head frame. Origin on the tilt axis, front is -Y.
+part "Head shell" {
+  material "PETG"
+  color "#e9e6df"
+  made by print(walls: 4, infill: 20)
+  param r = 63.5 mm in 63..64 mm "Half width of the head"
+  param top = 67.65 mm in 66..69 mm "Dome height"
+  param full = 4 mm in 2..5 mm "Fullness of the brow"
+  param wall = 2 mm in 1.6..2.4 mm "Wall"
+  param slot_half = 27.5 mm in 27..29 mm "Half width of the neck slot"
+  param slot_top = -26.8 mm in -28..-26 mm "Upper edge of the neck slot, from the tilt axis"
+  // height gained toward the front, so the camera fits above the glass
+  let brow = formula(y, is: full * max(0, (20 mm - y) / 41.8 mm) * max(0, (20 mm - y) / 41.8 mm) * max(0, (20 mm - y) / 41.8 mm))
+  // eases from the round lower half into the taller upper half with no visible line
+  let ease = formula(s, is: s * s * (3 - 2 * s))
+  let zed = formula(a, b, s, y, is: a * s + max(0, s) * ease(max(0, s)) * (b - a + brow(y) / sqrt(1 - y * y / (a * a) + 0.0001)))
+  // why: below the tilt axis this is an exact sphere, so the gap over the base stays the same at every tilt
+  let pebble = formula(a, b, is: plot(turn, from: 0 deg, to: 360 deg, count: 61, at: plot(lat, from: -28 deg, to: 90 deg, count: 33, at: [a * cos(lat) * cos(turn), a * sin(lat), zed(a, b, cos(lat) * sin(turn), a * sin(lat))])))
+  outside = sew([pebble(r, top)])
+  hollow = cut(sew: [pebble(r - wall, top - wall)])
+  // front opening, behind the black face plate
+  front_cut = cut(above: xz(21.8 mm))
+  // room for the edge of the round display
+  sketch rim_plan on xz(21.8 mm) { bore = circle(r: 58 mm) }
+  rim_bore = cut(rim_plan, depth: 2.3 mm)
+  // room for the camera above the glass
+  sketch camera_plan on xz(21.8 mm) { pocket = rect(9.4 mm, 6.4 mm, center: [0, 63.1 mm], corner: 1 mm) }
+  camera_pocket = cut(camera_plan, depth: 9.8 mm)
+  // neck slot, open at the front so the shell slides on from behind
+  // why: its straight upper edge clears the neck when the head looks fully up
+  sketch slot_side on yz { side = polygon([[-60 mm, -14 mm], [0, 0], [0, slot_top], [80 mm, slot_top], [80 mm, -90 mm], [-60 mm, -90 mm]]) }
+  neck_slot = cut(slot_side, depth: 2 * slot_half, both: true)
+  slot_corners = fillet(edges(near: [slot_half, 48.5 mm, slot_top]) + edges(near: [-slot_half, 48.5 mm, slot_top]), 5 mm)
+  // the two lower tips beside the chin, rounded
+  sketch tip_plan on xy(-45 mm) {
+    tip = rect(3 mm, 3 mm, center: [slot_half + 1 mm, -20.8 mm]) - circle(r: 2.5 mm, center: [slot_half + 2.5 mm, -19.3 mm])
+    tips = tip + mirror(tip, across: y)
+  }
+  soft_tips = cut(tip_plan, depth: 20 mm)
+  // bosses for the two rear screws
+  sketch boss_r0 on xz(-45 mm) { c = circle(r: 4.5 mm, center: [33.5 mm, 15 mm]) }
+  sketch boss_r1 on place(origin: [33.5 mm, 50.6 mm, 15 mm], z: [-0.54, -0.81, -0.23], x: [0.81, -0.54, 0]) { c = circle(r: 5.2 mm) }
+  boss_r = loft([boss_r0, boss_r1])
+  boss_l = mirror(boss_r, across: yz)
+  sketch screw_plan on xz(-44 mm) { holes = circle(r: 1.7 mm, center: [33.5 mm, 15 mm]) + circle(r: 1.7 mm, center: [-33.5 mm, 15 mm]) }
+  screw_holes = cut(screw_plan, depth: 20 mm)
+  sketch head_plan on xz(-47.8 mm) { holes = circle(r: 3.2 mm, center: [33.5 mm, 15 mm]) + circle(r: 3.2 mm, center: [-33.5 mm, 15 mm]) }
+  head_recesses = cut(head_plan, depth: 20 mm)
+  // round vent behind the cooler
+  let arc_slot = formula(q, is: stroke([q * cos(asin(2.6 mm / q)), 2.6 mm], arc([q * cos(60 deg - asin(2.6 mm / q)), q * sin(60 deg - asin(2.6 mm / q))], center: [0, 0], way: ccw), width: 1.8 mm))
+  sketch vent_plan on place(origin: [0, 30 mm, 15 mm], z: [0, -1, 0], x: [1, 0, 0]) {
+    vents = spin(arc_slot(8 mm), count: 6) + spin(arc_slot(13 mm), count: 6) + spin(arc_slot(18 mm), count: 6) + spin(arc_slot(23 mm), count: 6)
+  }
+  vents = cut(vent_plan, depth: 45 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screws = place(origin: [33.5 mm, 47.8 mm, 15 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame screws_l = place(origin: [-33.5 mm, 47.8 mm, 15 mm], z: [0, 1, 0], x: [1, 0, 0])
+  // printed with the face opening on the bed
+  frame print_bed = place(origin: [0, -21.8 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

@@ -1,0 +1,29 @@
+partdown 3
+// Coordinates: head frame. Origin on the tilt axis, front is -Y. Seen from the front, HDMI at the top.
+part "Touch screen" {
+  mass 170 g
+  color "#0b0c0e"
+  bought
+  designation "Waveshare 5.5inch 1440x2560 LCD, SKU 23112, display only"
+  // rough: glass and depth from the maker's drawing, sockets and posts read from its photo (0.7 mm either way), the mass is a guess
+  sketch glass_plan on xz(23 mm) { glass = rect(140.4 mm, 74.76 mm, corner: 4 mm) }
+  glass = extrude(glass_plan, 1.5 mm)
+  sketch panel_plan on xz(21.3 mm) { panel = rect(129 mm, 71 mm) }
+  panel = extrude(panel_plan, 1.8 mm)
+  sketch lit_plan on glass.front { lit = rect(121.96 mm, 68.9 mm) }
+  lit = cut(lit_plan, depth: 0.3 mm)
+  sketch board_plan on xz(19.8 mm) { board = rect(128.4 mm, 69 mm, corner: 1 mm) - rect(37 mm, 13.2 mm, center: [-21.5 mm, 35 mm]) - rect(18.4 mm, 12 mm, center: [55.5 mm, -18.8 mm]) }
+  board = extrude(board_plan, 1.6 mm)
+  let post_at = [[48.6 mm, 31.8 mm], [18.1 mm, 23.8 mm], [-40 mm, 23.8 mm], [-61.9 mm, 17.1 mm], [59.7 mm, -30.8 mm], [18.1 mm, -25.1 mm], [-40 mm, -25.1 mm], [-61.9 mm, -30.1 mm]]
+  sketch post_plan on xz(19.9 mm) { posts = repeat(circle(d: 5 mm) - circle(d: 2.1 mm), at: post_at) }
+  posts = extrude(post_plan, 4.1 mm, down: true)
+  sketch hdmi_plan on xz(19.9 mm) { hdmi = rect(15 mm, 11.5 mm, center: [-12.6 mm, 24.05 mm]) }
+  hdmi = extrude(hdmi_plan, 6.3 mm, down: true)
+  sketch small_plan on xz(19.9 mm) { power = rect(7.6 mm, 5.5 mm, center: [-32.8 mm, 25.65 mm])
+    touch = rect(5.5 mm, 7.6 mm, center: [43.55 mm, -18.8 mm])
+    buttons = rect(4 mm, 3 mm, center: [44.5 mm, -3 mm]) + rect(4 mm, 3 mm, center: [44.5 mm, -8.9 mm]) }
+  small = extrude(small_plan, 2.8 mm, down: true)
+  sketch jack_plan on xz(19.9 mm) { jack = rect(6.5 mm, 12 mm, center: [9.7 mm, 23.8 mm]) }
+  jack = extrude(jack_plan, 5.1 mm, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

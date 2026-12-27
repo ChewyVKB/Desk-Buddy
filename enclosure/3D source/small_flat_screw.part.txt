@@ -1,0 +1,12 @@
+partdown 3
+// Flat head level with 0, shank below. Threads are left out.
+part "Small flat-head screw" {
+  material "304 stainless"
+  color "#6f7378"
+  bought
+  designation "DIN 965 M2 x 4"
+  sketch half_plan on xz { half = polygon([[0, 0], [1.9 mm, 0], [1.9 mm, -0.3 mm], [1 mm, -1.2 mm], [1 mm, -4 mm], [0, -4 mm]]) }
+  screw = revolve(half_plan, axis: y)
+  drive = hole(screw.top, at: [0, 0], d: 1.2 mm, depth: 0.7 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

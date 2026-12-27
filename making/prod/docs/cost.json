@@ -1,0 +1,53 @@
+{
+ "total": 751.29,
+ "needed": 665.62,
+ "wires": 71,
+ "feet": 12,
+ "face_screws": 7,
+ "screen_screws": 6,
+ "regholes": "13.5 × 16.0 mm apart",
+ "clear_text": "5 to 11 mm between head and base over the whole travel, 6 mm at the lower stop, 0.5 mm at the tightest spot between neck and yoke",
+ "strength_text": "Computer estimates, no lab: the neck holds 30 N of sideways push at the head with a factor of {nf:.1f}, the head frame 25 N on one corner with a factor of {ff:.1f}, if the layers bond well. A badly printed neck could break at about 25 N. Not checked: a fall, the yoke, the threads in the plastic, and slow bending over the years. Print the neck solid and lift the robot by its base.",
+ "heat_text": "Worked out by hand, about ±50 %, nothing measured. In a 25 °C room, in normal use: about 45 °C inside the head and 48 °C inside the base. After a long stretch at full load: about 54 and 56 °C. A room 10 °C warmer adds about 10 °C to all of them. PETG starts to soften near 75 to 80 °C. The hottest part is the 5 V regulator: its chips run at about 85 to 95 °C, and the board stands on nylon spacers, which should keep the floor below it at roughly 50 to 58 °C, and about 67 °C after a very long stretch at full load. The air slots in the base let the hottest air out near the regulator but cool the base by less than 1 °C, so the light ring stays dim on purpose. The top of the base sits about 1.5 mm above the regulator's tallest part and gets about as hot as the floor. The heat test in the build guide checks both places.",
+ "heat_short": "about 45 °C head, 48 °C base (rough estimate)",
+ "screw_source": {
+  "M2 x 8 self-tapping, pan head": "in the servo boxes",
+  "M2.5 x 6 pan head": "parts list",
+  "M3 x 8 pan head": "parts list",
+  "M3 x 10 flat head (ISO 10642)": "parts list",
+  "M2 x 4 machine screw, pan head": "parts list",
+  "M2 x 4 machine screw, flat head (DIN 965)": "parts list",
+  "M3 nut (ISO 4032)": "parts list",
+  "M3 heat-set insert, 4.6 across x 5.7 long, 4.0 hole": "parts list",
+  "M2.5 washer, 6 across x 0.5": "parts list"
+ },
+ "other_where": {
+  "M3 nut (ISO 4032)": "four under the microphone board, one in the neck",
+  "M3 heat-set insert, 4.6 across x 5.7 long, 4.0 hole": "base body (4), floor (4, for a later arm), back of the head frame (2)",
+  "M2.5 washer, 6 across x 0.5": "six at the screen, two at the base board"
+ },
+ "qty": {
+  "M2.5 x 6 pan head": 32,
+  "M3 x 8 round head": 5,
+  "M3 x 10 flat head": 10,
+  "M3 nuts": 10,
+  "Rubber feet": 3,
+  "M2 x 8 self-tapping": 20
+ },
+ "note": {
+  "M2.5 x 6 pan head": "29 are used.",
+  "M3 x 8 round head": "3 are used.",
+  "M3 x 10 flat head": "8 are used.",
+  "M3 nuts": "5 are used.",
+  "Rubber feet": "Three packs of four. Sold out here on 27 December 2026. Any stick-on foot 8 mm across will do.",
+  "M2 x 8 self-tapping": "17 are used. The two servo boxes are said to hold ten each. No separate shop found.",
+  "M2 x 4 flat head, 100 pieces": "2 are used, under the regulator.",
+  "M2 x 4 pan head, 25 pieces": "2 are used, on the regulator.",
+  "M2.5 washers": "8 are used. No price found; expect a few dollars.",
+  "Nylon spacers M2, 5 mm": "2 are used. Nylon, not brass: metal would lead the regulator’s heat into the floor. The price is the lowest in a listing with several sizes.",
+  "Extra weight for the base": "23 pieces of 5 g are used. Steel, not lead. Any 5 g steel stick-on wheel weights of about 19 × 12 × 3 mm will do; measure one before printing the floor.",
+  "Heat-set inserts M3, 100 pieces": "10 are used. 4.6 mm outside, 5.7 mm long.",
+  "Board for the two small circuits": "Each small board is cut from the middle of its own piece. Two of the three pieces are used."
+ },
+ "drop": []
+}

@@ -1,0 +1,15 @@
+partdown 3
+// Coordinates: base frame. Origin on the pan axis at the desk, front is -Y.
+part "Speaker" {
+  mass 15 g
+  color "#1a1b1d"
+  bought
+  designation "Same Sky CES-40277-44-L200"
+  let u = [cos(-37 deg), sin(-37 deg)]
+  sketch box_plan on xy(3.5 mm) { box = turn(rect(27.06 mm, 40 mm, center: [51.8 mm, 0], corner: 2 mm), -37 deg) }
+  box = extrude(box_plan, 7.95 mm)
+  soft = fillet(edges(box.top, box.sides), 1 mm)
+  sketch port_plan on place(origin: [71 mm * u[0], 71 mm * u[1], 7.3 mm], z: [u[0], u[1], 0], x: [-u[1], u[0], 0]) { port = slot(from: [-8 mm, 0], to: [8 mm, 0], width: 3 mm) }
+  port = cut(port_plan, depth: 8 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,20 @@
+# The folders Claude Code and Codex may work in. Copy to ~/.config/deskbuddy/bridge.toml on the machine that has them.
+
+[bridge]
+host = "0.0.0.0"            # 127.0.0.1 would let in only this machine
+port = 8799
+at_once = 2
+robot_key = ""              # what `deskbuddy pair` showed on the robot; edits need its signature
+
+[projects.homelab-docs]
+path = "~/homelab-docs"
+about = "Notes about the homelab: services, addresses, how things are set up"
+mode = "read"               # the agent can look, but never change anything
+
+# [projects.website]
+# path = "~/code/website"
+# about = "My website"
+# mode = "write"            # the robot still asks for your finger before each task that may edit
+# agents = ["claude", "codex"]
+# minutes = 45
+# claude_may_run = ["Bash(npm test:*)", "Bash(git diff:*)"]

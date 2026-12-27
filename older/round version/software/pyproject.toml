@@ -1,0 +1,50 @@
+[project]
+name = "deskbuddy"
+version = "1.0.0"
+description = "A small desk robot: study partner, assistant and homelab companion"
+requires-python = ">=3.12"
+readme = "README.md"
+dependencies = [
+  "anthropic>=2.25", "openai>=3.76", "mcp>=2.4", "fastapi", "uvicorn[standard]", "websockets", "httpx2", "pydantic>=2.10",
+  "pyyaml", "numpy", "cryptography", "fsrs>=6.3", "icalendar", "recurring-ical-events", "sherpa-onnx", "sentencepiece",
+  "pypdf", "python-multipart", "tzdata",
+]
+
+[project.optional-dependencies]
+# gpiozero and lgpio come with Raspberry Pi OS (apt), because lgpio has no ready-made build on PyPI for this Python.
+robot = ["sounddevice", "opencv-python-headless", "pyserial", "pyusb"]
+build = ["hatchling>=1.27"]
+dev = ["pytest", "pytest-asyncio", "ruff", "mypy", "playwright", "types-PyYAML"]
+
+[project.scripts]
+deskbuddy = "deskbuddy.__main__:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["deskbuddy"]
+
+[tool.ruff]
+line-length = 124
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "S", "ASYNC", "C4", "RUF", "SIM"]
+ignore = ["S101", "S311", "S603", "S607", "S608", "RUF001", "RUF002", "RUF003", "SIM105", "SIM108", "SIM117", "S105", "S110",
+          "B008", "ASYNC109", "ASYNC110", "RUF012"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S", "ASYNC", "B", "RUF"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+ignore_missing_imports = true
+plugins = ["pydantic.mypy"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]

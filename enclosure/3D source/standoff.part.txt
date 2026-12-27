@@ -1,0 +1,10 @@
+partdown 3
+part "Nylon spacer" {
+  material "nylon 6/6" (density: 1140 kg/m3)
+  color "#ece9e0"
+  bought
+  designation "Nylon hex spacer M2 x 5, inside thread both ends, 4 across"
+  sketch plan on xy { hex = ngon(6, across: 4 mm) - circle(d: 1.6 mm) }
+  body = extrude(plan, 5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,29 @@
+partdown 3
+// Coordinates: head frame. Origin on the tilt axis, front is -Y.
+part "Face plate" {
+  material "PETG"
+  color "#0c0d0f"
+  // rough: supports stand only under the two thin side rails, which hide behind the glass
+  made by print(walls: 4, infill: 60, supports: true)
+  param cam_x = 1 mm in 0..2 mm "Camera, sideways"
+  param cam_z = 39.4 mm in 39.2..39.7 mm "Camera, above the tilt axis"
+  let face = formula(is: rect(140.4 mm, 87.5 mm, corner: 11 mm))
+  // the two black strips, level with the glass
+  sketch strip_plan on xz(22.3 mm) { strips = face() - rect(150 mm, 75.16 mm) - circle(d: 4.4 mm, center: [cam_x, cam_z]) - rect(3 mm, 3 mm, center: [cam_x, cam_z - 1.6 mm]) }
+  strips = extrude(strip_plan, 2.2 mm)
+  // their backs, which rest on the head frame, with gaps for the camera and the power plug
+  sketch wall_plan on xz(15.8 mm) {
+    walls = (rect(150 mm, 5.9 mm, center: [0, 40.55 mm]) + rect(150 mm, 5.9 mm, center: [0, -40.55 mm])) & offset(face(), -0.3 mm)
+    camera = rect(8.9 mm, 20 mm, center: [cam_x, 42 mm])
+    plug = rect(13 mm, 20 mm, center: [-32.75 mm, 42 mm])
+    keep = walls - camera - plug
+  }
+  walls = extrude(wall_plan, 6.6 mm)
+  // rails behind the overhanging ends of the glass, which make it one part
+  sketch rail_plan on xz(15.8 mm) { rails = (rect(4.6 mm, 80 mm, center: [67.4 mm, 0]) + rect(4.6 mm, 80 mm, center: [-67.4 mm, 0])) & offset(face(), -0.3 mm) }
+  rails = extrude(rail_plan, 6.4 mm)
+  sketch pilot_plan on xz(21.3 mm) { pilots = repeat(circle(d: 2.1 mm), at: [[52 mm, 40.2 mm], [12 mm, 40.2 mm], [-52 mm, 40.2 mm], [52 mm, -40.2 mm], [29 mm, -40.2 mm], [-29 mm, -40.2 mm], [-52 mm, -40.2 mm]]) }
+  pilots = cut(pilot_plan, depth: 6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, -24.5 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

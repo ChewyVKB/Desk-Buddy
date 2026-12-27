@@ -1,0 +1,11 @@
+partdown 3
+// Coordinates: as the switch. A small push-on cap, so no bare metal shows.
+part "Switch cap" {
+  material "PETG"
+  color "#e9e6df"
+  made by print(walls: 3, infill: 100)
+  sketch half_plan on place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0]) { half = path([1.4 mm, 0], line([2.1 mm, 0]), line([2.3 mm, 0.6 mm]), line([2.3 mm, 6.9 mm]), arc([0, 9.2 mm], center: [0, 6.9 mm], way: ccw), line([0, 7.2 mm]), line([1.4 mm, 7.2 mm])) }
+  cap = revolve(half_plan, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

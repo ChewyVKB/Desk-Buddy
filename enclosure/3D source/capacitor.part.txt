@@ -1,0 +1,14 @@
+partdown 3
+// Coordinates: base frame. Origin on the pan axis at the desk, front is -Y.
+part "Light ring capacitor" {
+  mass 1.5 g
+  color "#2a3550"
+  bought
+  designation "470 uF 16 V capacitor, 10 mm across, 11 mm long"
+  // lies on foam tape beside the start of the light strip
+  sketch can_plan on xz(3.5 mm) { can = circle(d: 10 mm, center: [-61.4 mm, 9.3 mm]) }
+  can = extrude(can_plan, 11 mm, down: true)
+  sketch tape_plan on xy(3.5 mm) { tape = rect(6 mm, 10 mm, center: [-61.4 mm, 2 mm]) }
+  tape = extrude(tape_plan, 0.9 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+// Coordinates: head frame. Origin on the tilt axis, front is -Y.
+part "Computer module" {
+  mass 12 g
+  color "#1f3a2a"
+  bought
+  designation "Raspberry Pi Compute Module 5 Lite, 4 GB, wireless (CM5104000)"
+  sketch board_plan on yz(-41 mm) { board = rect(40 mm, 55 mm, center: [10.3 mm, 0], corner: 3 mm) }
+  board = extrude(board_plan, 1.2 mm)
+  sketch chip_plan on yz(-42.6 mm) { chip = rect(17 mm, 17 mm, center: [10.3 mm, 0]) }
+  chip = extrude(chip_plan, 1.7 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

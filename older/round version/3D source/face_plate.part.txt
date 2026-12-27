@@ -1,0 +1,49 @@
+partdown 3
+// Coordinates: head frame. Origin on the tilt axis, front is -Y.
+part "Face plate" {
+  material "PETG"
+  color "#0c0d0f"
+  made by print(walls: 3, infill: 40)
+  param glass_r = 57.5 mm in 57..58 mm "Radius of the display glass"
+  param gap = 0.3 mm in 0.2..0.5 mm "Gap around the glass"
+  param chin_half = 27.2 mm in 26.5..28.7 mm "Half width of the chin"
+  let bore_r = glass_r + gap
+  let ball = formula(q, y, is: sqrt(q * q - y * y))
+  // the outline of the head (half width a, dome height b) where the plane at depth y cuts it, same numbers as in the shell
+  let brow = formula(y, is: 4 mm * max(0, (20 mm - y) / 41.8 mm) * max(0, (20 mm - y) / 41.8 mm) * max(0, (20 mm - y) / 41.8 mm))
+  let ease = formula(s, is: s * s * (3 - 2 * s))
+  let zed = formula(a, b, s, y, is: a * s + max(0, s) * ease(max(0, s)) * (b - a + brow(y) / sqrt(1 - y * y / (a * a) + 0.0001)))
+  let outline_at = formula(a, b, y, is: spline(plot(t, from: 0 deg, to: 354 deg, count: 60, at: [ball(a, y) * cos(t), zed(a, b, ball(a, y) * sin(t) / a, y)])))
+  let wedge = formula(a, b, s, is: polygon([[0, 0], [100 mm * sin(a), s * 100 mm * cos(a)], [100 mm * sin(b), s * 100 mm * cos(b)]]))
+  // lower ears, which reach behind the display and share its two lower M4 screws
+  let low = formula(is: (wedge(26 deg, 52 deg, -1) - rect(51.2 mm, 200 mm)) + (wedge(-26 deg, -52 deg, -1) - rect(51.2 mm, 200 mm)))
+  sketch flange_plan on xz(14.8 mm) { flange = ((circle(r: 57.4 mm) - circle(r: 47.5 mm)) & low()) + ((circle(r: 59 mm) - circle(r: 47.5 mm)) & low() & rect(2 * chin_half, 200 mm)) }
+  flange = extrude(flange_plan, 1.2 mm)
+  // why: beside the neck slot the ears stay inside r 57.4, so the front rim of the shell can slide over them from behind
+  sketch ear_trim on yz { over = path([-25 mm, ball(61 mm, 25 mm)], arc([-10 mm, ball(61 mm, 10 mm)], center: [0, 0], way: cw), line([-10 mm, 80 mm]), line([-25 mm, 80 mm])) }
+  ear_round = cut(ear_trim, axis: x)
+  // chin that closes the front of the neck slot, on the same sphere as the shell
+  sketch chin_plan on xz(17 mm) { chin = (circle(r: 66 mm) - circle(r: bore_r)) & rect(2 * chin_half, 40 mm, center: [0, -60 mm]) }
+  chin = extrude(chin_plan, 5.6 mm)
+  // its two ends reach further back and join the ears, on either side of the neck
+  sketch chin_end_plan on xz(14.8 mm) { ends = (circle(r: 66 mm) - circle(r: bore_r)) & (rect(2 * chin_half, 40 mm, center: [0, -60 mm]) - rect(51.2 mm, 60 mm, center: [0, -60 mm])) }
+  chin_ends = extrude(chin_end_plan, 3 mm)
+  sketch chin_trim on yz { over = path([-25 mm, ball(63.4 mm, 25 mm)], arc([-10 mm, ball(63.4 mm, 10 mm)], center: [0, 0], way: cw), line([-10 mm, 80 mm]), line([-25 mm, 80 mm])) }
+  chin_round = cut(chin_trim, axis: x)
+  // upper ears, for the two upper M4 screws
+  sketch top_ear_plan on xz(14.8 mm) { ears = (offset(outline_at(61.5 mm, 65.65 mm, -21.8 mm), -0.5 mm) - circle(r: 47.5 mm)) & (wedge(32 deg, 52 deg, 1) + wedge(-32 deg, -52 deg, 1)) }
+  top_ears = extrude(top_ear_plan, 1.2 mm)
+  sketch top_wall_plan on xz(14.8 mm) { walls = (offset(outline_at(61.5 mm, 65.65 mm, -21.8 mm), -0.5 mm) - circle(r: bore_r)) & (wedge(32 deg, 52 deg, 1) + wedge(-32 deg, -52 deg, 1)) }
+  top_walls = extrude(top_wall_plan, 7.6 mm)
+  // cheeks beside the camera
+  sketch camera_plan on xz(16.6 mm) { sides = (rect(1.5 mm, 8 mm, center: [5.45 mm, 60.6 mm]) + rect(1.5 mm, 8 mm, center: [-5.45 mm, 60.6 mm])) & (offset(outline_at(61.5 mm, 65.65 mm, -21.8 mm), -0.5 mm) - circle(r: bore_r)) }
+  camera_sides = extrude(camera_plan, 5.8 mm)
+  // the black ring, level with the glass
+  sketch ring_plan on xz(22.1 mm) { ring = offset(outline_at(63.5 mm, 67.65 mm, -21.8 mm), -0.2 mm) - circle(r: bore_r) - circle(r: 3.2 mm, center: [0, 61.85 mm]) }
+  ring = extrude(ring_plan, 2.4 mm)
+  soft_edge = fillet(edges(ring.end, ring.sides, near: [0, -24.5 mm, zed(63.5 mm, 67.65 mm, ball(63.5 mm, 21.8 mm) / 63.5 mm, -21.8 mm) - 0.2 mm]), 0.8 mm)
+  sketch m4_plan on xz { holes = repeat(circle(d: 4.4 mm), at: grid(center: [0, 0], count: [2, 2], step: [75 mm, 75 mm])) }
+  m4_holes = cut(m4_plan)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, -24.5 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

@@ -1,0 +1,84 @@
+partdown 3
+// Coordinates: base frame. Origin on the pan axis at the desk, front is -Y.
+part "Base body" {
+  material "PETG"
+  color "#e9e6df"
+  // rough: supports stand only under the deck, inside
+  made by print(walls: 4, infill: 25, supports: true)
+  param toggle_at = -115 deg in -118..-112 deg "Where the switch sits"
+  param plug_at = 50 deg in 48..52 deg "Where the power plug sits"
+  let polar = formula(a, q, is: [q * cos(a), q * sin(a)])
+  // the puck with its dished top, the seat of the turntable and the cable well, in one turned shape
+  sketch half_plan on xz {
+    half = path([0, 11 mm], line([9.4 mm, 11 mm]), line([9.4 mm, 11.9 mm]), line([26 mm, 11.9 mm]), line([26 mm, 16.5 mm]), line([43 mm, 16.5 mm]), spline([[45 mm, 16.75 mm], [47 mm, 17.35 mm], [49.5 mm, 17.8 mm]], smooth: both), line([65 mm, 17.8 mm]), spline([[67 mm, 17.57 mm], [68.9 mm, 16.89 mm], [70.5 mm, 15.81 mm], [71.75 mm, 14.4 mm], [72.53 mm, 12.76 mm], [72.8 mm, 11 mm]], smooth: start), line([72.6 mm, 6.5 mm]), line([74.1 mm, 6.5 mm]), spline([[74.6 mm, 7.4 mm], [74.92 mm, 9 mm], [75 mm, 11 mm], [74.66 mm, 13.33 mm], [73.66 mm, 15.5 mm], [72.07 mm, 17.36 mm], [70 mm, 18.79 mm], [67.59 mm, 19.69 mm], [65 mm, 20 mm]]), line([49.5 mm, 20 mm]), spline([[47 mm, 19.7 mm], [45 mm, 18.85 mm], [42.5 mm, 18.5 mm]], smooth: both), line([24.2 mm, 18.5 mm]), line([24.2 mm, 16.7 mm]), line([21.5 mm, 16.7 mm]), line([21.5 mm, 13.1 mm]), line([9.6 mm, 13.1 mm]), line([9.6 mm, 16.2 mm]), line([0, 16.2 mm]))
+  }
+  puck = revolve(half_plan, axis: y)
+  // recess for the turntable's stop tab, with a solid block left at the front
+  let front = formula(is: polygon([[0, 0], [100 mm * sin(16 deg), -100 mm * cos(16 deg)], [-100 mm * sin(16 deg), -100 mm * cos(16 deg)]]))
+  sketch stop_recess_plan on xy(18.5 mm) { recess_ring = circle(r: 25 mm) - circle(r: 22.9 mm) - front() }
+  stop_recess = cut(stop_recess_plan, depth: 1.9 mm)
+  sketch stop_block_plan on xy(16.5 mm) { stop_block = (circle(r: 24.6 mm) - circle(r: 23.2 mm)) & front() }
+  stop_block_body = extrude(stop_block_plan, 2 mm)
+  // columns for the four screws that hold the floor
+  let column_at = [polar(-78 deg, 64.5 mm), polar(30 deg, 64.5 mm), polar(118 deg, 64.5 mm), polar(198 deg, 64.5 mm)]
+  sketch column_plan on xy(6.5 mm) { columns = repeat(circle(d: 8.4 mm), at: column_at) }
+  columns = extrude(column_plan, 11.7 mm)
+  inserts = hole(columns.bottom, at: [[column_at[0][0], column_at[0][1], 6.5 mm], [column_at[1][0], column_at[1][1], 6.5 mm], [column_at[2][0], column_at[2][1], 6.5 mm], [column_at[3][0], column_at[3][1], 6.5 mm]], d: 4 mm, depth: 8 mm)
+  // pins that centre the microphone ring, which foam tape holds against the deck
+  sketch pin_plan on xy(14 mm) { pins = repeat(circle(d: 3 mm), at: ring(center: [0, 0], d: 62.5 mm, count: 3, start: 90 deg)) }
+  pins = extrude(pin_plan, 3 mm)
+  // sound holes over the four microphones
+  sketch mic_plan on xy(21 mm) { holes = repeat(circle(d: 1.5 mm), at: grid(center: [0, 0], count: [2, 2], step: [44 mm, 44 mm])) }
+  mic_holes = cut(mic_plan, depth: 6 mm)
+  // servo horn: four screws from below, and the hole for the horn's own screw
+  sketch horn_plan on xy(20 mm) { holes = repeat(circle(d: 2.3 mm), at: ring(center: [0, 0], d: 12 mm, count: 4, start: 45 deg)) + circle(d: 5 mm) }
+  horn_holes = cut(horn_plan, depth: 10 mm)
+  // way down for the wires
+  sketch wire_plan on xy(14 mm) { hole = rect(15 mm, 7 mm, center: [0, 16.5 mm], corner: 2 mm) }
+  wire_hole = cut(wire_plan, depth: 4 mm)
+  // privacy switch: an inner bracket holds it, so no nut shows outside
+  let tx = cos(toggle_at)
+  let ty = sin(toggle_at)
+  sketch bracket_plan on place(origin: [65.9 mm * tx, 65.9 mm * ty, 10.8 mm], z: [tx, ty, 0], x: [-ty, tx, 0]) { bracket = rect(20 mm, 12.5 mm, center: [0, 1.95 mm]) - slot(from: [0, 0], to: [0, -20 mm], width: 6.6 mm) }
+  bracket = extrude(bracket_plan, 2.5 mm, down: true)
+  // room for the switch body under the deck, long enough to pull it back and put it in straight
+  sketch room_plan on xy(18 mm) { room = turn(rect(19 mm, 14.4 mm, center: [52.2 mm, 0]), toggle_at) }
+  switch_room = cut(room_plan, depth: 2 mm)
+  sketch recess_plan on place(origin: [81 mm * tx, 81 mm * ty, 10.8 mm], z: [tx, ty, 0], x: [-ty, tx, 0]) { recess = slot(from: [-5.5 mm, 0], to: [10.5 mm, 0], width: 6.6 mm) }
+  recess = cut(recess_plan, depth: 7.1 mm)
+  sketch lever_plan on place(origin: [81 mm * tx, 81 mm * ty, 10.8 mm], z: [tx, ty, 0], x: [-ty, tx, 0]) { lever = slot(from: [-2.6 mm, 0], to: [2.6 mm, 0], width: 5.4 mm)
+    light = circle(d: 2.1 mm, center: [9.4 mm, 0]) }
+  lever_slot = cut(lever_plan, depth: 10 mm)
+  // room for the end of the switch's threaded neck
+  sketch neck_plan on place(origin: [72.7 mm * tx, 72.7 mm * ty, 10.8 mm], z: [tx, ty, 0], x: [-ty, tx, 0]) { neck = circle(d: 6.8 mm) }
+  neck_room = cut(neck_plan, depth: 5 mm)
+  // opening for the USB-C plug
+  let ux = cos(plug_at)
+  let uy = sin(plug_at)
+  sketch plug_plan on place(origin: [81 mm * ux, 81 mm * uy, 11.2 mm], z: [ux, uy, 0], x: [-uy, ux, 0]) { plug = slot(from: [-3 mm, 0], to: [3 mm, 0], width: 7 mm) }
+  plug_hole = cut(plug_plan, depth: 14 mm)
+  // warm air leaves at the back, just under the widest line of the rim. The slots rise toward the inside, so drips and light stay where they belong
+  let vent_at = 66.2 deg
+  sketch vent_plan on place(origin: [(75 mm + 4 mm * cos(25 deg)) * cos(vent_at), (75 mm + 4 mm * cos(25 deg)) * sin(vent_at), 9.25 mm - 4 mm * sin(25 deg)], z: [cos(25 deg) * cos(vent_at), cos(25 deg) * sin(vent_at), -sin(25 deg)], x: [-sin(vent_at), cos(vent_at), 0]) { vent = slot(from: [0, -0.7 mm], to: [0, 0.7 mm], width: 1.8 mm) }
+  vent = cut(vent_plan, depth: 8 mm)
+  vents = spin(vent, count: 18, step: 2.8 deg, about: z)
+  // hook under the socket side of the microphone ring. The ring goes in tilted, and two posts of the floor stand just below its other sides
+  sketch hook_stem_plan on xy(12.9 mm) { stem = rect(1.6 mm, 12 mm, center: [-37.4 mm, 0]) }
+  hook_stem = extrude(hook_stem_plan, 4.4 mm)
+  sketch hook_lip_plan on xy(12.9 mm) { lip = rect(1.6 mm, 12 mm, center: [-36.05 mm, 0]) }
+  hook_lip = extrude(hook_lip_plan, 1.3 mm)
+  // stops just above the speaker, the light ring's capacitor and the right-hand weights, so none of them can rise out of its place
+  let on_spk = formula(q, s, is: [q * cos(-37 deg) - s * sin(-37 deg), q * sin(-37 deg) + s * cos(-37 deg)])
+  sketch spk_stop_plan on xy(12 mm) { stops = circle(d: 5 mm, center: on_spk(51.8 mm, 15 mm)) + circle(d: 5 mm, center: on_spk(51.8 mm, -15 mm)) }
+  spk_stops = extrude(spk_stop_plan, 6.2 mm)
+  sketch cap_stop_plan on xy(14.8 mm) { stop = circle(d: 5 mm, center: [-61.4 mm, 2 mm]) }
+  cap_stop = extrude(cap_stop_plan, 3.4 mm)
+  sketch weight_stop_plan on xy(13.3 mm) { stop = rect(10 mm, 2 mm, center: [42.4 mm, 19.6 mm]) }
+  weight_stop = extrude(weight_stop_plan, 4.9 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame switch_seat = place(origin: [63.4 mm * tx, 63.4 mm * ty, 10.8 mm], z: [tx, ty, 0], x: [-ty, tx, 0])
+  frame insert_seats = axis(inserts, at: columns.bottom)
+  frame horn_screws = spin(place(origin: [6 mm * cos(45 deg), 6 mm * sin(45 deg), 11 mm], z: [0, 0, -1], x: [1, 0, 0]), count: 4, about: z)
+  frame horn_place = place(origin: [0, 0, 19.2 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 6.5 mm], z: [0, 0, -1], x: [1, 0, 0])
+}

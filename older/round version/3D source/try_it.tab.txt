@@ -1,0 +1,948 @@
+{
+ "title": "Try it",
+ "about": "It looks at your pointer. The head and motors are simulated. The eyes, lights and tracking are illustrated.",
+ "show": "world",
+ "format": "4.160",
+ "physics": 8,
+ "result": "simulated",
+ "place": "desk",
+ "scaleProp": false,
+ "props": {
+  "eye_l": {
+   "on": "screen",
+   "at": [
+    "-17 mm",
+    "-24.9 mm",
+    "2 mm"
+   ],
+   "ghost": true,
+   "shapes": [
+    {
+     "prism": [
+      [
+       "7.75 mm",
+       "4.50 mm"
+      ],
+      [
+       "7.62 mm",
+       "5.87 mm"
+      ],
+      [
+       "7.22 mm",
+       "7.18 mm"
+      ],
+      [
+       "6.57 mm",
+       "8.39 mm"
+      ],
+      [
+       "5.70 mm",
+       "9.45 mm"
+      ],
+      [
+       "4.64 mm",
+       "10.32 mm"
+      ],
+      [
+       "3.43 mm",
+       "10.97 mm"
+      ],
+      [
+       "2.12 mm",
+       "11.37 mm"
+      ],
+      [
+       "0.75 mm",
+       "11.50 mm"
+      ],
+      [
+       "-0.75 mm",
+       "11.50 mm"
+      ],
+      [
+       "-2.12 mm",
+       "11.37 mm"
+      ],
+      [
+       "-3.43 mm",
+       "10.97 mm"
+      ],
+      [
+       "-4.64 mm",
+       "10.32 mm"
+      ],
+      [
+       "-5.70 mm",
+       "9.45 mm"
+      ],
+      [
+       "-6.57 mm",
+       "8.39 mm"
+      ],
+      [
+       "-7.22 mm",
+       "7.18 mm"
+      ],
+      [
+       "-7.62 mm",
+       "5.87 mm"
+      ],
+      [
+       "-7.75 mm",
+       "4.50 mm"
+      ],
+      [
+       "-7.75 mm",
+       "-4.50 mm"
+      ],
+      [
+       "-7.62 mm",
+       "-5.87 mm"
+      ],
+      [
+       "-7.22 mm",
+       "-7.18 mm"
+      ],
+      [
+       "-6.57 mm",
+       "-8.39 mm"
+      ],
+      [
+       "-5.70 mm",
+       "-9.45 mm"
+      ],
+      [
+       "-4.64 mm",
+       "-10.32 mm"
+      ],
+      [
+       "-3.43 mm",
+       "-10.97 mm"
+      ],
+      [
+       "-2.12 mm",
+       "-11.37 mm"
+      ],
+      [
+       "-0.75 mm",
+       "-11.50 mm"
+      ],
+      [
+       "0.75 mm",
+       "-11.50 mm"
+      ],
+      [
+       "2.12 mm",
+       "-11.37 mm"
+      ],
+      [
+       "3.43 mm",
+       "-10.97 mm"
+      ],
+      [
+       "4.64 mm",
+       "-10.32 mm"
+      ],
+      [
+       "5.70 mm",
+       "-9.45 mm"
+      ],
+      [
+       "6.57 mm",
+       "-8.39 mm"
+      ],
+      [
+       "7.22 mm",
+       "-7.18 mm"
+      ],
+      [
+       "7.62 mm",
+       "-5.87 mm"
+      ],
+      [
+       "7.75 mm",
+       "-4.50 mm"
+      ]
+     ],
+     "width": "0.5 mm",
+     "finish": "glow",
+     "color": "#fff3e2"
+    }
+   ]
+  },
+  "eye_r": {
+   "on": "screen",
+   "at": [
+    "17 mm",
+    "-24.9 mm",
+    "2 mm"
+   ],
+   "ghost": true,
+   "shapes": [
+    {
+     "prism": [
+      [
+       "7.75 mm",
+       "4.50 mm"
+      ],
+      [
+       "7.62 mm",
+       "5.87 mm"
+      ],
+      [
+       "7.22 mm",
+       "7.18 mm"
+      ],
+      [
+       "6.57 mm",
+       "8.39 mm"
+      ],
+      [
+       "5.70 mm",
+       "9.45 mm"
+      ],
+      [
+       "4.64 mm",
+       "10.32 mm"
+      ],
+      [
+       "3.43 mm",
+       "10.97 mm"
+      ],
+      [
+       "2.12 mm",
+       "11.37 mm"
+      ],
+      [
+       "0.75 mm",
+       "11.50 mm"
+      ],
+      [
+       "-0.75 mm",
+       "11.50 mm"
+      ],
+      [
+       "-2.12 mm",
+       "11.37 mm"
+      ],
+      [
+       "-3.43 mm",
+       "10.97 mm"
+      ],
+      [
+       "-4.64 mm",
+       "10.32 mm"
+      ],
+      [
+       "-5.70 mm",
+       "9.45 mm"
+      ],
+      [
+       "-6.57 mm",
+       "8.39 mm"
+      ],
+      [
+       "-7.22 mm",
+       "7.18 mm"
+      ],
+      [
+       "-7.62 mm",
+       "5.87 mm"
+      ],
+      [
+       "-7.75 mm",
+       "4.50 mm"
+      ],
+      [
+       "-7.75 mm",
+       "-4.50 mm"
+      ],
+      [
+       "-7.62 mm",
+       "-5.87 mm"
+      ],
+      [
+       "-7.22 mm",
+       "-7.18 mm"
+      ],
+      [
+       "-6.57 mm",
+       "-8.39 mm"
+      ],
+      [
+       "-5.70 mm",
+       "-9.45 mm"
+      ],
+      [
+       "-4.64 mm",
+       "-10.32 mm"
+      ],
+      [
+       "-3.43 mm",
+       "-10.97 mm"
+      ],
+      [
+       "-2.12 mm",
+       "-11.37 mm"
+      ],
+      [
+       "-0.75 mm",
+       "-11.50 mm"
+      ],
+      [
+       "0.75 mm",
+       "-11.50 mm"
+      ],
+      [
+       "2.12 mm",
+       "-11.37 mm"
+      ],
+      [
+       "3.43 mm",
+       "-10.97 mm"
+      ],
+      [
+       "4.64 mm",
+       "-10.32 mm"
+      ],
+      [
+       "5.70 mm",
+       "-9.45 mm"
+      ],
+      [
+       "6.57 mm",
+       "-8.39 mm"
+      ],
+      [
+       "7.22 mm",
+       "-7.18 mm"
+      ],
+      [
+       "7.62 mm",
+       "-5.87 mm"
+      ],
+      [
+       "7.75 mm",
+       "-4.50 mm"
+      ]
+     ],
+     "width": "0.5 mm",
+     "finish": "glow",
+     "color": "#fff3e2"
+    }
+   ]
+  },
+  "red": {
+   "on": "body",
+   "at": [
+    "-18.1 mm",
+    "-61.0 mm",
+    "10.8 mm"
+   ],
+   "ghost": true,
+   "shapes": [
+    {
+     "ball": "2.8 mm",
+     "color": "#3a1512"
+    }
+   ]
+  },
+  "mug": {
+   "model": "mug",
+   "at": [
+    "178 mm",
+    "135 mm",
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    "35 deg"
+   ],
+   "color": "#d8cfc2"
+  },
+  "books": {
+   "model": "book_stack",
+   "at": [
+    "-265 mm",
+    "205 mm",
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    "-12 deg"
+   ]
+  },
+  "plant": {
+   "model": "desk_plant",
+   "at": [
+    "-255 mm",
+    "205 mm",
+    "100 mm"
+   ]
+  },
+  "lamp": {
+   "model": "desk_lamp",
+   "at": [
+    "330 mm",
+    "270 mm",
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    "160 deg"
+   ]
+  }
+ },
+ "camera": {
+  "from": [
+   "20 deg",
+   "8 deg"
+  ],
+  "at": [
+   "6 mm",
+   "-10 mm",
+   "88 mm"
+  ],
+  "span": "470 mm"
+ },
+ "scenes": [
+  {
+   "title": "Meet it",
+   "duration": "14 s",
+   "expect": [
+    "design stays upright",
+    "joint of pan under 151 deg",
+    "joint of tilt under 36 deg"
+   ],
+   "inputs": [
+    "body.xsize <= 135 mm"
+   ],
+   "electronics": {
+    "sensors": {
+     "xa": {
+      "distance": [
+       "-3000 mm",
+       "-250 mm",
+       "200 mm"
+      ],
+      "toward": [
+       1,
+       0,
+       0
+      ],
+      "reach": "4000 mm",
+      "beam": "7 deg",
+      "pointer": true
+     },
+     "xb": {
+      "distance": [
+       "-3000 mm",
+       "-450 mm",
+       "200 mm"
+      ],
+      "toward": [
+       1,
+       0,
+       0
+      ],
+      "reach": "4000 mm",
+      "beam": "14 deg",
+      "pointer": true
+     },
+     "za": {
+      "distance": [
+       "90 mm",
+       "-250 mm",
+       "3000 mm"
+      ],
+      "toward": [
+       0,
+       0,
+       -1
+      ],
+      "reach": "2998 mm",
+      "beam": "7 deg",
+      "pointer": true
+     },
+     "zb": {
+      "distance": [
+       "165 mm",
+       "-450 mm",
+       "3000 mm"
+      ],
+      "toward": [
+       0,
+       0,
+       -1
+      ],
+      "reach": "2998 mm",
+      "beam": "14 deg",
+      "pointer": true
+     }
+    },
+    "loop": {
+     "state": "if(abs(mode - was) < 0.001, round(mode), state)",
+     "was": "mode",
+     "seen": "(xa < 3990 mm) * (za < 2995 mm) * (xb < 3990 mm) * (zb < 2995 mm) * (abs(xa - xb) < 340 mm)",
+     "px": "if(seen, (xa - 3000 mm) + ((xa - xb) * -100 / -200), px)",
+     "pz": "if(seen, (3000 mm - za) + ((zb - za) * -100 / -200), pz)",
+     "awake": "since(seen) < 4 s",
+     "beat": "floor(time / 3.4 s)",
+     "glance_pan": "if(time < 1 s, 0 deg, 18 deg + 26 deg * sin(beat * 137 deg))",
+     "glance_tilt": "if(time < 1 s, 0 deg, 7 deg + 7 deg * sin(beat * 211 deg))",
+     "want_pan": "if(is(state, 3), 0 deg, if(is(state, 2), 34 deg, if(awake, atan2(px, 138 mm), glance_pan)))",
+     "want_tilt": "if(is(state, 3), -8 deg, if(is(state, 2), 16 deg, if(awake, atan2(pz - 85 mm, sqrt(px^2 + (138 mm)^2)), glance_tilt)))",
+     "pan_goal": "clamp(want_pan, -150 deg, 150 deg)",
+     "tilt_goal": "clamp(want_tilt, -15 deg, 35 deg)",
+     "pan_top": "min(90 deg/s, min(5 * abs(pan_goal - pan_at) / 1 s, sqrt(2 * 200 deg/s^2 * abs(pan_goal - pan_at))))",
+     "tilt_top": "min(90 deg/s, min(5 * abs(tilt_goal - tilt_at) / 1 s, sqrt(2 * 200 deg/s^2 * abs(tilt_goal - tilt_at))))",
+     "pan_speed": "pan_speed + clamp(if(pan_goal > pan_at, pan_top, 0 - pan_top) - pan_speed, -300 deg/s^2 * dt, 300 deg/s^2 * dt)",
+     "tilt_speed": "tilt_speed + clamp(if(tilt_goal > tilt_at, tilt_top, 0 - tilt_top) - tilt_speed, -300 deg/s^2 * dt, 300 deg/s^2 * dt)",
+     "pan_at": "clamp(pan_at + pan_speed * dt, -150 deg, 150 deg)",
+     "tilt_at": "clamp(tilt_at + tilt_speed * dt, -15 deg, 35 deg)",
+     "blink": "max(mod(time + 1 s, 4.3 s) < 0.2 s, mod(time + 2 s, 6.9 s) < 0.2 s)",
+     "look_x": "clamp((want_pan - pan_at) / 30 deg, -1, 1) * 7 mm",
+     "look_z": "clamp((want_tilt - tilt_at) / 20 deg, -1, 1) * 5 mm"
+    },
+    "outputs": [
+     {
+      "motor": "pan",
+      "to": "pan_at",
+      "speed": "130 deg/s",
+      "most": "0.3 N·m"
+     },
+     {
+      "motor": "tilt",
+      "to": "tilt_at",
+      "speed": "130 deg/s",
+      "most": "0.3 N·m"
+     },
+     {
+      "change": "eye_l",
+      "glow": 1,
+      "color": "#fff3e2",
+      "scale": [
+       1,
+       1,
+       "if(blink, 0.12, 1)"
+      ],
+      "shift": [
+       "look_x",
+       0,
+       "look_z"
+      ]
+     },
+     {
+      "change": "eye_r",
+      "glow": 1,
+      "color": "#fff3e2",
+      "scale": [
+       1,
+       1,
+       "if(blink, 0.12, 1)"
+      ],
+      "shift": [
+       "look_x",
+       0,
+       "look_z"
+      ]
+     },
+     {
+      "change": "glow",
+      "glow": 0.9,
+      "color": "#ffd9a0"
+     },
+     {
+      "change": "eye_l",
+      "glow": 1,
+      "color": "#e3fffb",
+      "scale": [
+       1.08,
+       1,
+       "if(blink, 0.12, 1.1)"
+      ],
+      "shift": [
+       "look_x",
+       0,
+       "look_z"
+      ],
+      "when": "is(state, 1)"
+     },
+     {
+      "change": "eye_r",
+      "glow": 1,
+      "color": "#e3fffb",
+      "scale": [
+       1.08,
+       1,
+       "if(blink, 0.12, 1.1)"
+      ],
+      "shift": [
+       "look_x",
+       0,
+       "look_z"
+      ],
+      "when": "is(state, 1)"
+     },
+     {
+      "change": "glow",
+      "when": "is(state, 1)",
+      "glow": 1,
+      "color": "#35d6c4"
+     },
+     {
+      "change": "eye_l",
+      "glow": 1,
+      "color": "#ece4ff",
+      "scale": [
+       1,
+       1,
+       "if(blink, 0.12, 0.72)"
+      ],
+      "shift": [
+       "look_x",
+       0,
+       "look_z"
+      ],
+      "when": "is(state, 2)"
+     },
+     {
+      "change": "eye_r",
+      "glow": 1,
+      "color": "#ece4ff",
+      "scale": [
+       1,
+       1,
+       "if(blink, 0.12, 0.72)"
+      ],
+      "shift": [
+       "look_x",
+       0,
+       "look_z"
+      ],
+      "when": "is(state, 2)"
+     },
+     {
+      "change": "glow",
+      "when": "is(state, 2)",
+      "glow": 1,
+      "color": "#8b6cf6"
+     },
+     {
+      "change": "eye_l",
+      "when": "is(state, 3)",
+      "glow": 0.45,
+      "color": "#8c8780",
+      "scale": [
+       1.05,
+       1,
+       0.2
+      ],
+      "shift": [
+       0,
+       0,
+       "-3 mm"
+      ]
+     },
+     {
+      "change": "eye_r",
+      "when": "is(state, 3)",
+      "glow": 0.45,
+      "color": "#8c8780",
+      "scale": [
+       1.05,
+       1,
+       0.2
+      ],
+      "shift": [
+       0,
+       0,
+       "-3 mm"
+      ]
+     },
+     {
+      "change": "glow",
+      "when": "is(state, 3)",
+      "glow": 0,
+      "color": "#cfc9be"
+     },
+     {
+      "change": "red",
+      "when": "is(state, 3)",
+      "glow": 1,
+      "color": "#ff3b30"
+     }
+    ]
+   },
+   "steps": [
+    {
+     "t": "3 s",
+     "for": "0.1 s",
+     "set": "mode",
+     "to": 1,
+     "button": "Listen"
+    },
+    {
+     "t": "6 s",
+     "for": "0.1 s",
+     "set": "mode",
+     "to": 2,
+     "button": "Think"
+    },
+    {
+     "t": "9 s",
+     "for": "0.1 s",
+     "set": "mode",
+     "to": 3,
+     "button": "Privacy"
+    },
+    {
+     "t": "12 s",
+     "for": "0.1 s",
+     "set": "mode",
+     "to": 0,
+     "button": "Relax"
+    }
+   ]
+  },
+  {
+   "title": "Walk around it",
+   "duration": "13 s",
+   "expect": [
+    "design stays upright",
+    "joint of pan over -151 deg",
+    "joint of pan under 151 deg",
+    "joint of tilt over -16 deg"
+   ],
+   "inputs": [
+    "body.xsize <= 135 mm"
+   ],
+   "camera": {
+    "from": [
+     "18 deg",
+     "12 deg"
+    ],
+    "at": [
+     0,
+     0,
+     "85 mm"
+    ],
+    "span": "900 mm"
+   },
+   "props": {
+    "mug": null,
+    "lamp": null,
+    "books": {
+     "at": [
+      "-480 mm",
+      "330 mm",
+      0
+     ]
+    },
+    "plant": {
+     "at": [
+      "-470 mm",
+      "330 mm",
+      "100 mm"
+     ]
+    }
+   },
+   "actors": {
+    "kitten": {
+     "model": "kitten",
+     "at": [
+      "-179 mm",
+      "-229 mm",
+      0
+     ],
+     "facing": "-38 deg"
+    }
+   },
+   "electronics": {
+    "sensors": {
+     "cat": {
+      "track": "kitten",
+      "from": [
+       0,
+       "-12 mm",
+       "85 mm"
+      ]
+     }
+    },
+    "loop": {
+     "bearing_": "atan2(cat.x, 0 - cat.y)",
+     "side": "if(abs(bearing_) > 160 deg, if(side, side, 1), if(bearing_ > 0, 1, -1))",
+     "want_pan": "side * abs(bearing_)",
+     "want_tilt": "atan2(cat.z + 20 mm, sqrt(cat.x^2 + cat.y^2))",
+     "pan_goal": "clamp(want_pan, -150 deg, 150 deg)",
+     "tilt_goal": "clamp(want_tilt, -15 deg, 35 deg)",
+     "pan_top": "min(90 deg/s, min(5 * abs(pan_goal - pan_at) / 1 s, sqrt(2 * 200 deg/s^2 * abs(pan_goal - pan_at))))",
+     "tilt_top": "min(90 deg/s, min(5 * abs(tilt_goal - tilt_at) / 1 s, sqrt(2 * 200 deg/s^2 * abs(tilt_goal - tilt_at))))",
+     "pan_speed": "pan_speed + clamp(if(pan_goal > pan_at, pan_top, 0 - pan_top) - pan_speed, -300 deg/s^2 * dt, 300 deg/s^2 * dt)",
+     "tilt_speed": "tilt_speed + clamp(if(tilt_goal > tilt_at, tilt_top, 0 - tilt_top) - tilt_speed, -300 deg/s^2 * dt, 300 deg/s^2 * dt)",
+     "pan_at": "clamp(pan_at + pan_speed * dt, -150 deg, 150 deg)",
+     "tilt_at": "clamp(tilt_at + tilt_speed * dt, -15 deg, 35 deg)",
+     "blink": "max(mod(time + 1 s, 4.3 s) < 0.2 s, mod(time + 2 s, 6.9 s) < 0.2 s)",
+     "look_x": "clamp((want_pan - pan_at) / 30 deg, -1, 1) * 7 mm",
+     "look_z": "clamp((want_tilt - tilt_at) / 20 deg, -1, 1) * 5 mm"
+    },
+    "outputs": [
+     {
+      "motor": "pan",
+      "to": "pan_at",
+      "speed": "130 deg/s",
+      "most": "0.3 N·m"
+     },
+     {
+      "motor": "tilt",
+      "to": "tilt_at",
+      "speed": "130 deg/s",
+      "most": "0.3 N·m"
+     },
+     {
+      "change": "eye_l",
+      "glow": 1,
+      "color": "#fff3e2",
+      "scale": [
+       1,
+       1,
+       "if(blink, 0.12, 1)"
+      ],
+      "shift": [
+       "look_x",
+       0,
+       "look_z"
+      ]
+     },
+     {
+      "change": "eye_r",
+      "glow": 1,
+      "color": "#fff3e2",
+      "scale": [
+       1,
+       1,
+       "if(blink, 0.12, 1)"
+      ],
+      "shift": [
+       "look_x",
+       0,
+       "look_z"
+      ]
+     },
+     {
+      "change": "glow",
+      "glow": 0.9,
+      "color": "#ffd9a0"
+     }
+    ]
+   },
+   "readouts": [
+    {
+     "name": "Turn",
+     "joint": "pan"
+    },
+    {
+     "name": "Tilt",
+     "joint": "tilt"
+    }
+   ],
+   "steps": [
+    {
+     "t": "1.50 s",
+     "for": "1 s",
+     "actor": "kitten",
+     "to": [
+      "10 mm",
+      "-290 mm",
+      0
+     ],
+     "button": "Walk around it"
+    },
+    {
+     "t": "2.50 s",
+     "for": "1 s",
+     "actor": "kitten",
+     "to": [
+      "194 mm",
+      "-216 mm",
+      0
+     ]
+    },
+    {
+     "t": "3.50 s",
+     "for": "1 s",
+     "actor": "kitten",
+     "to": [
+      "287 mm",
+      "-40 mm",
+      0
+     ]
+    },
+    {
+     "t": "4.50 s",
+     "for": "1 s",
+     "actor": "kitten",
+     "to": [
+      "246 mm",
+      "154 mm",
+      0
+     ]
+    },
+    {
+     "t": "5.50 s",
+     "for": "1 s",
+     "actor": "kitten",
+     "to": [
+      "90 mm",
+      "276 mm",
+      0
+     ]
+    },
+    {
+     "t": "6.50 s",
+     "for": "1 s",
+     "actor": "kitten",
+     "to": [
+      "-109 mm",
+      "269 mm",
+      0
+     ]
+    },
+    {
+     "t": "7.50 s",
+     "for": "1 s",
+     "actor": "kitten",
+     "to": [
+      "-256 mm",
+      "136 mm",
+      0
+     ]
+    },
+    {
+     "t": "8.50 s",
+     "for": "1 s",
+     "actor": "kitten",
+     "to": [
+      "-284 mm",
+      "-60 mm",
+      0
+     ]
+    },
+    {
+     "t": "9.50 s",
+     "for": "1 s",
+     "actor": "kitten",
+     "to": [
+      "-179 mm",
+      "-229 mm",
+      0
+     ],
+     "pose": "stand"
+    }
+   ]
+  }
+ ]
+}

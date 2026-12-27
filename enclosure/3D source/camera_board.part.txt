@@ -1,0 +1,19 @@
+partdown 3
+// Coordinates: head frame. Origin on the tilt axis, front is -Y. Lies flat on the frame, USB-C toward the back.
+part "Camera board" {
+  mass 8 g
+  color "#101214"
+  bought
+  designation "Seeed XIAO ESP32-S3 Sense"
+  sketch low_plan on xy(27.8 mm) { board = rect(17.8 mm, 21 mm, center: [6.3 mm, 2.5 mm], corner: 2 mm) }
+  low = extrude(low_plan, 1.1 mm)
+  sketch chip_plan on xy(28.8 mm) { can = rect(11 mm, 11 mm, center: [6.3 mm, 0]) + rect(1.8 mm, 8 mm, center: [-0.9 mm, 8 mm]) + rect(1.8 mm, 8 mm, center: [13.5 mm, 8 mm]) }
+  chips = extrude(chip_plan, 6.2 mm)
+  sketch usb_plan on xy(28.8 mm) { usb = rect(9 mm, 7.3 mm, center: [6.3 mm, 10 mm]) }
+  usb = extrude(usb_plan, 3.2 mm)
+  sketch top_plan on xy(34.9 mm) { board = rect(17.8 mm, 21 mm, center: [6.3 mm, 2.5 mm], corner: 2 mm) }
+  top = extrude(top_plan, 1.1 mm)
+  sketch socket_plan on xy(35.9 mm) { card = rect(12 mm, 13 mm, center: [6.3 mm, 1.5 mm]) }
+  socket = extrude(socket_plan, 3.6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
