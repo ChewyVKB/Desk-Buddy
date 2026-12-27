@@ -40,7 +40,7 @@ class You(_Section):
         try:
             ZoneInfo(v)
         except Exception as exc:
-            raise ValueError(f"{v!r} is not a time zone name like America/Chicago") from exc
+            raise ValueError(f"{v!r} is not a time zone name like America/New_York") from exc
         return v
 
 

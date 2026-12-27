@@ -10,7 +10,7 @@ A desk companion robot. White rounded box-shaped head (16:9 touch screen as the 
 hairline of white, camera hidden behind the black glass above the picture) on a round white base with a thin light ring.
 Pan +-150 deg, tilt -15 (down) to +35 (up). Hardware privacy switch on the base. On 24/7. Nothing is built or tested yet.
 
-## 2 Outside (D, approved by the owner; do not change the look)
+## 2 Outside (D, final look)
 - Whole robot 143.2 wide x 121.4 high; base 150 across x 20 high. Tilt axis 76.2 above the desk, 12 in front of the pan axis.
 - Head 143.2 x 90.3 x 84 deep, front corners R12.4; tilt axis at the head's centre height, 24.5 behind the front face.
 - Outline of the head: see `S/blk/fit_touch.py`, function size(y) (the same shape the approved pictures use).

@@ -4,10 +4,10 @@
 
 you:
   name: friend
-  timezone: America/Chicago
-  latitude: 41.88
-  longitude: -87.63
-  place: Chicago
+  timezone: America/New_York
+  latitude: 40.71
+  longitude: -74.01
+  place: New York
   units: imperial            # or metric
   french_level: A1           # A0, A1, A2, B1, B2, C1
   about: ""                  # a few words it should always know about you

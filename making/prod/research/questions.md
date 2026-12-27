@@ -46,7 +46,7 @@ Computer module (PiShop.us, SparkFun), official Raspberry Pi memory cards (PiSho
 ## How sure the prices are
 - "shop page" = I read it on the shop's own page today (the U2D2 page carried the date 24 December).
 - "search result, shop page not read" = the figure came from a search result, because the shop refused automated reading or I didn't open it. **These can be out of date.** Three times today a search result said "in stock" and the page said sold out: the rubber feet, the 64 GB Raspberry Pi card and the Adafruit 2822 pin strip.
-- This is a third value next to the two you asked for ("shop page", "not found"), so that no unchecked price looks checked.
+- This is a third value next to "shop page" and "not found", so that no unchecked price looks checked.
 - Waveshare pages show no stock figure at all, only "add to cart".
 - Weights: one box holds 360 pieces of 5 g. How many are used is for the 3D model to decide; the piece size isn't stated.
 - Screw counts come from the old list. Update them when the new model is final.

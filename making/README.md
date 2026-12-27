@@ -1,6 +1,6 @@
 # How the papers are made
 
-You only need this folder to change the design. To build a robot, use the [build guide](../docs/BUILD-GUIDE.pdf).
+This folder is only needed for changing the design. For building a robot, see the [build guide](../docs/BUILD-GUIDE.pdf).
 
 Every size comes from `../enclosure/3D source/model.json`. Change the 3D model first, then make the papers again.
 
@@ -22,6 +22,7 @@ Needs Python 3.13 and Google Chrome (for the PDFs):
 python -m pip install -r requirements.txt
 python build.py          # a trial in prod/stage, changes nothing else
 python build.py --go     # puts the papers in place and makes the zip
+python website.py --branch   # after a commit: stores the website on the branch "website"; pushing it updates the site
 ```
 
 The blueprints are made on their own. The first time takes a while:

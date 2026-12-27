@@ -145,7 +145,7 @@
  },
  {
   "group": "Plugs",
-  "part": "Micro-USB plugs, solder yourself",
+  "part": "Micro-USB plugs, for soldering",
   "exact": "Adafruit USB DIY Slim Connector Shell, MicroB plug",
   "maker_number": "1826",
   "qty": 3,
@@ -161,7 +161,7 @@
  },
  {
   "group": "Plugs",
-  "part": "USB-A plug, solder yourself",
+  "part": "USB-A plug, for soldering",
   "exact": "Adafruit USB DIY Slim Connector Shell, A-M plug",
   "maker_number": "1827",
   "qty": 2,

@@ -15,10 +15,10 @@ h2{font-size:13pt;margin:4.6mm 0 1.8mm}.two{display:grid;grid-template-columns:1
 def tab(r): return '<table>'+''.join(f'<tr><td>{E(a)}</td><td>{b}</td></tr>' for a,b in r)+'</table>'
 def sec(t,r): return f'<div><h2>{t}</h2>{tab(r)}</div>'
 foot=lambda n:f'<div class="foot"><span>Desk Buddy data sheet, {V["date"]}. All sizes in millimetres.</span><span>{n} / 2</span></div>'
-ds=f'''<div class="p"><img class="hero" src="pictures/hero-wide.jpg"><div class="over"><h1>Desk Buddy</h1><p>A desk companion that looks at you while you talk.</p></div>
+ds=f'''<div class="p"><img class="hero" src="pictures/hero-wide.jpg"><div class="over"><h1>Desk Buddy</h1><p>A desk companion that looks at whoever is talking.</p></div>
 <div class="facts"><div class="f"><b>5.5 inch</b><span>touch screen, edge to edge, 2560 × 1440</span></div><div class="f"><b>300° + 50°</b><span>turns and nods to follow who is speaking</span></div><div class="f"><b>12.5 W</b><span>in normal use, one USB-C cable</span></div><div class="f"><b>1 switch</b><span>cuts power to microphones and camera</span></div></div>
 <div class="two">{sec('Body',V['body'])}{sec('Screen',V['screen'])}{sec('Movement',V['movement'])}{sec('Sound and sight',V['senses'])}</div>
-<div class="warn"><b>State: a design, not a product.</b> Nobody has built one yet. Sizes come from the finished 3D model, electrical figures from the makers' pages and calculation. No engineer has checked it. Have someone qualified do that before you use it. Don't leave it running alone until every test in the build guide has passed. Keep it away from small children.</div>{foot(1)}</div>
+<div class="warn"><b>State: a design, not a product.</b> No robot has been built yet. Sizes come from the finished 3D model, electrical figures from the makers' pages and calculation. No engineer has checked the design; someone qualified should do so before use. A finished robot should not run alone until every test in the build guide has passed. Keep it away from small children.</div>{foot(1)}</div>
 <div class="p"><img class="w" src="pictures/sizes.png" style="width:164mm;margin:-3mm auto 0">
 <div class="two">{sec('Computer',V['computer'])}{sec('Power',V['power'])}{sec('Limits and tests',V['limits'])}{sec('To build it',V['build'])}</div>{foot(2)}</div>'''
 WS=CSS+'''@page{size:11in 8.5in;margin:0}.p{width:11in;height:8.5in;padding:9mm 11mm;break-after:page;position:relative;overflow:hidden}.p img{display:block;margin:auto;max-width:100%;max-height:190mm}
@@ -36,7 +36,7 @@ def wt(rs):
 G=[('In the base',[r for r in rows if r['id'][0]=='B']),('Through the neck',[r for r in rows if r['id'][0]=='N']),('In the head',[r for r in rows if r['id'][0]=='H']),('Only if test T4b fails',[r for r in rows if r['id'][0]=='X'])]
 assert sum(len(g) for _,g in G)==len(rows)
 pages=''.join(f'<div class="p"><img src="wiring/{n}.svg"></div>' for n in V['wiring_pages'])
-wi=pages+f'<div class="t"><h1>Every wire</h1><p>{len(rows)-1} wires, and one more (X1) that you fit only if test T4b fails. Lengths are estimates: cut 20 mm more and trim. The {sum(r["to_pin"]!="" and "ready" in r["basis_and_note"] for r in rows)} wires at the computer\'s pins (H01 to H09) are halves of ready-crimped leads; go by the pin, because their colours may differ. Nothing has been built or tested yet.</p>'+''.join(f'<h2>{t}</h2>{wt(g)}' for t,g in G)+'</div>'
+wi=pages+f'<div class="t"><h1>Every wire</h1><p>{len(rows)-1} wires, and one more (X1), needed only if test T4b fails. Lengths are estimates: cut 20 mm more and trim. The {sum(r["to_pin"]!="" and "ready" in r["basis_and_note"] for r in rows)} wires at the computer\'s pins (H01 to H09) are halves of ready-crimped leads; go by the pin, because their colours may differ. Nothing has been built or tested yet.</p>'+''.join(f'<h2>{t}</h2>{wt(g)}' for t,g in G)+'</div>'
 with sync_playwright() as p:
     b=p.chromium.launch(channel='chrome'); 
     for name,css,body in(('DATA-SHEET',DS,ds),('wiring',WS,wi)):

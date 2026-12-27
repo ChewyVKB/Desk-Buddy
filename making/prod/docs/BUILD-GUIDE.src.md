@@ -2,35 +2,35 @@
 
 ![Desk Buddy](pictures/hero.jpg)
 
-A robot that sits on your desk, looks at whoever is talking, and helps with school, French and errands. The whole front is a 5.5 inch touch screen. It is {{W}} mm wide and {{H}} mm tall, and you print the body at home.
+A desk robot that looks at whoever is talking and helps with studying, languages and everyday tasks. The whole front is a 5.5 inch touch screen. The robot is {{W}} mm wide and {{H}} mm tall, and its body comes from a home 3D printer.
 
-**Nobody has built this robot yet.** The body is a finished 3D model, the wiring is worked out wire by wire, and the software runs on a PC. Purple boxes mark what is still a guess. Before you buy anything, start `Start Desk Buddy.cmd` on a PC: it shows how the robot behaves. The early steps settle the biggest guesses while everything is still loose on the bench, so do them in order.
+**Nobody has built this robot yet.** The body is a finished 3D model, the wiring is worked out wire by wire, and the software runs on a PC. Purple boxes mark open guesses. `Start Desk Buddy.cmd` shows on a PC how the robot behaves, before any part is bought. The early steps settle the biggest guesses while everything is still loose on the bench, so the order matters.
 
-| You need | |
+| Requirements | |
 |---|---|
 | Time | two or three printing days, three evenings of building, one evening of setup |
 | Printer | a bed of {{BED}} mm or larger, able to print **flame-retardant** plastic: PC in a closed printer (nozzle 270 °C, bed 100 °C), or PETG V-0 in an open one |
 | For printing | something that dries the PC plastic at 80 °C for 8 hours (a filament dryer that reaches it, or the printer's own drying mode), and a glue stick for the plate |
 | Tools | soldering iron with a fine tip, multimeter, small Phillips and hex drivers, side cutters, tweezers, calipers, crimp pliers for small plugs |
-| Skills | you have soldered before |
+| Skills | some soldering experience |
 | Shopping | `parts-list.xlsx`, about ${{COST}} plus shipping. Order the computer module first |
 
 **The other papers.** `blueprints.pdf` has every size. `wiring.pdf` has the three wiring drawings, the three solder boards and all {{WIRES}} wires. `DATA-SHEET.pdf` is the short version of everything.
 
 > **Four rules.**
-> Unplug before you touch a wire. Measure a voltage before you connect it. Never plug a servo in or out while it has power. Lift the robot by its base, never by its head.
+> Unplug before touching a wire. Measure a voltage before connecting it. Never plug a servo in or out while it has power. Lift the robot by its base, never by its head.
 
-> **Is it safe?** This is a hobby design that no engineer has checked. It uses 12 V and up to 27 W, and it stays on all day. Have someone who knows electronics look at your wiring before the first long run. Keep it away from small children: it has tiny parts, and the head can pinch a finger lightly. Keep drinks away from its slots.
+> **Safety.** This is a hobby design that no engineer has checked. It uses 12 V and up to 27 W, and it stays on all day. Someone who knows electronics should look at the wiring before the first long run. Keep the robot away from small children: it has tiny parts, and the head can pinch a finger lightly. Keep drinks away from its slots.
 
-> **Don't leave it running alone or overnight until every test in this guide has passed.** It has three layers against a fault: fuses and a guard against too much voltage, a heat cut-out, and flame-retardant plastic. They are worked out on paper, and nobody has tried them yet. The tests that matter most are T0a, T0b, T2 and the heat test. Don't leave any of these parts out, and don't print the body in ordinary plastic.
+> **Do not leave it running alone or overnight until every test in this guide has passed.** It has three layers against a fault: fuses and a guard against too much voltage, a heat cut-out, and flame-retardant plastic. They are worked out on paper, and nobody has tried them yet. The tests that matter most are T0a, T0b, T2 and the heat test. Do not leave any of these parts out, and do not print the body in ordinary plastic.
 
 ![All the parts](pictures/exploded.jpg)
 
 ## 1. Measure before you print
 
-A few sizes in the model come from photos, because the makers don't publish them. Check them when the parts arrive. It takes ten minutes and can save two days of printing.
+A few sizes in the model come from photos, because the makers do not publish them. Checking them when the parts arrive takes ten minutes and can save two days of printing.
 
-| Measure | The model expects | If yours is different |
+| Measure | The model expects | If it differs |
 |---|---|---|
 | The screen's eight posts | the pattern on the 1:1 page of `blueprints.pdf`. Lay the screen on it | up to 1 mm off is fine, the holes are oversize |
 | Thread of those posts | M2.5 | use the screws from the screen's box |
@@ -45,9 +45,9 @@ To change the model, open `enclosure/desk_buddy.step` in any CAD program.
 
 ## 2. Print the parts
 
-**Flame-retardant plastic, rated UL 94 V-0,** for everything but the clear light ring. Ordinary PETG, PLA and ABS burn, so don't use them. 0.4 mm nozzle, 0.2 mm layers. Which one depends on your printer:
+**Flame-retardant plastic, rated UL 94 V-0,** for everything but the clear light ring. Ordinary PETG, PLA and ABS burn, so do not use them. 0.4 mm nozzle, 0.2 mm layers. The choice depends on the printer:
 
-| Your printer | Plastic | Settings |
+| Printer | Plastic | Settings |
 |---|---|---|
 | closed, nozzle to 270 °C, bed to 100 °C | **PC FR** (parts list), white and black | dry the spool 8 hours at 80 °C; nozzle 260 to 280 °C, bed 90 to 110 °C, door shut; glue stick on the plate |
 | open | **PETG V-0**, natural and black | the maker's settings. The white parts turn out milky |
@@ -58,7 +58,7 @@ The clear light ring is ordinary clear PETG, 3 g.
 
 The files are in `enclosure/print`, already turned the right way up. Together they weigh about {{GRAMS}} g, plus supports.
 
-* **Neck, frame and yoke carry the load.** Print them solid, a little hotter and slower than usual, with the fan low. If you can break a test strip between its layers by hand, your printer is too cold.
+* **Neck, frame and yoke carry the load.** Print them solid, a little hotter and slower than usual, with the fan low. If a test strip breaks between its layers by hand, the printer is too cold.
 * **The black front** goes face down on a smooth, shiny plate, so it looks like glass.
 * **The white shell** can be sanded with 240 and 400 grit. Leave it unpainted: paint is not flame-retardant.
 
@@ -69,7 +69,7 @@ The files are in `enclosure/print`, already turned the right way up. Together th
 This settles the riskiest guess: whether this screen shows a sharp picture through the thin flat cable.
 
 1. Press the module onto the carrier board, then the cooler onto the module, and plug in its fan. Cut the loose pin strip to 2 × 10 pins and solder it to **pins 1 to 20**, pins on the side away from the module.
-2. On your PC, open **Raspberry Pi Imager**. Choose *Raspberry Pi 5*, then *Raspberry Pi OS (64-bit)*, the normal one with desktop. In the settings give it a name, a user, your Wi-Fi and *Enable SSH*. Write the card and put it in the board.
+2. On a PC, open **Raspberry Pi Imager**. Choose *Raspberry Pi 5*, then *Raspberry Pi OS (64-bit)*, the normal one with desktop. In the settings, enter a name, a user and the Wi-Fi, and turn on *Enable SSH*. Write the card and put it in the board.
 3. Join the board to an ordinary monitor or TV with a mini HDMI cable. Power the board through its own USB-C socket with the 27 W supply. The first start takes a minute or two.
 4. **Test T5.** With the meter on the pin strip: **5 V on pins 2 and 4**, 3.3 V on pins 1 and 17. Later the robot feeds the computer through these pins, so they must be joined to 5 V. If they are not, stop here.
 5. Copy the `software` folder to it, log in over SSH, and run:
@@ -82,15 +82,15 @@ sudo reboot
 
 6. Switch off. Join the real screen with the two plug boards and the flat ribbon, and power the screen from any USB charger with the cable from its box. Switch on.
 
-> **No picture?** This screen does not tell the computer what it can show, so the installer adds a description. That description has only been checked on paper. Look at `dmesg | grep -i edid` and `ls /sys/class/drm` (the port may be called `HDMI-A-2`). If an ordinary HDMI cable works and the ribbon does not, use the ADT-Link cable named in the parts list.
+> **If there is no picture:** this screen does not tell the computer what it can show, so the installer adds a description. That description has only been checked on paper. Look at `dmesg | grep -i edid` and `ls /sys/class/drm` (the port may be called `HDMI-A-2`). If an ordinary HDMI cable works and the ribbon does not, use the ADT-Link cable named in the parts list.
 
-**Test:** the picture is sharp and steady for ten minutes, the right way up, and a touch lands where your finger is.
+**Test:** the picture is sharp and steady for ten minutes, the right way up, and a touch lands where the finger is.
 
 ## 4. The three small boards
 
 ![The three solder boards](pictures/boards.png)
 
-Three pieces of 4 × 6 cm perfboard, one for each: saw 40 × 30 mm for the base, 35 × 25 mm for the head and 13.6 × 17 mm for the guard board, always out of the middle. The drawing shows every hole, from both sides; `wiring.pdf` has it larger, and `wiring/boards.csv` lists it hole by hole. The board itself joins nothing, so every line in the drawing is yours to make.
+Three pieces of 4 × 6 cm perfboard, one for each: saw 40 × 30 mm for the base, 35 × 25 mm for the head and 13.6 × 17 mm for the guard board, always out of the middle. The drawing shows every hole, from both sides; `wiring.pdf` has it larger, and `wiring/boards.csv` lists it hole by hole. The board itself joins nothing, so every line in the drawing has to be made by hand.
 
 1. Drill the 2.7 mm mounting holes first: two in the base and head board, one in the guard board. Write *a1* in the same corner on both sides.
 2. Solder the flat parts, then the taller ones. **Fuses F1 and F2 lie flat.** Mind the stripes of the diodes and the capacitor, and the notch of the chip. On the head board, holes **k4 and k5 must not touch**.
@@ -100,26 +100,26 @@ Three pieces of 4 × 6 cm perfboard, one for each: saw 40 × 30 mm for the base,
 
 **Test T0.** Before each board gets power for the first time, meter on *continuity*: no beep between 5 V and GND, and no beep between neighbouring pins.
 
-**Test T0b, the guard board alone.** It should short the 5 V rail if the voltage ever climbs too high. Join the plus of a 9 V battery through a **100 Ω** resistor to its 5 V, minus to GND, meter across the board on volts. Hold it for two seconds, because the resistor gets warm. The meter must drop to **about 1 V**. If it shows more than 7.5 V, the guard board isn't working: check the stripe of D3 and the legs of Q1.
+**Test T0b, the guard board alone.** It should short the 5 V rail if the voltage ever climbs too high. Join the plus of a 9 V battery through a **100 Ω** resistor to its 5 V, minus to GND, meter across the board on volts. Hold it for two seconds, because the resistor gets warm. The meter must drop to **about 1 V**. If it shows more than 7.5 V, the guard board is not working: check the stripe of D3 and the legs of Q1.
 
 ## 5. Power, on the bench
 
 Every later step trusts these two voltages. **From the supply on, the order is: HUSB238, fuse F3, heat cut-out K1, regulator, guard board.** Never leave one out, not even for a quick try.
 
 1. On the **HUSB238** board, change four small solder links: **cut 5V, bridge 12V, cut 1A, bridge 2A**.
-2. **Test T1.** Plug in the supply: **11.4 to 12.6 V** at the terminals, plus where it says plus. If it says 5 V, the 12 V link isn't closed. Unplug.
-3. **Test T0a, the heat cut-out alone.** Meter on *continuity* across its two wires: it beeps. Blow hot air on it with a hair dryer: within a few minutes the beep must stop, and it must come back when the part has cooled. Throw away one that doesn't.
-4. **The 12 V wire.** Grey wire from HUSB238 plus to **fuse F3 (3 A)**, from there to one wire of the cut-out. The cut-out's other wire goes to **VIN** of the regulator. Into that same joint solder the grey wire for the privacy switch, 17 cm, and cover its free end. Hold the cut-out's wires with pliers while you solder, so the heat stays out of it. Heat-shrink over every joint and over the whole fuse.
+2. **Test T1.** Plug in the supply: **11.4 to 12.6 V** at the terminals, plus where it says plus. If it says 5 V, the 12 V link is not closed. Unplug.
+3. **Test T0a, the heat cut-out alone.** Meter on *continuity* across its two wires: it beeps. Blow hot air on it with a hair dryer: within a few minutes the beep must stop, and it must come back when the part has cooled. Throw away one that does not.
+4. **The 12 V wire.** Grey wire from HUSB238 plus to **fuse F3 (3 A)**, from there to one wire of the cut-out. The cut-out's other wire goes to **VIN** of the regulator. Into that same joint solder the grey wire for the privacy switch, 17 cm, and cover its free end. Hold the cut-out's wires with pliers while soldering, so the heat stays out of it. Heat-shrink over every joint and over the whole fuse.
 5. **The Pololu regulator** has five holes in a row: EN, VIN, GND, GND, VOUT. **One wire in each, EN stays empty.** The first GND goes to the HUSB238's minus, the second GND (B09) and VOUT (B07) go to the guard board.
 6. **Test T2.** Plug in. On the guard board: **4.95 to 5.2 V**, and it stays there. With less, the computer complains when everything runs at once: ask for another regulator. Close to 0 V means the guard has tripped or a joint is shorted: unplug and look.
-7. **Test T3.** Power only the screen, through its *Power* socket. Measure the 5 V contact of its *Touch* socket. If you find 5 V there, the touch cable gets **no red wire**. If you find none, it needs one.
+7. **Test T3.** Power only the screen, through its *Power* socket. Measure the 5 V contact of its *Touch* socket. If 5 V is there, the touch cable gets **no red wire**. If not, it needs one.
 
 ## 6. The camera program
 
 The small camera computer becomes an ordinary USB webcam, with Espressif's own example.
 
 1. Swap the camera that came on the XIAO for the **OV5640** with the heat sink: lift the black latch, slide the old cable out and the new one in, close the latch.
-2. On your PC, install Espressif's **ESP-IDF** and get the example `usb_webcam` from their `esp-iot-solution` repository (folder `examples/usb/device/usb_webcam`).
+2. On a PC, install Espressif's **ESP-IDF** and get the example `usb_webcam` from their `esp-iot-solution` repository (folder `examples/usb/device/usb_webcam`).
 3. In that folder:
 
 ```
@@ -136,15 +136,15 @@ idf.py menuconfig
 | Y6 | 14 | Y7 | 12 | Y8 | 11 | Y9 | 48 |
 | VSYNC | 38 | HREF | 47 | PWDN | −1 | RESET | −1 |
 
-5. Choose *isochronous* transfer. Leave every option about *self powered* or *VBUS* off. Hold the XIAO's **BOOT** button while you plug it in, and run:
+5. Choose *isochronous* transfer. Leave every option about *self powered* or *VBUS* off. Hold the XIAO's **BOOT** button while plugging it in, and run:
 
 ```
 idf.py build flash monitor
 ```
 
-**Test:** your PC finds a camera and shows its picture.
+**Test:** the PC finds a camera and shows its picture.
 
-> **It doesn't work?** The robot is happy without a camera and turns to voices instead. Set `eyes: { enabled: false }` under `robot` in `buddy.yaml` and carry on.
+> **If it does not work:** the robot also runs without a camera and turns to voices instead. Set `eyes: { enabled: false }` under `robot` in `buddy.yaml` and carry on.
 
 ## 7. The switch, the ears and the light
 
@@ -152,7 +152,7 @@ idf.py build flash monitor
 
 Wire this up loose on the bench, following the drawing. Wires that go to the neck can be short pieces for now. First join the **guard board to the base board**: 5 V (B08) and two GND wires (B10, B27).
 
-**The switch** has six legs in two rows of three. Each row is one side. The middle leg connects to the outer leg that the lever points *away* from; check yours with the meter.
+**The switch** has six legs in two rows of three. Each row is one side. The middle leg connects to the outer leg that the lever points *away* from; check this with the meter.
 
 | | Middle leg | Outer leg, LIVE | Outer leg, PRIVATE |
 |---|---|---|---|
@@ -177,7 +177,7 @@ Now add these, unplugged each time:
 
 **Test T4b.** Join both USB plugs to the hub, and the hub to any computer. Flip the switch ten times. In LIVE the computer finds a sound device and a camera every time; in PRIVATE both vanish.
 
-> **If the microphones don't appear** without 5 V on their USB plug, fit wire X1 from `wiring.pdf`: a 10 kΩ resistor from the switch. It is dead in PRIVATE too, so the switch still works. The board's maker says it isn't needed.
+> **If the microphones do not appear** without 5 V on their USB plug, fit wire X1 from `wiring.pdf`: a 10 kΩ resistor from the switch. It is dead in PRIVATE too, so the switch still works. The board's maker says it is not needed.
 
 ## 8. The motors, on the bench
 
@@ -188,11 +188,11 @@ Now add these, unplugged each time:
 1. Make the plug: nine ready-crimped wires, cut in half, in holes 2, 4, 6, 8, 9, 10, 11, 12 and 19. Cut off pin 7 of the strip and fill hole 7 with glue, so the plug fits only one way. Solder the other ends to the head board.
 2. Solder **fuse F4 (4 A)** between the guard board (B26) and the two head pads of the base board (B30). Then join the head board's 5 V and GND to the base board with four short 22 AWG wires: the two red ones start at those head pads, nowhere else.
 3. **Test T8.** Switch on, log in, and run `vcgencmd get_throttled`. It must say `0x0`.
-4. **Number the servos.** Both leave the factory as number 1, so do them one at a time. Join the first to the head board and run `deskbuddy calibrate pan-servo`. It turns slowly to its middle. Write PAN on it and don't turn its horn any more. Unplug, join only the second, run `deskbuddy calibrate tilt-servo`, and write TILT on it.
+4. **Number the servos.** Both leave the factory as number 1, so do them one at a time. Join the first to the head board and run `deskbuddy calibrate pan-servo`. It turns slowly to its middle. Write PAN on it and do not turn its horn any more. Unplug, join only the second, run `deskbuddy calibrate tilt-servo`, and write TILT on it.
 
 **Test T10.** With both joined one after the other, `deskbuddy check` finds number 1 and number 2.
 
-> **One guess here.** Joining the servos with a single resistor is popular, but it isn't their maker's own circuit. If no servo answers, use the U2D2 adapter from the parts list on the hub's free port and set `echo: false` under `neck` in `buddy.yaml`.
+> **An open guess.** Joining the servos with a single resistor is popular, but it is not their maker's own circuit. If no servo answers, use the U2D2 adapter from the parts list on the hub's free port and set `echo: false` under `neck` in `buddy.yaml`.
 
 ## 9. The neck
 
@@ -215,7 +215,7 @@ Now add these, unplugged each time:
 **The body.**
 
 1. Stick the **slippery tape** in the round seat of the deck, and glue the thin dark **skin** on, notch at the back.
-2. Lower the **neck** into the body, facing forward, and feed the wires down the hole. Under the turntable the wires lie in **one loose loop, in two layers**: the four thick ones flat side by side, the six thin ones on top. Don't tie them there.
+2. Lower the **neck** into the body, facing forward, and feed the wires down the hole. Under the turntable the wires lie in **one loose loop, in two layers**: the four thick ones flat side by side, the six thin ones on top. Do not tie them there.
 3. Turn it over. Four M2 × 8 screws go through the body into the horn.
 4. **The switch.** Take its nut off and hang it loosely on the lever. Bring the switch up from below, about 1 cm further in than its place, so that the bracket sits between switch and nut. Push it straight out and tighten the nut. Push the **cap** onto the lever with a drop of glue. Glue the red light behind the small hole beside it.
 5. The **microphone ring:** microphones toward the four holes. Hold it at a slant, push the side with its socket under the small hook, then swing it up onto the three pins. Small pieces of 0.8 mm foam tape hold it, none at the hook.
@@ -238,7 +238,7 @@ Now add these, unplugged each time:
 
 1. Lay a soft cloth on the table. The **screen** goes into the **black front** from the front, level with the two strips. Push in the two small power and touch plugs. The power plug has little room: leave its shell off and use heat-shrink.
 2. Put the **camera** in its place, looking through the hole in the upper strip.
-3. Pass the cables through the **head frame** and lay it on. First {{FACESCREWS}} M2.5 × 6 screws into the black front, then {{SCREENSCREWS}} with washers into the screen's posts. Two of the eight posts stay empty. Tighten the last six a little at a time: glass doesn't like force.
+3. Pass the cables through the **head frame** and lay it on. First {{FACESCREWS}} M2.5 × 6 screws into the black front, then {{SCREENSCREWS}} with washers into the screen's posts. Two of the eight posts stay empty. Tighten the last six a little at a time: glass does not like force.
 4. **Camera board** on thin foam tape, between the low walls of its platform. **Head board** first: two M2.5 × 6. Then the **USB hub**: four M2.5 × 6. Foam tape under the **buzzer**, and click it into its clip.
 5. The **computer** goes in from the left between the two arms, cooler outward. Two flat clips hold it, with four M2.5 × 6 screws. Push in the picture plug, the USB plug and the 2 × 10 plug.
 6. Clean glass and strips, and lay on the clear **front film**. Cut it along `enclosure/front-film.dxf`, or around the printed `film-template.stl`. Start at the top and push the bubbles out sideways.
@@ -280,18 +280,18 @@ Then, one after the other:
 
 **Test:** turn and tilt the head slowly by hand, from stop to stop. Nothing may pull, rub or click.
 
-**Heat test.** Tape two thermometer probes to the closed base: one underneath, at the two regulator screws, one on top of the base right above them. Run test T11 for an hour. In a room of 25 °C both must stay **below 60 °C**, and the robot must not switch itself off. The estimate for the top is 62 to 68 °C at full load, so it may well fail the first time. Then set a lower `brightness` for the ring in `buddy.yaml` and test again. Don't use the robot before it passes.
+**Heat test.** Tape two thermometer probes to the closed base: one underneath, at the two regulator screws, one on top of the base right above them. Run test T11 for an hour. In a room of 25 °C both must stay **below 60 °C**, and the robot must not switch itself off. The estimate for the top is 62 to 68 °C at full load, so it may well fail the first time. Then set a lower `brightness` for the ring in `buddy.yaml` and test again. Do not use the robot before it passes.
 
-> **It went off by itself and came back later?** That is the heat cut-out: it opens at about 75 °C and closes again when it is cool. Unplug the robot and look for the cause before you use it again.
+> **If the robot switches itself off and comes back later,** the heat cut-out has opened. It opens at about 75 °C and closes again when it is cool. Unplug the robot and find the cause before using it again.
 
-## 14. Waking it up
+## 14. First start
 
 Stop the robot program first, because only one program can use the motors: `systemctl --user stop deskbuddy`. Then go down this list.
 
-| Command | What you do | Why |
+| Command | What to do | Why |
 |---|---|---|
 | `deskbuddy check` | read each line | finds a loose plug now, not later |
-| `deskbuddy calibrate neck` | hold the head straight, then to its left, then up | the head learns its middle and its limits. Take your time: looking down, the stop is only a few degrees past the limit |
+| `deskbuddy calibrate neck` | hold the head straight, then to its left, then up | the head learns its middle and its limits. Go slowly: looking down, the stop is only a few degrees past the limit |
 | `deskbuddy calibrate ears` | speak from the front, then from its left | voices get the right direction |
 | `deskbuddy calibrate ring` | move one light until it sits at the front | the glow points at whoever speaks |
 | `deskbuddy calibrate eyes` | sit still for a few seconds | it learns how wide the camera sees |
@@ -301,13 +301,13 @@ Then `systemctl --user start deskbuddy`, and say:
 
 * "**Hey buddy**, set a timer for one minute."
 * "**Hey buddy**, quiz me on French."
-* "**Hey buddy**, look at me." It should turn to you, and up or down to your face.
+* "**Hey buddy**, look at me." It should turn to the speaker, and up or down to the face.
 
-Fill in your name, town and time zone in `~/.config/deskbuddy/buddy.yaml`, and restart it. Every line of that file is explained in place.
+Enter a name, town and time zone in `~/.config/deskbuddy/buddy.yaml`, and restart the robot. Every line of that file is explained in place.
 
 ## 15. The hub
 
-The robot works alone. The hub makes it quicker, gives it a language model, and holds your accounts. It needs Docker and about 5 GB of memory: a small virtual machine on Proxmox is right.
+The robot works alone. The hub makes it quicker, gives it a language model, and holds the accounts. It needs Docker and about 5 GB of memory, for example a small virtual machine or a PC that stays on.
 
 1. Copy the `software` folder there, and in `software/deploy/hub`:
 
@@ -325,9 +325,9 @@ docker compose run --rm hub pair THE-KEY-FROM-THE-ROBOT
 docker compose up -d
 ```
 
-4. Copy the line the hub printed, paste it into the robot, and start the robot again. That line holds a password, so don't save it anywhere.
+4. Copy the line the hub printed, paste it into the robot, and start the robot again. That line holds a password, so do not save it anywhere.
 
-**A language model.** Put `ANTHROPIC_API_KEY=…` in `config/secrets/brain.env` for Claude. For a model on your own graphics card, put its address and name under `brain: others: home:`. With both, the robot uses Claude first and your own card when the internet or the $3 a day runs out.
+**A language model.** Put `ANTHROPIC_API_KEY=…` in `config/secrets/brain.env` for Claude. For a model on a local graphics card, put its address and name under `brain: others: home:`. With both, the robot uses Claude first and the local model when the internet or the $3 a day runs out.
 
 **Test:** `deskbuddy check` on the robot now has a *hub* line. Then unplug the hub in the middle of a quiz: the robot should carry on by itself in under six seconds.
 
@@ -339,53 +339,53 @@ Add one, try it, then add the next. Each has one small file in `secrets/`; the t
 |---|---|---|
 | Phone messages | `phone.env`, and the *ntfy* app | "Send this list to my phone" |
 | Calendar | `servers: calendar: enabled: true`, then `deskbuddy google` | "What's tomorrow?" |
-| Email | `servers: mail:` and an **app password** | "Any new mail?", then a letter **to yourself** |
-| Shopping | set your three limits first | "Add a USB cable to my cart, up to 12 dollars" |
+| Email | `servers: mail:` and an **app password** | "Any new mail?", then a test letter **to the same address** |
+| Shopping | set the three spending limits first | "Add a USB cable to my cart, up to 12 dollars" |
 | Coding agents | `deskbuddy keys`, and `config/bridge.example.toml` | "Ask Claude Code what the docs say about backups" |
 
-> **How shopping works.** The robot never orders. It keeps the list and your price limits, asks for a held finger, and sends the links to your phone. **You** press Buy in the shop. Amazon has no public way for a home robot to order, and its rules on outside assistants are strict.
+> **How shopping works.** The robot never orders. It keeps the list and the price limits, asks for a held finger, and sends the links to a phone. The purchase itself is made **by hand** in the shop. Amazon has no public way for a home robot to order, and its rules on outside assistants are strict.
 
 ## 17. Smoke tests
 
-Tick these off before you trust it. The full list, with limits, is in section 6 of `SPEC.md`.
+All of these should pass before everyday use. The full list, with limits, is in section 6 of `SPEC.md`.
 
 * **Privacy.** On PRIVATE: red light on, 0 V at the microphones and at the camera, eyes closed. Saying "hey buddy" does nothing.
-* **Approval.** Write yourself an email. Say "no" once, then "yes". It must arrive once, exactly as shown.
+* **Approval.** Dictate a test email to the account's own address. Say "no" once, then "yes". It must arrive once, exactly as shown.
 * **Money.** Put something in the cart and say "yes, buy it". It must refuse the spoken yes and ask for a finger.
 * **Motion.** Hold the head gently: it gives way within a second and says so.
 * **Heat.** After an hour of talking, `vcgencmd measure_temp` stays below 80 °C, and no part of the shell feels hot.
 * **Speed.** After twenty questions, `deskbuddy timings` says 2.5 seconds or less with the hub.
 * **Alone.** Switch off the hub and the Wi-Fi: cards, timers and lists still work.
-* **After a week.** Open the base once. Look along the ten neck wires where they enter and leave the turntable: no rubbed or cut insulation. Look again every few months. If you find any, put `pan_limit: 90` under `neck:` in `buddy.yaml`, so it turns less far. Weights, speaker, microphone ring and capacitor must still sit tight, and nothing may look brown or soft around the regulator, the guard board and the fuses. Printed hooks and stops catch these parts if the tape lets go, but they would rattle.
+* **After a week.** Open the base once. Look along the ten neck wires where they enter and leave the turntable: no rubbed or cut insulation. Look again every few months. If there is any, put `pan_limit: 90` under `neck:` in `buddy.yaml`, so the head turns less far. Weights, speaker, microphone ring and capacitor must still sit tight, and nothing may look brown or soft around the regulator, the guard board and the fuses. Printed hooks and stops catch these parts if the tape lets go, but they would rattle.
 
-## 18. When something is wrong
+## 18. Troubleshooting
 
-| You see | Look at |
+| Symptom | Check |
 |---|---|
 | Nothing at all | hot? Let it cool: the heat cut-out opened. Then, unplugged, fuses F3 and F4 with the meter on *continuity*. Then 12 V after the HUSB238 and 5 V on the guard board |
-| A fuse blew | find out why before you fit the spare. Never fit a bigger one |
-| It cuts out the moment you plug it in | the guard board has tripped: measure the regulator alone (test T2) |
+| A fuse blew | find out why before fitting the spare. Never fit a bigger one |
+| It cuts out the moment it is plugged in | the guard board has tripped: measure the regulator alone (test T2) |
 | Only the light ring is dark | fuse F5, then the direction of the strip's arrow |
 | The computer runs, the screen is black | its *Power* plug, then the flat ribbon, then the screen description in step 3 |
 | The picture stands on its side | `transform 90` or `270` in `~/.config/kanshi/config` |
 | Touch lands in the wrong place | step 3, last test: choose the touch screen in Control Centre |
 | It restarts when the head moves | 5 V at the computer in test T11; all four thick neck wires |
-| "The pan servo isn't answering" | its number (step 8), the plug, resistor R1. If nothing helps, use a U2D2 adapter and set `echo: false` |
+| "The pan servo is not answering" | its number (step 8), the plug, resistor R1. If nothing helps, use a U2D2 adapter and set `echo: false` |
 | It hears nothing | the switch, then the USB plug in the base |
 | It looks to the wrong side | `deskbuddy calibrate ears` again, in a quiet room |
 | It answers itself | `echo_cancelled` must be `true`, and the speaker must hang on the microphone board |
 | "The pan joint reads … outside its range" | it was turned by hand while off. Point the head forward and restart |
 | It turns in little jerks | dust or a crease in the slippery tape; then lower the turning speed in `buddy.yaml` |
-| It tips when you tap the screen | the weights in the base; swap the rubber feet for sticky gel pads |
+| It tips when the screen is tapped | the weights in the base; swap the rubber feet for sticky gel pads |
 | Short French words are misheard | normal for very short phrases; say the whole line |
 | The screen glows in a dark room | normal: it is an IPS screen, not OLED, so nothing can burn in. Lower `night` under `screen` |
 | Anything else | `journalctl --user -u deskbuddy -n 100` |
 
-**Updating:** copy the new `software` folder over the old one and run `bash deploy/install.sh` again. Your settings, cards and keys stay.
+**Updating:** copy the new `software` folder over the old one and run `bash deploy/install.sh` again. Settings, cards and keys stay.
 
-## 19. A helping hand, later
+## 19. Adding an arm later
 
-The robot is ready for an arm, but the arm itself isn't designed yet.
+The robot is ready for an arm, but the arm itself is not designed yet.
 
 * **Four threaded places** in the floor hold a plate under the base.
 * **A covered opening** in the floor has a spare servo plug: GND, 5 V, data.

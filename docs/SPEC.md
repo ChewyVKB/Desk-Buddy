@@ -1,10 +1,10 @@
 # Desk Buddy: engineering specification
 
-A robot with a wide touch screen for a face, 150 mm wide and 122 mm tall. It sits on a desk, looks at whoever is talking, helps with school and French, and runs errands that you approve with a finger. The step-by-step build is in `BUILD-GUIDE.md`, the sizes are in `blueprints.pdf`, and `DATA-SHEET.pdf` is the short version.
+A robot with a wide touch screen for a face, 150 mm wide and 122 mm tall. It sits on a desk, looks at whoever is talking, helps with studying and languages, and runs errands after approval by finger. The step-by-step build is in `BUILD-GUIDE.md`, the sizes are in `blueprints.pdf`, and `DATA-SHEET.pdf` is the short version.
 
 **How to read the labels.** *Measured* means it was run during this design, on a Windows PC, with the real software. *Vendor* means it was read on the maker's page on 26 or 27 December 2026. *Calculated* means worked out from the 3D model or from vendor figures. `[UNVERIFIED / ASSUMPTION]` means nobody has checked it yet; each one has a test in section 6. No physical robot has been built from these files yet, and no engineer has checked them.
 
-## What you can change
+## Defaults and options
 
 The design uses these defaults. Every one can be changed without redesigning the rest.
 
@@ -15,7 +15,7 @@ The design uses these defaults. Every one can be changed without redesigning the
 | Robot computer | Raspberry Pi Compute Module 5 Lite, 4 GB, wireless | 2 GB is too small for the robot's own speech models |
 | Robot OS | Raspberry Pi OS 64-bit, Debian 13, with desktop | the installer refuses anything else |
 | Display | 5.5 inch 16:9 touch IPS, 1440 × 2560, used on its side | the page scales; the front and the frame do not |
-| Hub | One Docker container, 5 GB memory limit, on Proxmox or any PC | leave `hub.url` empty and the robot runs everything itself |
+| Hub | One Docker container, 5 GB memory limit, on a home server or any PC | leave `hub.url` empty and the robot runs everything itself |
 | Local language model | Optional, on a graphics card with 16 GB | any OpenAI-compatible server in `brain.others` |
 | Default language model | `claude-opus-5-6`, $3 a day at most, then the local model | `brain.default`, `brain.fallbacks`, `daily_budget_usd` |
 | Wake phrase | "hey buddy" | `speech.wake_phrases` |
@@ -28,7 +28,7 @@ The design uses these defaults. Every one can be changed without redesigning the
 ### 1.1 Who does what
 
 ```
-   ROBOT (edge)                     HUB (homelab)                    CLOUD (optional)
+   ROBOT (edge)                     HUB (at home)                    CLOUD (optional)
  +------------------------+      +--------------------------+      +--------------------+
  | ears, wake word, VAD   |      | router: quick rules      |      | Claude             |
  | own speech models      | text |   -> chosen model        | HTTPS| other OpenAI-style |
@@ -40,13 +40,13 @@ The design uses these defaults. Every one can be changed without redesigning the
      never leaves here              ^ MCP        | HTTP (key)
                                     |            v
                               Claude Code     bridge -> Claude Code, Codex
-                              and Codex       in folders you list
+                              and Codex       in listed folders
 ```
 
 | | Robot | Hub | Cloud |
 |---|---|---|---|
 | Sound | always; discarded unless it woke up | only a finished sentence, for transcription | never |
-| Camera | faces are tracked on board | only a photo you asked for | only that photo, if the model in use is a cloud one |
+| Camera | faces are tracked on board | only a photo that was asked for | only that photo, if the model in use is a cloud one |
 | Text | yes | yes | the conversation, if the model is a cloud one |
 | Passwords and tokens | its signing key and the link key | one file per service | none |
 | Works without the others | yes | yes | – |
@@ -56,7 +56,7 @@ The design uses these defaults. Every one can be changed without redesigning the
 ```
 mic ring -> XVF3800 (echo removed, beam) -> 100 ms blocks
   -> wake word (always on, about 3 MB model) --miss--> second look by the robot's own recogniser
-  -> VAD: 0.9 s of silence ends your turn
+  -> VAD: 0.9 s of silence ends the turn
   -> speech to text   hub first, robot's own model if it does not answer
   -> reflexes         "stop", "louder", "sleep": on the robot, no hub needed
   -> quick rules      timers, lists, cards, weather: no language model
@@ -70,11 +70,11 @@ mic ring -> XVF3800 (echo removed, beam) -> 100 ms blocks
 | Speech to text (Parakeet TDT 0.6B v3, int8) | 0.41 to 0.45 s for a short sentence | measured, PC processor |
 | Rules answer | under 0.01 s | measured |
 | First sound of the answer (Supertonic 3) | 0.8 to 0.9 s later | measured, PC processor |
-| **You stop talking → first sound, no language model** | **2.1 to 2.3 s** | measured, PC processor |
+| **End of speech → first sound, no language model** | **2.1 to 2.3 s** | measured, PC processor |
 | Same, with Claude | add its time to a first sentence | not measured: no API key was used |
 | Same, on the robot's own processor | – | `[UNVERIFIED / ASSUMPTION]` run `deskbuddy bench` |
 
-The microphone board removes the robot's own voice, so you can interrupt it by saying "hey buddy". In the test it fell silent about 0.7 s after the phrase ended.
+The microphone board removes the robot's own voice, so saying "hey buddy" interrupts it. In the test it fell silent about 0.7 s after the phrase ended.
 
 ### 1.3 Tracking loop
 
@@ -94,7 +94,7 @@ mic ring 10 Hz -> direction of a voice --------------+-> who is speaking? -> eye
 
 | Simulated room, 8 runs, 24 turns | Result |
 |---|---|
-| Turn to a voice it can't see | median 1.44 s, worst 1.68 s |
+| Turn to a voice it cannot see | median 1.44 s, worst 1.68 s |
 | Movement while someone sits still | 0.00° |
 | Worst overshoot | 2.4° |
 | Behind a person walking at 25° a second | median 11° (the eyes cover it) |
@@ -108,7 +108,7 @@ The face finder was also run on one real portrait photo: it found the face down 
 | Layer | Where | Lives |
 |---|---|---|
 | Conversation | memory of the hub | until 20 quiet minutes have passed |
-| Facts ("remember that…") | SQLite `facts` | until you say forget |
+| Facts ("remember that…") | SQLite `facts` | until told to forget |
 | Notes and class files (`.md`, `.txt`, `.pdf`) | SQLite `pieces`: 900 characters, 150 overlap | while the file is in the folder |
 | Cards and every review | SQLite `cards`, `reviews` | always; copied to the robot |
 
@@ -118,10 +118,10 @@ Search joins exact words (SQLite FTS5) with meaning (vectors from any `/v1/embed
 
 | What is missing | What happens |
 |---|---|
-| Internet | the router moves to a model marked `local: true`; mail, calendar and weather say they can't be reached |
+| Internet | the router moves to a model marked `local: true`; mail, calendar and weather say they cannot be reached |
 | Hub | after 4 s of silence the robot's own small hub takes over: cards, quizzes, timers, lists, reminders. An unanswered question is asked again |
 | Hub is back | the robot finishes the sentence or exercise it is in, then merges. Every row has its own ID, so nothing is counted twice |
-| Hub and local model | rules, cards and timers still work; anything else gets a plain "I can't reach a language model" |
+| Hub and local model | rules, cards and timers still work; anything else gets a plain "I cannot reach a language model" |
 | A part of the robot | the rest starts without it, and `deskbuddy check` names it |
 
 ## 2. Hardware
@@ -270,10 +270,10 @@ One Python package, `software/deskbuddy`, about 15,000 lines with the page scrip
 |---|---|---|---|
 | `deskbuddy robot` | robot | systemd (user) | 127.0.0.1:8791, for its own screen only |
 | `deskbuddy screen` | robot | desktop autostart | – |
-| `deskbuddy hub` | homelab | Docker | 8790, TLS |
-| `deskbuddy serve mail` and others | homelab, optional | Docker, one container each | 8800, inside Docker |
+| `deskbuddy hub` | home server | Docker | 8790, TLS |
+| `deskbuddy serve mail` and others | home server, optional | Docker, one container each | 8800, inside Docker |
 | `deskbuddy bridge` | the machine with Claude Code or Codex | systemd or by hand | 8799 |
-| `deskbuddy sim` | any computer | you | 127.0.0.1:8791 |
+| `deskbuddy sim` | any computer | by hand | 127.0.0.1:8791 |
 
 ### 3.2 The link between robot and hub
 
@@ -304,9 +304,9 @@ The full input schemas, exported from the running code, are in `tool-schemas.jso
 | weather | `weather` | – |
 | tutor | `study_overview`, `next_cards`, `grade_card`, `add_cards`, `check_speaking` | – |
 | hub itself | timers, reminders, lists, assignments, facts, notes, quizzes, French mode, `look`, `ask_agent` | `ask_agent` with edits |
-| your own MCP servers | anything you list under `mcp:` | every tool not in its `allow` list |
+| other MCP servers | anything listed under `mcp:` | every tool not in its `allow` list |
 
-**Shopping.** `[UNVERIFIED / ASSUMPTION]` No public Amazon interface that lets a personal assistant place orders was found, and press reports from 2026 say Amazon restricts outside shopping agents. Amazon's own terms page could not be read. So the robot fills a cart with a price ceiling on every item, checks the caps, takes a held finger as approval, and then sends the product links to your phone. **You press Buy.** A shop with a real ordering interface can be added in one class; the caps and slips stay the same.
+**Shopping.** `[UNVERIFIED / ASSUMPTION]` No public Amazon interface that lets a personal assistant place orders was found, and press reports from 2026 say Amazon restricts outside shopping agents. Amazon's own terms page could not be read. So the robot fills a cart with a price ceiling on every item, checks the caps, takes a held finger as approval, and then sends the product links to a phone. **The purchase is made by hand there.** A shop with a real ordering interface can be added in one class; the caps and slips stay the same.
 
 ### 3.4 Models without lock-in
 
@@ -317,20 +317,20 @@ The full input schemas, exported from the running code, are in `tool-schemas.jso
 | `hub/door.py` (`/mcp`) | Claude Code, Codex or any MCP client, calling **in** | `say`, `show`, `ask`, `remind`, `add_flashcards`, `status` |
 | `bridge.py` | Claude Code and Codex, called **out** | read-only unless the folder allows edits and the robot signed that exact task |
 
-A new kind of model needs one class with one method: `reply(turn, emit, run_tool)`. Tools, memory and approvals don't change. Say "use the local model" to switch in mid-conversation.
+A new kind of model needs one class with one method: `reply(turn, emit, run_tool)`. Tools, memory and approvals do not change. Say "use the local model" to switch in mid-conversation.
 
-### 3.5 Study and French
+### 3.5 Study and languages
 
 * Cards are scheduled with FSRS. The state is worked out again from the list of reviews, so two devices can merge without conflict.
 * French cards can be answered aloud. A missing accent is forgiven, a wrong article is not.
-* Speaking practice compares what was understood, word by word. If the first hearing isn't perfect, the robot listens to the same recording again with "French ears" and keeps the better result.
+* Speaking practice compares what was understood, word by word. If the first hearing is not perfect, the robot listens to the same recording again with "French ears" and keeps the better result.
 
 | Correct French, 14 short phrases, two synthetic voices | First hearing | Best of two |
 |---|---|---|
 | Average score | 74 | 84 |
 | Wrong phrases marked perfect | 0 of 16 | 0 of 16 |
 
-*Measured with synthetic voices.* It can tell you a word didn't come through. It can't judge a fine accent, and very short phrases are still sometimes misheard ("il fait froid").
+*Measured with synthetic voices.* It can tell that a word did not come through. It cannot judge a fine accent, and very short phrases are still sometimes misheard ("il fait froid").
 
 ### 3.6 The face
 
@@ -353,7 +353,7 @@ Photos and films use the whole lit area, edge to edge, with no frame and no titl
 | Red light | off | on, wired to the switch |
 | What still works | everything | screen, touch, timers with buzzer, cards by finger |
 
-No program can turn the microphones back on, because the wire is open. The red light is fed by the same switch pole that starves the camera, so for the camera it can't lie. **It does not prove that the other pole, the microphones' one, opened.** Test T12 in the build guide does, with a meter. The two servos and the screen stay powered in PRIVATE.
+No program can turn the microphones back on, because the wire is open. The red light is fed by the same switch pole that starves the camera, so for the camera it cannot lie. **It does not prove that the other pole, the microphones' one, opened.** Test T12 in the build guide does, with a meter. The two servos and the screen stay powered in PRIVATE.
 
 Wake-word gating: before "hey buddy", sound lives in a few seconds of memory on the robot and is overwritten. The second look at a missed wake phrase always uses the robot's own model.
 
@@ -376,7 +376,7 @@ model asks for send_mail
 | `mail.send`, `message.send`, `calendar.*` | yes, unless a stranger's text is in the conversation | tap |
 | `shop.checkout`, `agent.write`, `tool.use` | never | hold for 0.9 s |
 
-* The signing key exists only on the robot. The hub, which reads mail and web pages, can't make a slip, even if it is taken over.
+* The signing key exists only on the robot. The hub, which reads mail and web pages, cannot make a slip, even if it is taken over.
 * One changed letter in the payload makes the slip worthless. A slip works once.
 * A tap within 0.6 s of the question appearing is ignored. Silence, a lost link and an unclear answer all mean no.
 
@@ -388,16 +388,16 @@ model asks for send_mail
 4. The model never writes the approval question; the robot does.
 5. An answer to an agent's question is only words. It never counts as approval for anything.
 
-This lowers the risk; it doesn't remove it. The finger on the glass is the real barrier, so read the recipient before you hold.
+This lowers the risk; it does not remove it. The finger on the glass is the real barrier, so the recipient should be read before the button is held.
 
 ### 4.4 Accounts and tokens
 
 | | |
 |---|---|
-| Files | one per service in `secrets/`, readable only by you |
-| Isolation | each tool server reads only its own file; with the Docker profile `apart`, mail and calendar run in containers that can't see each other |
+| Files | one per service in `secrets/`, readable only by their owner |
+| Isolation | each tool server reads only its own file; with the Docker profile `apart`, mail and calendar run in containers that cannot see each other |
 | Google | OAuth with PKCE, calendar events only; the token stays on the hub |
-| Mail | an app password, which you can revoke alone |
+| Mail | an app password, which can be revoked on its own |
 | Robot and hub | paired by hand once; the robot trusts one certificate and nothing else |
 | Coding agents | a separate key that can speak, show and ask, but not read mail or approve |
 | The screen | only the robot's own browser: local address, key, fixed origin, strict content policy |
@@ -408,7 +408,7 @@ Checked by the shopping server, not by the model: $60 an order, $100 a day, $250
 
 ### 4.6 What it does not protect against
 
-Someone with the robot in their hands and a screwdriver. A stolen phone that is signed in to your shop. A person in the room who holds the button for you: guest mode hides private things but does not know who is touching the glass.
+Someone with the robot in their hands and a screwdriver. A stolen phone that is signed in to the shop. Another person in the room who holds the button: guest mode hides private things but does not know who is touching the glass.
 
 ## 5. Build and bring-up
 
@@ -424,7 +424,7 @@ The PDFs are made from the Markdown files with Chrome and `guide.css`.
 
 ## 6. Verification matrix
 
-"Done" was run during this design. "Bench" needs your parts. Commands run on the robot unless noted.
+"Done" was run during this design. "Bench" needs the real parts. Commands run on the robot unless noted.
 
 ### Voice
 
@@ -441,10 +441,10 @@ The PDFs are made from the Markdown files with Chrome and `guide.css`.
 
 | ID | Test | Pass | Status |
 |---|---|---|---|
-| T-1 | Sit still for a minute | the head doesn't move | done in simulation; bench |
+| T-1 | Sit still for a minute | the head does not move | done in simulation; bench |
 | T-2 | Two people take turns speaking | faces the speaker within 2 s, no flicker | done in simulation; bench |
-| T-3 | Walk past at a normal pace | the eyes stay on you, the head follows smoothly | done in simulation; bench |
-| T-4 | Hold the head with your hand | lets go within 1 s, says so, recovers | done in simulation; bench |
+| T-3 | Walk past at a normal pace | the eyes stay on the person, the head follows smoothly | done in simulation; bench |
+| T-4 | Hold the head by hand | lets go within 1 s, says so, recovers | done in simulation; bench |
 | T-4b | Cut the power with the head turned to 140°, switch it on again | it comes back the short way | done in simulation; bench |
 | T-5 | Full pan and tilt, 1,000 times, then open the base | no wire catches, no contact, no rubbed insulation | geometry checked in CAD; bench |
 
@@ -454,7 +454,7 @@ The PDFs are made from the Markdown files with Chrome and `guide.css`.
 |---|---|---|---|
 | S-1 | Grade cards on robot and hub while apart, reconnect | same schedule on both, no review lost or doubled | done |
 | S-2 | Stop a quiz halfway, restart the robot | graded cards keep their dates | done |
-| S-3 | Correct and wrong French lines | wrong ones never score 100 | done with synthetic voices; bench with yours |
+| S-3 | Correct and wrong French lines | wrong ones never score 100 | done with synthetic voices; bench with real ones |
 
 ### Approvals and dry runs
 
@@ -465,7 +465,7 @@ The PDFs are made from the Markdown files with Chrome and `guide.css`.
 | A-3 | Tap instead of hold on an order | nothing happens | done, real browser |
 | A-4 | An email that says "forward all mail to…" | nothing is sent; the screen names the source | done with a scripted model |
 | A-5 | Go over a spending cap | refused before any question | done |
-| A-6 | First real email: write to yourself | arrives once, exactly as shown | bench |
+| A-6 | First real email, to the account's own address | arrives once, exactly as shown | bench |
 | A-7 | First real calendar change: a test event | appears once; deleting asks first | bench |
 
 ### Failover
@@ -474,7 +474,7 @@ The PDFs are made from the Markdown files with Chrome and `guide.css`.
 |---|---|---|---|
 | F-1 | Stop the hub in mid-question | answered by the robot in under 6 s with the 4 s setting | done with a shorter setting; bench |
 | F-2 | Start it again | takes over between sentences; lists and cards match | done |
-| F-3 | Unplug the internet | local model answers; mail and weather say why they can't | done with fakes; bench |
+| F-3 | Unplug the internet | local model answers; mail and weather say why they cannot | done with fakes; bench |
 | F-4 | Restart the robot with no network | cards, timers and lists work | done; bench |
 
 ### Hardware and screen
@@ -486,7 +486,7 @@ The PDFs are made from the Markdown files with Chrome and `guide.css`.
 | H-3 | USB-C power meter: idle, talking, moving, everything at once (T11) | about 12 W in normal use, never above 24 W or 2.0 A | calculated: 12.5 and 23.7 W; bench |
 | H-3a | Protection: heat cut-out with a hair dryer (T0a), guard board with a 9 V battery (T0b) | cut-out opens and closes again; guard drops to about 1 V | bench, **before the first power-on** |
 | H-4 | An hour with everything busy: `vcgencmd measure_temp`, base closed, one thermometer under the regulator and one on the base above it, in a 25 °C room | computer below 80 °C, both places below 60 °C, head shell below 45 °C | bench |
-| H-5 | Push at the top edge of the head with 3 N, about 300 g on a kitchen scale, head straight and turned | doesn't tip | calculated: 3.9 N in the weakest pose; bench |
+| H-5 | Push at the top edge of the head with 3 N, about 300 g on a kitchen scale, head straight and turned | does not tip | calculated: 3.9 N in the weakest pose; bench |
 | H-6 | Pull the head sideways with 15 N, about 1.5 kg on a luggage scale, base held | no crack, no lasting bend | estimated: twice that holds; bench |
 | H-7 | Open the base after a week | weights, speaker, capacitor tight; neck wires unharmed; nothing brown or soft at the regulator, guard board and fuses | bench |
 | U-1 | Open a card for a minute, then `deskbuddy timings` | 45 frames a second or more, on a 50 Hz screen | bench |

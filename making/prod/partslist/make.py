@@ -21,17 +21,17 @@ NOTE={
 'Plug board, screen end':'Not "Vertical (B)": that one points the wrong way and hits the glass.',
 'Plug board, computer end':'Goes in the small picture socket of the carrier board.',
 'Flat ribbon 20 cm':'One is a spare. Never fold it flat.',
-'Micro-USB plugs, solder yourself':'Screen touch, screen power and one spare.',
-'USB-A plug, solder yourself':'One is a spare. With four short wires it becomes the cable from the computer to the USB hub.',
+'Micro-USB plugs, for soldering':'Screen touch, screen power and one spare.',
+'USB-A plug, for soldering':'One is a spare. With four short wires it becomes the cable from the computer to the USB hub.',
 'USB hub':'Has solder holes instead of sockets.',
 'Microphones, echo removal, amplifier':'The round one, without the extra XIAO board, and not the Linear one.',
 'Speaker in its own chamber':'',
 'Camera computer':'Leave it out and the robot turns to voices only. Its own fixed camera also works, with less sharp pictures.',
 'Camera with autofocus':'Take the one with the heat sink: the sensor gets hot.',
 'Pan and tilt servos':'M288, not M077. If the US shop has none: Generation Robots in France, €33.50 each. Cables and small screws are in the box.',
-'Spare servo cable for the arm-ready plug':'Only if you have used up the two cables that come with the servos.',
+'Spare servo cable for the arm-ready plug':'Only if the two cables that come with the servos are used up.',
 'Slippery tape':'For the lip the neck glides on.',
-'USB-C supply':'It must offer 12 V, and this one does. Pick the plug for your country.',
+'USB-C supply':'It must offer 12 V, and this one does. The plug has to match the country.',
 '12 V from USB-C':'Arrives set to 5 V and 1 A. Four small solder changes set it to 12 V and 2 A: see the build guide.',
 'Privacy switch':'Two poles, ON-ON, six legs. Not ON-OFF-ON.',
 'Buzzer, passive':'Passive piezo type. Adafruit 1536 looks the same but beeps on its own, so it is the wrong one.',
@@ -50,7 +50,7 @@ NOTE={
 '2 x 10 pin strip':'Comes with the carrier board. Nothing to buy.',
 'USB-C plugs for the microphone and camera boards':'Choose "Plug" on the page.',
 'Glow ring strip':'Pick the 1 m option. 70 lights, 437.5 mm, are used.','Level shifter':'Only for the light ring. It must be AHCT or HCT.',
-'Extra weight for the base':'Steel, not lead. A box is far more than you need; any 5 g steel stick-on wheel weights will do.',
+'Extra weight for the base':'Steel, not lead. A box is far more than needed; any 5 g steel stick-on wheel weights will do.',
 'Rubber feet':'Sold out here on 27 December 2026. Any stick-on foot 8 mm across will do.','Foam tape':'0.8 mm thick.',
 'Heat-set inserts M3, 100 pieces':'4.6 mm outside, 5.7 mm long.',
 'M2 x 6 self-tapping, 100 pieces':'Twelve also come with the two servos.','M2 x 8 self-tapping':'They come in the servo box. No separate shop found.',
@@ -58,7 +58,7 @@ NOTE={
 'Fuse 3 A slow (F3)':'In the 12 V wire. One is a spare. The one with two wires, not the square one for circuit boards.','Fuse 4 A slow (F4)':'In the 5 V wire to the head. One is a spare.','Fuse 0.5 A slow (F5)':'In the wire of the light ring. One is a spare. MAT1L and MRT1L should be the same fuse, only packed differently.',
 'Heat cut-out 75 °C (K1)':'Normally closed (NC), plastic case, 75 °C. Not the open type (NO), not a metal case. Test a few of the ten as in the build guide and keep the best.','Thyristor (Q1)':'For the guard board.','Zener diode 5.6 V, 2 % (D3)':'The letter B matters: the C type is less exact. The link opens the shop\'s search. One is a spare.',
 'PETG clear, 1 kg':'A few grams, for the light ring.',
-'Crimp pliers for the XH contacts':'Not needed if you buy a ready-made XH kit.','Servo adapter':'Only if the simple servo connection fails its bench test.','USB-C power meter':'For the power tests in the build guide.'}
+'Crimp pliers for the XH contacts':'Not needed with a ready-made XH kit.','Servo adapter':'Only if the simple servo connection fails its bench test.','USB-C power meter':'For the power tests in the build guide.'}
 EXACT={'Clear front film':'Supershieldz clear PET film for Galaxy Tab A9 Plus 11 inch, 3 sheets','Flat ribbon 20 cm':'Waveshare FFC, 20-pin, 0.5 mm pitch, 0.2 m, opposite-side contact',
  'M2 x 8 self-tapping':'M2 × 8 pan head, self-tapping','2 x 10 pin strip':'Cut from the 2 × 20 strip in the carrier board box'}
 def nice(t): return t.replace(' x ',' × ').replace(' ohm',' Ω').replace(' uF',' µF')
@@ -88,9 +88,9 @@ USD='$#,##0.00'
 ws=wb.active; ws.title='Parts'; first=11; last=first+len(P)-1; R=lambda c,s='': f"{s}${c}${first}:${c}${last}"
 cell(ws,'A1','Desk Buddy: parts list',size=16,bold=True,wrap=False)
 cell(ws,'A2','US dollars, before shipping and tax. Prices from 27 December 2026. "Shop page" was read on the shop\'s own page. "Search result" was not, so it can be out of date.',wrap=False,color=grey)
-cell(ws,'A3','Blue cells are yours to change (how many, price, needed). Everything else follows.',wrap=False,color=grey)
+cell(ws,'A3','Blue cells can be changed (how many, price, needed). Everything else follows.',wrap=False,color=grey)
 for r,l,f in ((5,'Complete robot',f'=SUMIF({R("I")},"Yes",{R("G")})+SUMIF({R("I")},"Optional",{R("G")})'),(6,'Without camera, light ring and other optional parts',f'=SUMIF({R("I")},"Yes",{R("G")})'),
-              (7,'Tools you may already have',f'=SUMIF({R("I")},"Tool",{R("G")})'),(8,'Part of the complete price that comes from search results',f'=SUMIFS({R("G")},{R("H")},"Search result",{R("I")},"<>Tool")')):
+              (7,'Tools, if not already there',f'=SUMIF({R("I")},"Tool",{R("G")})'),(8,'Part of the complete price that comes from search results',f'=SUMIFS({R("G")},{R("H")},"Search result",{R("I")},"<>Tool")')):
     cell(ws,f'B{r}',l,bold=r==5,wrap=False); cell(ws,f'G{r}',f,bold=True,fmt=USD,h='right')
 head(ws,first-1,['Group','Part','Exactly this one','Order number','How many','Price each','Together','Price from','Needed','Shop','Link','Note'],(4,5,6))
 for r,p in enumerate(P,first):

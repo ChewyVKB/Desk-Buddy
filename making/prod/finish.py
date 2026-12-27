@@ -20,7 +20,7 @@ with zipfile.ZipFile(z,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as o:
         q=f.relative_to(P)
         if f.is_file() and not skip&set(q.parts) and f!=z and q.as_posix()!='.gitattributes': 
             if q.as_posix()=='README.md':
-                t=f.read_text('utf8'); t=re.sub(r'\n\nThe earlier round version.*?\n*$','\n',t,flags=re.S); o.writestr('Desk Buddy/README.md',t)
+                t=f.read_text('utf8'); t=re.sub(r'\n\nThe earlier round version[^\n]*','',t); o.writestr('Desk Buddy/README.md',t)
             else: o.write(f,'Desk Buddy/'+q.as_posix())
             n+=1
 with zipfile.ZipFile(z) as o: print('zip',n,'files',round(z.stat().st_size/1e6,1),'MB, damaged:',o.testzip()); hits=[i for i in o.namelist() if re.search(rb'C:[/\\]+Users|AppData[/\\]+Local[/\\]+Temp|scratchpad',o.read(i))]; print('personal traces:',hits)

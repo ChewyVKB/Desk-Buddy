@@ -1,6 +1,6 @@
 # Desk Buddy software
 
-One Python package, two machines. The **robot** listens, speaks, sees, moves and signs approvals. The **hub** in your homelab thinks, remembers and holds the accounts. If the hub or the internet goes away, the robot carries on with its own small copy.
+One Python package, two machines. The **robot** listens, speaks, sees, moves and signs approvals. The **hub** on a home server thinks, remembers and holds the accounts. If the hub or the internet goes away, the robot carries on with its own small copy.
 
 ## Try it now, without a robot
 
@@ -12,7 +12,7 @@ python -m venv .venv
 .venv/bin/deskbuddy sim          # Windows: .venv\Scripts\deskbuddy sim
 ```
 
-A drawn robot opens in your browser. It follows your pointer and turns to whoever is talking, and you can type to it. Flashcards, timers and lists work without any account. For real conversation, put `ANTHROPIC_API_KEY=...` in `~/.config/deskbuddy/secrets/brain.env`, or point it at a local model in `buddy.yaml`. `deskbuddy sim --voice` also uses your microphone and speakers, after `pip install ".[robot]"` and `deskbuddy fetch robot`.
+A drawn robot opens in the browser. It follows the pointer, turns to whoever is talking, and takes typed requests. Flashcards, timers and lists work without any account. For real conversation, put `ANTHROPIC_API_KEY=...` in `~/.config/deskbuddy/secrets/brain.env`, or point it at a local model in `buddy.yaml`. `deskbuddy sim --voice` also uses the computer's microphone and speakers, after `pip install ".[robot]"` and `deskbuddy fetch robot`.
 
 ## Install
 
@@ -37,7 +37,7 @@ Settings live in one file, `config/buddy.example.yaml`, with a comment on every 
 | `deskbuddy fetch` | download the speech and vision models, checked against their checksums |
 | `deskbuddy google` | sign in to Google Calendar |
 | `deskbuddy import words.csv --back fr` | make flashcards from a file: front, back, note |
-| `deskbuddy learn NAME` | teach it a face (off unless you switch it on) |
+| `deskbuddy learn NAME` | teach it a face (off by default) |
 | `deskbuddy keys` | the address and key for coding agents |
 | `deskbuddy serve mail` | run one tool server in its own container |
 | `deskbuddy bridge` | let the hub hand work to Claude Code and Codex |
@@ -54,7 +54,7 @@ deskbuddy/
   speech/      wake word, speech to text, text to speech, and the chain that falls back
   approval.py  signed permission slips
   tutor.py     spaced repetition, marking, pronunciation
-  bridge.py    runs Claude Code and Codex in folders you list
+  bridge.py    runs Claude Code and Codex in listed folders
 config/        examples to copy
 deploy/        installers, service files, Docker files, exact package versions
 tests/
@@ -79,4 +79,6 @@ uv pip compile pyproject.toml --extra robot --extra build --python-version 3.13 
 uv pip compile pyproject.toml --extra build --python-version 3.13 --python-platform x86_64-manylinux_2_40 --only-binary :all: --generate-hashes -o deploy/hub.lock
 ```
 
-The fonts (Fredoka, Atkinson Hyperlegible) and KaTeX are included under their own licences, next to the files.
+## Licence
+
+MIT, see [LICENSE](LICENSE). The fonts (Fredoka, Atkinson Hyperlegible) and KaTeX are included under their own licences, next to the files.

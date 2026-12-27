@@ -21,7 +21,7 @@ SHEETS = [
     view('From above', 'top', ('Front', 225), LD, centres=[], dims=[hor(ext('-x'), ext('+x'), 'top'), ver(ext('-y'), ext('+y')), rad(cyl(LD, (44.95, 8.45, 2), d=5.6), ang=45, out=9), wall(LD, (20, 3.5, 5), '+x')]),
     view('Section', 'right', (196, 'Front'), LD, cut='x=38', label='A', mark_in='From above', centres=[], dims=[hor(pln(LD, (38, -2.3, 4), '-y'), pln(LD, (38, 9.3, 4), '+y'), 'top'), wall(LD, (38, 3.5, -5), '+z')]),
     detail('Snap edge', 'Section', pt(38, 9.2, 6.2), 1.6, 8., (286, 156), label='B', dims=[hor(pln(LD, (38, 9.3, 4), '+y'), quad(cyl(LD, (38, 9.2, 6.3), d=.9), '+y'), 'top', '{} stands out')]),
-    words((238, 262), ['Clicks from below into the opening of the floor.', 'It closes the opening for a later arm plug.', 'How firmly the two small edges snap in depends on your printer.'], title='Notes'),
+    words((238, 262), ['Clicks from below into the opening of the floor.', 'It closes the opening for a later arm plug.', 'How firmly the two small edges snap in depends on the printer.'], title='Notes'),
     view('As it lies on the plate', 'iso', (62, 42), LD, as_printed=True, scale=1.), print_facts((112, 62), LD)], 2., bar=(116, 14)),
  parts_sheet('Computer clip', [
     view('Flat side', 'left', (100, 200), CL, title='Flat side', holes=dict(datum=mid(cyl(CL, (-57.4, -21, 107.5), d=4), cyl(CL, (-57.4, .5, 103), d=4))), centres=[], dims=[hor(ext('-y'), ext('+y'), 'top'), ver(ext('-z'), ext('+z')), rad(cyl(CL, (-57.4, -21, 107.5), d=4), ang=45, out=9)]),

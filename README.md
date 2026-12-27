@@ -1,88 +1,103 @@
 <div align="center">
 
-![Desk Buddy on a desk, looking at you](docs/pictures/desk.jpg)
+![Desk Buddy on a desk, looking up](docs/pictures/desk.jpg)
 
 # Desk Buddy
 
-**A desk robot with a wide touch screen for a face. It turns to whoever is talking.**
+**An open desk robot with a wide touch screen for a face. It turns to whoever is talking.**
 
-[**Try it in your browser**](https://chewyvkb.github.io/Desk-Buddy/simulator/) · [Website](https://chewyvkb.github.io/Desk-Buddy/) · [Build guide](docs/BUILD-GUIDE.pdf) · [Parts list](docs/parts-list.xlsx) · [Blueprints](docs/blueprints.pdf)
+[**Try it in the browser**](https://chewyvkb.github.io/Desk-Buddy/simulator/) · [Website](https://chewyvkb.github.io/Desk-Buddy/) · [Build guide](docs/BUILD-GUIDE.pdf) · [Parts list](docs/parts-list.xlsx) · [Blueprints](docs/blueprints.pdf)
 
 </div>
 
 > [!NOTE]
-> **Nobody has built one yet.** The design is finished on the computer and every picture here is computer-made. [What that means](#where-it-stands)
+> **No robot has been built yet.** The design is finished on the computer, and every picture here is computer-made. [Details](#project-status)
 
-## It looks at you
+Desk Buddy is a voice assistant with a body: a touch screen on a motorised neck, a Raspberry Pi computer, and a case from a home 3D printer. This repository holds everything needed to build one: print files, drawings, wiring, parts list, build guide and software.
 
-It hears where a voice comes from, sees faces, and turns and nods to follow the conversation: 150° to each side, 35° up, 15° down.
+## It follows the conversation
+
+Four microphones find the direction of a voice and a camera finds faces. The head turns 150° to each side, 35° up and 15° down.
 
 ![The robot turning between two people as they talk](docs/pictures/follows.webp)
 
-## What it does
+## Features
 
 | | | |
 |---|---|---|
-| ![Talking in French](docs/pictures/french.jpg) | ![A biology quiz](docs/pictures/quiz.jpg) | ![Help with maths](docs/pictures/maths.jpg) |
-| **Speaks French with you**, and corrects you kindly | **Quizzes you** and runs your flashcards | **Helps with homework**, one step at a time |
+| ![A conversation in French](docs/pictures/french.jpg) | ![A biology quiz](docs/pictures/quiz.jpg) | ![Help with maths](docs/pictures/maths.jpg) |
+| **Language practice.** Conversation and pronunciation, in French so far | **Quizzes and flashcards** with spaced repetition | **Homework help,** one step at a time |
 | ![A photo over the whole screen](docs/pictures/photo.jpg) | ![A study video at night](docs/pictures/night.jpg) | ![The back of the robot](docs/pictures/back.jpg) |
-| **Shows photos and videos** as large as the screen | **Dims at night**, with a ring of light in the base | **Looks tidy from behind**, with one cable |
+| **Photos and videos** as large as the screen | **Night mode** with a dim screen and a ring of light in the base | **One cable,** at the back |
 
-It also handles your calendar, mail, shopping lists, timers and music, and keeps an eye on a home server.
+It also handles calendar, mail, shopping lists, timers and music, and can watch over a home server.
 
 ![Nine things on its screen: a flashcard, a quiz, maths, a photo, a video, the calendar, a timer, music and the weather](docs/pictures/screens.webp)
 
-**You stay in charge.** Nothing is sent or bought without your finger or your voice. One switch on the base cuts the power to its microphones and camera.
+**Approval first.** Nothing is sent without a touch or a spoken yes, and spending always needs a touch. A switch on the base cuts the power to the microphones and the camera.
 
-## Look inside
+## Inside
 
-150 mm wide, 122 mm tall, printed at home, with a Raspberry Pi computer in its head.
+150 mm wide, 122 mm tall, with the computer in the head and the power supply parts in the base.
 
 | | |
 |---|---|
 | ![Every part of the robot, pulled apart, with its name](docs/pictures/exploded.jpg) | ![The open base from above, with the name of each part](docs/pictures/inside-base.jpg) |
 
-## Build your own
+## Building one
 
-| Open this | For |
+| File | Contents |
 |---|---|
-| [docs/BUILD-GUIDE.pdf](docs/BUILD-GUIDE.pdf) | **Start here.** Every step from printing to the first "Hey buddy", with a test after each part |
-| [docs/parts-list.xlsx](docs/parts-list.xlsx) | What to buy, with links and prices, sorted by shop; every printed part and every screw |
+| [docs/BUILD-GUIDE.pdf](docs/BUILD-GUIDE.pdf) | **The starting point.** Every step from printing to the first "Hey buddy", with a test after each part |
+| [docs/parts-list.xlsx](docs/parts-list.xlsx) | Parts to buy, with links and prices, sorted by shop; every printed part and every screw |
 | [docs/blueprints.pdf](docs/blueprints.pdf) | Drawings with measurements of the whole robot and of each printed part |
 | [docs/wiring.pdf](docs/wiring.pdf) | Wiring, power, the three solder boards hole by hole, and all 77 wires |
 | [docs/DATA-SHEET.pdf](docs/DATA-SHEET.pdf) | The robot on two pages |
 | [docs/SPEC.pdf](docs/SPEC.pdf) | The full technical specification, also as [text](docs/SPEC.md) |
-| [enclosure/print/](enclosure/print/) | The files for the printer, already turned the right way up |
+| [enclosure/print/](enclosure/print/) | Print files, already turned the right way up |
 | [enclosure/desk_buddy.step](enclosure/desk_buddy.step) | The whole robot for CAD programs |
 | [enclosure/front-film.dxf](enclosure/front-film.dxf) | The outline of the clear front film |
 
-You need a 3D printer with a 180 × 180 mm bed that can print flame-retardant plastic (a closed one is best), a soldering iron, a multimeter, and about $830 for parts before shipping and tax.
+**Requirements:** a 3D printer with a 180 × 180 mm bed that can print flame-retardant plastic (preferably a closed one), a soldering iron, a multimeter, some soldering experience, and about $830 for parts before shipping and tax.
 
-## The software
+## Software
 
-| Folder | What is in it |
+| Folder | Contents |
 |---|---|
 | [software/](software/) | The robot, the hub for a home server, and their tests |
 | [simulator/](simulator/) | A page that plays through everything the screen does, with made-up mail, people and shops. Its voice is computer-made, with Supertonic 3 |
 
-**Try it first.** Three ways, from quick to real:
+Three ways to try it without a robot:
 
-| Open this | What you get |
+| Open | Result |
 |---|---|
-| [The simulator](https://chewyvkb.github.io/Desk-Buddy/simulator/) | A tour in your browser, nothing to install. Its answers are prepared, so it shows how the robot behaves, not how clever it is. Without internet, open [simulator/index.html](simulator/index.html) |
-| `Start Desk Buddy.cmd` | The robot's real program with a drawn body, on a Windows PC. Type to it, press buttons, watch it follow people. The first start sets it up and needs the internet; it asks before it installs Python |
-| `Start Desk Buddy with voice.cmd` | The same, but you talk to it through the PC's microphone and speakers |
+| [The simulator](https://chewyvkb.github.io/Desk-Buddy/simulator/) | A tour in the browser, nothing to install. The answers are prepared, so it shows how the robot behaves, not how clever it is. Offline: [simulator/index.html](simulator/index.html) |
+| `Start Desk Buddy.cmd` | The real program with a drawn body, on a Windows PC. It takes typed requests and button presses. The first start sets it up over the internet and asks before installing Python |
+| `Start Desk Buddy with voice.cmd` | The same, with the PC's microphone and speakers |
 
-Flashcards, timers and lists work without any account. For real conversation it needs a language model: see [software/README.md](software/README.md). On a Mac or Linux, the same file says what to type.
+Flashcards, timers and lists work without any account. Real conversation needs a language model, in the cloud or on a local machine: see [software/README.md](software/README.md), which also covers Mac and Linux.
 
-## Where it stands
+## Project status
 
 As of 27 December 2026:
 
-* The body, the wiring and the papers are finished **on the computer**. Nobody has built one yet.
-* Sizes of bought parts come from their makers' pages. Where a maker gives none, the guide says so and tells you what to measure first.
-* Strength, heat, balance and power are calculated, not measured. No engineer has checked them. **Have someone qualified look at it before you use it**, and keep it away from small children.
-* **Protection is designed in, but untested:** fuses, a guard against too much voltage, a heat cut-out, and flame-retardant plastic. Don't leave the robot running alone or overnight until every test in the build guide has passed on your own robot.
-* The robot's software passes 199 automatic tests on a PC. It has not run on the robot's own computer yet.
+* The body, the wiring and the papers are finished **on the computer**. No robot has been built yet.
+* Sizes of bought parts come from their makers' pages. Where a maker gives none, the guide says so and names what to measure first.
+* Strength, heat, balance and power are calculated, not measured, and no engineer has checked them. **Someone qualified should check the design before use.** Keep the robot away from small children.
+* **Protection is designed in, but untested:** fuses, a guard against too much voltage, a heat cut-out, and flame-retardant plastic. A finished robot should not run alone or overnight until every test in the build guide has passed.
+* The software passes 199 automatic tests on a PC. It has not run on the robot's own computer yet.
 
-The earlier round version is in [older/](older/), and the drafts that led here are in [sketches/](sketches/). Where the project stands and what comes next is in [STATUS.md](STATUS.md); the scripts that make the drawings and papers are in [making/](making/).
+Open points and next steps are in [STATUS.md](https://github.com/ChewyVKB/Desk-Buddy/blob/main/STATUS.md). Mistakes, test results and finished builds can be reported under [Issues](https://github.com/ChewyVKB/Desk-Buddy/issues).
+
+## Licence
+
+Free to use, change, share and sell, as long as the credit stays.
+
+| Part | Licence |
+|---|---|
+| Software, simulator code and scripts | [MIT](LICENSE.md#software-mit) |
+| Design, print files, drawings, papers and pictures | [CC BY 4.0](LICENSE.md#design-and-papers-cc-by-40) |
+
+Credit line: *Desk Buddy by ChewyVKB, https://github.com/ChewyVKB/Desk-Buddy*. Fonts, KaTeX and the simulator's recorded voice have terms of their own: see [LICENSE.md](LICENSE.md). Everything comes without warranty.
+
+The earlier round version is in [older/](older/), early drafts are in [sketches/](sketches/), and the scripts that make the drawings and papers are in [making/](making/).

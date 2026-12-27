@@ -7,5 +7,5 @@ SHEET = parts_sheet(Y, [
     view('Top', 'top', ('Front', 234), Y, centres=[], dims=[ver(ext('-y'), ext('+y'), 'right')]),
     view('Section', 'front', (216, 234), Y, cut=TILT, label='A', mark_in='Top', centres=[], dims=[hor(pln(Y, (-17.2, -12, 96), '+x'), pln(Y, (18.6, 5, 96), '-x'), 'top', '{} inside'), ver(pln(Y, (0, 5, 94.4), '+z'), pln(Y, (16.7, 5, 98.1), '-z'), 'right'), ver(pln(Y, (0, 5, 91.2), '-z'), pln(Y, (0, 5, 94.4), '+z'), 'left', gap=0)]),
     hole_table('Right', (278, 281), 'Holes, from the right'), hole_table('Left', (278, 222), 'Hole, from the left'),
-    words((278, 185), ['Press the ball bearing 623ZZ in from the inside.', 'How tight it sits depends on your printer: test it first.', 'The two rails take the tongue of the head frame.'], title='Notes'),
+    words((278, 185), ['Press the ball bearing 623ZZ in from the inside.', 'How tight it sits depends on the printer: test it first.', 'The two rails take the tongue of the head frame.'], title='Notes'),
     view('As it lies on the plate', 'iso', (62, 42), Y, as_printed=True, scale=.5), print_facts((112, 62), Y)], .75, bar=(116, 14))

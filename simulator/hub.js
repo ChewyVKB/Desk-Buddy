@@ -490,7 +490,7 @@
       hub.alarm = setTimeout(() => { if (!hub.timers.length) return; hub.timers = []; hub.status(); hub.tell({ t: 'chime' }); hub.tell({ t: 'toast', title: 'Timer', text: 'Twenty seconds are up.' }); if (hub.last.view?.kind === 'timer') hub.face(); if (!hub.busy() && !hub.isPrivate) hub.act((u) => u.say('timeup')); }, 20000);
       await t.say('timer'); } },
     weather: { say: 'What’s the weather?', quick: true, run: async (hub, t) => {
-      hub.show('weather', { place: 'Chicago', now: { temperature: 41, feels_like: 34, sky: 'partly cloudy', icon: 'part' },
+      hub.show('weather', { place: 'New York', now: { temperature: 41, feels_like: 34, sky: 'partly cloudy', icon: 'part' },
         hours: [['12:00', 41, 0], ['15:00', 43, 20], ['18:00', 38, 65], ['21:00', 35, 40], ['00:00', 31, 5]].map(([time, temperature, rain]) => ({ time, temperature, rain })),
         days: [[0, 'part', 43, 31], [1, 'rain', 40, 33], [2, 'cloud', 38, 27], [3, 'snow', 32, 21], [4, 'sun', 36, 19]].map(([n, icon, high, low]) => ({ day: day(n).slice(0, 3), icon, high, low })) });
       await t.say('weather'); } },

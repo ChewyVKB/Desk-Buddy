@@ -160,7 +160,7 @@ T4b tries both on the bench before the neck is wired.
 | T10 | + servos, one at a time | IDs 2 and 1 answer |
 | T11 | everything busy | 2.0 A or less at 12 V, 4.65 V or more at the computer |
 | T12 | PRIVATE, running, then halted | 0 V at both boards' supply and USB 5 V pads |
-| **T13** | the heat test in the build guide: closed robot, one hour of T11 in a room of 25 °C, one probe underneath at the regulator's screws, one on top of the base above them, you beside it | both below 60 °C, and the robot does not switch itself off |
+| **T13** | the heat test in the build guide: closed robot, one hour of T11 in a room of 25 °C, one probe underneath at the regulator's screws, one on top of the base above them, someone beside it | both below 60 °C, and the robot does not switch itself off |
 
 ## 6. Screen on Raspberry Pi OS
 
@@ -185,7 +185,7 @@ Every hole: `boards.svg`, `boards.csv`. `check_boards.py` compares them with `co
 4. Thin bridges: solder, or a clipped resistor leg.
 5. **Thick rails last, over the wire ends: bare tinned 22 AWG wire, soldered at every hole.** They carry up to 3.6 A (C). Base: S1, S2, S3 (5 V), S4 (GND). Head: T1, T2, T3 (5 V), T4, T5, T6 (GND). Guard: U1, U2 (GND), U4, U5 (5 V). Solder alone is not enough there.
 6. Leave k4 and k5 on the head board apart (JP1).
-7. **F3, F4, F5 and K1 go into their wires:** wrap the leads once round the wire end, solder, then heat-shrink over the joint and the whole fuse. Hold K1's lead with pliers while you solder, so the heat stays out of it.
+7. **F3, F4, F5 and K1 go into their wires:** wrap the leads once round the wire end, solder, then heat-shrink over the joint and the whole fuse. Hold K1's lead with pliers while soldering, so the heat stays out of it.
 8. **Q1's metal side is joined to 5 V.** It lies on K1's plastic case; no bare wire may touch it.
 9. Do test T0 on each board before it gets power, and T0b on the guard board.
 
