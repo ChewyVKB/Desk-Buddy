@@ -1,0 +1,2286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Desk Buddy: a desk robot you can build</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A desk robot with a wide touch screen for a face. Try it in your browser, then print and build your own.">
+<meta property="og:title" content="Desk Buddy"><meta property="og:description" content="A desk robot with a wide touch screen for a face. Try it in your browser, then build your own."><meta property="og:type" content="website"><meta property="og:url" content="https://chewyvkb.github.io/Desk-Buddy/"><meta property="og:image" content="https://chewyvkb.github.io/Desk-Buddy/pictures/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23101014'/%3E%3Cellipse cx='11' cy='16' rx='3' ry='5' fill='%23dfe6ff'/%3E%3Cellipse cx='21' cy='16' rx='3' ry='5' fill='%23dfe6ff'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:'Fredoka';src:url(fonts/Fredoka.woff2) format('woff2');font-weight:300 700;font-style:normal;font-display:swap}@font-face{font-family:'Atkinson Hyperlegible Next';src:url(fonts/Atkinson.woff2) format('woff2');font-weight:200 800;font-style:normal;font-display:swap}@font-face{font-family:'Atkinson Hyperlegible Next';src:url(fonts/Atkinson-Italic.woff2) format('woff2');font-weight:200 800;font-style:italic;font-display:swap}@font-face{font-family:'Atkinson Hyperlegible Mono';src:url(fonts/AtkinsonMono.woff2) format('woff2');font-weight:200 800;font-style:normal;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#191512);--ink:light-dark(#1b1917,#f3eeea);--soft:light-dark(#5f5750,#b9aea5);--line:light-dark(#e2dcd6,#3a322c);--pale:light-dark(#f5f1ed,#251f1a);--clay:light-dark(#5c4f43,#3a3029);--hot:light-dark(#b8431a,#ff9a6b);--warn:light-dark(#ffe9dd,#47281a);--round:Fredoka,"Trebuchet MS",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Atkinson Hyperlegible Next","Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--round);font-weight:600;line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(38px,6vw,64px);margin:0 0 12px}h2{font-size:clamp(25px,3vw,32px);margin:44px 0 12px}h3{font-size:19px;margin:28px 0 6px}
+a{color:var(--hot)}p,ul,ol{margin:0 0 14px}li{margin-bottom:6px}small{display:block;color:var(--soft);font-size:14px;line-height:1.4}
+code{font-family:"Atkinson Hyperlegible Mono",Consolas,monospace;font-size:.92em;background:var(--pale);border-radius:6px;padding:1px 5px;overflow-wrap:anywhere}
+pre{overflow-x:auto;background:var(--pale);border-radius:14px;padding:14px 16px;margin:0 0 16px;font-size:14.5px;line-height:1.5;position:relative}pre code{background:none;padding:0;overflow-wrap:normal}
+.hero{position:relative;background:#6b5e51;color:#fff;isolation:isolate}
+.hero>img{display:block;width:100%;height:clamp(400px,44vw,600px);object-fit:cover;object-position:76% 60%}
+.hero>div{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding-inline:max(5vw,16px);max-width:min(50vw,680px)}
+.hero p{font-size:clamp(16px,1.5vw,18px);margin:0 0 20px;max-width:min(34ch,34vw)}
+.go{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:24px;background:#fff;color:#1b1917;font:600 17px var(--round);text-decoration:none;width:max-content}
+.tabs{position:sticky;top:0;z-index:5;background:var(--clay);display:flex;overflow-x:auto;gap:4px;padding:8px max(5vw,12px);scrollbar-width:none}
+.tabs a{flex:none;color:#fff;text-decoration:none;font:500 17px/44px var(--round);padding:0 16px;border-radius:22px}.tabs a[aria-current]{background:#fff;color:#1b1917}
+main{padding:0 max(5vw,16px) 72px;max-width:1340px;margin:auto}
+.view[hidden]{display:none}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 28px;margin:36px 0 8px}.facts b{display:block;font:600 clamp(28px,3.6vw,44px)/1.05 var(--round)}.facts span{color:var(--soft)}
+.warn{background:var(--warn);border-radius:20px;padding:22px 26px;margin:32px 0}.warn h2{margin-top:0}.warn ul{padding-left:20px;margin:0;max-width:76ch}
+.scroll{overflow-x:auto;margin:0 0 18px}.fig img{display:block;width:100%;height:auto;border-radius:18px}.sheet{background:#fff;border-radius:18px}.sheet+.sheet{margin-top:20px}
+table{width:100%;border-collapse:collapse;font-size:15.5px}th{text-align:left;font-weight:700;border-bottom:2px solid var(--ink);padding:8px 14px 8px 0;vertical-align:bottom}td{border-bottom:1px solid var(--line);padding:9px 14px 9px 0;vertical-align:top}
+.group th{font:600 20px var(--round);padding-top:26px}.group th{border-color:var(--line)}td code{overflow-wrap:normal;white-space:nowrap}.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+blockquote{margin:0 0 18px;background:var(--pale);border-radius:16px;padding:14px 18px}blockquote p:last-child{margin:0}
+.book{display:grid;grid-template-columns:250px minmax(0,1fr);gap:48px;align-items:start}.text{max-width:80ch;padding-top:32px}.text>.chap:first-of-type h2{margin-top:20px}
+.side{position:sticky;top:76px;max-height:calc(100vh - 90px);overflow-y:auto;padding:32px 0 20px;display:grid;gap:2px}.side a{color:var(--ink);text-decoration:none;padding:8px 10px;border-radius:10px;font-size:15px;line-height:1.3;display:flex;gap:9px}.side a:hover{background:var(--pale)}
+.side .tick{display:none}#build .side .tick{display:block;flex:none;width:17px;height:17px;border:2px solid var(--soft);border-radius:50%;margin-top:1px}#build .side .ok .tick{background:var(--hot);border-color:var(--hot)}
+.done{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:0 20px 0 14px;border-radius:24px;background:var(--pale);font-weight:700;cursor:pointer}.done input{width:22px;height:22px;accent-color:var(--hot);margin:0}
+.todo{list-style:none;position:relative}.todo::before{content:"";position:absolute;left:-26px;top:4px;width:14px;height:14px;border:2px solid var(--soft);border-radius:5px}
+#find{width:min(100%,420px);min-height:48px;font:16px inherit;font-size:16px;font-family:inherit;color:var(--ink);background:var(--pale);border:1.5px solid var(--line);border-radius:24px;padding:0 20px;margin-bottom:12px}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.copy{position:absolute;top:6px;right:6px;min-height:36px;padding:0 14px;border:0;border-radius:18px;background:var(--bg);color:var(--ink);font:600 14px var(--round);cursor:pointer}
+@media(max-width:900px){.book{display:block}.side{position:static;max-height:none;display:flex;overflow-x:auto;padding:16px 0 4px;gap:8px}.side a{flex:none;background:var(--pale);min-height:44px;align-items:center;border-radius:22px;padding:0 16px}.side .tick{margin:0!important}.text{padding-top:16px}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.sheet img{min-width:900px}.wide table{min-width:640px}}
+@media(max-width:640px){.hero>img{height:300px;object-position:84% 60%}.hero>div{position:static;max-width:none;padding-block:24px 28px}.hero p{max-width:none}#buy thead{display:none}#buy tr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;column-gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}#buy td{border:0;padding:0}#buy td:nth-child(2)::after{content:' ×'}#buy td:nth-child(4){grid-column:1/-1;padding-top:6px}#buy th{border:0;padding:14px 0 0;grid-column:1/-1}#buy small,#printed small{font-size:13px}table{font-size:14.5px}td,th{padding-right:10px}}
+.acts{display:flex;flex-wrap:wrap;gap:12px}.go.two{background:rgb(0 0 0/.28);color:#fff}
+.lead{max-width:60ch}.pic{display:block;width:100%;height:auto;border-radius:20px;margin:0 0 18px}.pic.plain{border-radius:0}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 22px}.shots figure{margin:0}.shots img{display:block;width:100%;height:auto;border-radius:20px}.shots figcaption{padding:10px 2px 0}
+@media(max-width:820px){.shots{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}}@media(max-width:460px){.shots{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="hero"><img src="pictures/hero-wide.webp" alt="Desk Buddy: a white robot head with a wide black screen and two glowing eyes, on a round base with a ring of light">
+<div><h1>Desk Buddy</h1><p>A desk robot with a wide touch screen for a face. It turns to whoever is talking. Print the body, wire it up, and it's yours.</p><div class="acts"><a class="go" href="simulator/">Try it in your browser</a><a class="go two" href="#build">Build your own</a></div></div></header>
+<nav class="tabs" aria-label="Parts of the kit"><a href="#overview">Overview</a><a href="simulator/">Try it</a><a href="#build">Build guide</a><a href="#parts">Parts</a><a href="#blueprints">Blueprints</a><a href="#wiring">Wiring</a><a href="#spec">Specification</a><a href="#files">Files</a></nav>
+<main>
+<div class="view" id="overview">
+<div class="facts"><div><b>150 mm</b><span>wide, 122 mm tall</span></div><div><b>14 pieces</b><span>to print, 310 g of plastic</span></div><div><b>$830</b><span>for every part, $745 without the extras</span></div><div><b>3 evenings</b><span>of building, after 2 to 3 days of printing</span></div></div>
+<div class="warn"><h2>Nobody has built one yet</h2><ul><li>Every picture here is computer-made.</li><li>Everything here was worked out on a computer. Strength, heat, balance and power are calculated, not measured, and no engineer has checked them. Have someone qualified look at it before you use it.</li><li>Don't leave it running alone or overnight until every test in the guide has passed on your own robot. The fuses, the voltage guard, the heat cut-out and the flame-retardant plastic are designed in, but nobody has tried them yet.</li><li>Do the steps in order. The first ones check the biggest guesses while everything is still loose on the bench.</li></ul></div>
+<h2>It looks at you</h2><p class="lead">It hears where a voice comes from, sees faces, and turns and nods to follow the conversation.</p><img class="pic" src="pictures/follows.webp" width="1000" height="431" alt="The robot turning between two people as they talk"><h2>What it does</h2><div class="shots"><figure><img src="pictures/french.webp" width="1000" height="750" loading="lazy" alt="The robot on a desk, smiling, with a French sentence on its screen"><figcaption><b>Speaks French with you</b> and corrects you kindly</figcaption></figure><figure><img src="pictures/quiz.webp" width="1000" height="750" loading="lazy" alt="A biology question with four answers on the screen"><figcaption><b>Quizzes you</b> and runs your flashcards</figcaption></figure><figure><img src="pictures/maths.webp" width="1000" height="750" loading="lazy" alt="The chain rule worked out on the screen"><figcaption><b>Helps with homework</b> one step at a time</figcaption></figure><figure><img src="pictures/photo.webp" width="1000" height="750" loading="lazy" alt="A photo of a lighthouse over the whole screen"><figcaption><b>Shows photos and videos</b> as large as the screen</figcaption></figure><figure><img src="pictures/night.webp" width="1000" height="750" loading="lazy" alt="The robot in a dark room, its base glowing"><figcaption><b>Dims at night</b> with a ring of light in the base</figcaption></figure><figure><img src="pictures/back.webp" width="1000" height="750" loading="lazy" alt="The back of the white head, with slots for air"><figcaption><b>Looks tidy from behind</b> with one cable</figcaption></figure></div><h2>What you see on it</h2><img class="pic plain" src="pictures/screens.webp" width="1976" height="1136" loading="lazy" alt="Nine things on its screen: a flashcard, a quiz, maths, a photo, a video, the calendar, a timer, music and the weather"><p>Nothing is sent or bought without your finger or your voice. One switch on the base cuts the power to its microphones and camera.</p><h2>What goes into it</h2><div class="scroll fig"><img src="pictures/exploded.webp" width="1800" height="1300" alt="Every part of the robot, pulled apart, with its name"></div>
+<h2>How big it is</h2><div class="scroll fig sheet"><img src="pictures/sizes.webp" width="2000" height="1575" loading="lazy" alt="Front and side view with sizes"></div>
+</div>
+<div class="view" id="build" hidden><div class="book"><nav class="side" aria-label="Chapters"><a href="#step-1" data-go="step-1"><span class="tick" aria-hidden="true"></span>1. Measure before you print</a><a href="#step-2" data-go="step-2"><span class="tick" aria-hidden="true"></span>2. Print the parts</a><a href="#step-3" data-go="step-3"><span class="tick" aria-hidden="true"></span>3. The computer and the screen, on the bench</a><a href="#step-4" data-go="step-4"><span class="tick" aria-hidden="true"></span>4. The three small boards</a><a href="#step-5" data-go="step-5"><span class="tick" aria-hidden="true"></span>5. Power, on the bench</a><a href="#step-6" data-go="step-6"><span class="tick" aria-hidden="true"></span>6. The camera program</a><a href="#step-7" data-go="step-7"><span class="tick" aria-hidden="true"></span>7. The switch, the ears and the light</a><a href="#step-8" data-go="step-8"><span class="tick" aria-hidden="true"></span>8. The motors, on the bench</a><a href="#step-9" data-go="step-9"><span class="tick" aria-hidden="true"></span>9. The neck</a><a href="#step-10" data-go="step-10"><span class="tick" aria-hidden="true"></span>10. The base</a><a href="#step-11" data-go="step-11"><span class="tick" aria-hidden="true"></span>11. The head</a><a href="#step-12" data-go="step-12"><span class="tick" aria-hidden="true"></span>12. Wire it up and test it open</a><a href="#step-13" data-go="step-13"><span class="tick" aria-hidden="true"></span>13. Close it</a><a href="#step-14" data-go="step-14"><span class="tick" aria-hidden="true"></span>14. Waking it up</a><a href="#step-15" data-go="step-15"><span class="tick" aria-hidden="true"></span>15. The hub</a><a href="#step-16" data-go="step-16"><span class="tick" aria-hidden="true"></span>16. Accounts, one at a time</a><a href="#step-17" data-go="step-17"><span class="tick" aria-hidden="true"></span>17. Smoke tests</a><a href="#step-18" data-go="step-18"><span class="tick" aria-hidden="true"></span>18. When something is wrong</a><a href="#step-19" data-go="step-19"><span class="tick" aria-hidden="true"></span>19. A helping hand, later</a><a href="#step-20" data-go="step-20"><span class="tick" aria-hidden="true"></span>All the screws</a></nav><div class="text">
+
+<p>A robot that sits on your desk, looks at whoever is talking, and helps with school, French and errands. The whole front is a 5.5 inch touch screen. It is 150 mm wide and 122 mm tall, and you print the body at home.</p>
+<p><strong>Nobody has built this robot yet.</strong> The body is a finished 3D model, the wiring is worked out wire by wire, and the software runs on a PC. Purple boxes mark what is still a guess. Before you buy anything, start <code>Start Desk Buddy.cmd</code> on a PC: it shows how the robot behaves. The early steps settle the biggest guesses while everything is still loose on the bench, so do them in order.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>You need</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Time</td>
+<td>two or three printing days, three evenings of building, one evening of setup</td>
+</tr>
+<tr>
+<td>Printer</td>
+<td>a bed of 180 × 180 mm or larger, able to print <strong>flame-retardant</strong> plastic: PC in a closed printer (nozzle 270 °C, bed 100 °C), or PETG V-0 in an open one</td>
+</tr>
+<tr>
+<td>For printing</td>
+<td>something that dries the PC plastic at 80 °C for 8 hours (a filament dryer that reaches it, or the printer's own drying mode), and a glue stick for the plate</td>
+</tr>
+<tr>
+<td>Tools</td>
+<td>soldering iron with a fine tip, multimeter, small Phillips and hex drivers, side cutters, tweezers, calipers, crimp pliers for small plugs</td>
+</tr>
+<tr>
+<td>Skills</td>
+<td>you have soldered before</td>
+</tr>
+<tr>
+<td>Shopping</td>
+<td><code>parts-list.xlsx</code>, about $830 plus shipping. Order the computer module first</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The other papers.</strong> <code>blueprints.pdf</code> has every size. <code>wiring.pdf</code> has the three wiring drawings, the three solder boards and all 77 wires. <code>DATA-SHEET.pdf</code> is the short version of everything.</p>
+<blockquote>
+<p><strong>Four rules.</strong>
+Unplug before you touch a wire. Measure a voltage before you connect it. Never plug a servo in or out while it has power. Lift the robot by its base, never by its head.</p>
+</blockquote>
+<blockquote>
+<p><strong>Is it safe?</strong> This is a hobby design that no engineer has checked. It uses 12 V and up to 27 W, and it stays on all day. Have someone who knows electronics look at your wiring before the first long run. Keep it away from small children: it has tiny parts, and the head can pinch a finger lightly. Keep drinks away from its slots.</p>
+</blockquote>
+<blockquote>
+<p><strong>Don't leave it running alone or overnight until every test in this guide has passed.</strong> It has three layers against a fault: fuses and a guard against too much voltage, a heat cut-out, and flame-retardant plastic. They are worked out on paper, and nobody has tried them yet. The tests that matter most are T0a, T0b, T2 and the heat test. Don't leave any of these parts out, and don't print the body in ordinary plastic.</p>
+</blockquote>
+
+<section id="step-1" class="chap"><h2>1. Measure before you print</h2>
+<p>A few sizes in the model come from photos, because the makers don't publish them. Check them when the parts arrive. It takes ten minutes and can save two days of printing.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>The model expects</th>
+<th>If yours is different</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The screen's eight posts</td>
+<td>the pattern on the 1:1 page of <code>blueprints.pdf</code>. Lay the screen on it</td>
+<td>up to 1 mm off is fine, the holes are oversize</td>
+</tr>
+<tr>
+<td>Thread of those posts</td>
+<td>M2.5</td>
+<td>use the screws from the screen's box</td>
+</tr>
+<tr>
+<td>Computer, module and cooler stacked</td>
+<td>31 to 33 mm thick</td>
+<td>the two clips have slots; more than 34 mm needs a change</td>
+</tr>
+<tr>
+<td>One steel weight</td>
+<td>19 × 12 × 3 mm, without its glue pad</td>
+<td>must fit the pockets in the floor, so measure it <strong>before you print the floor</strong></td>
+</tr>
+<tr>
+<td>Clear front film</td>
+<td>0.25 mm or thinner</td>
+<td>the edge of a thicker film is easier to feel and to peel off</td>
+</tr>
+<tr>
+<td>The two holes of the 5 V regulator</td>
+<td>13.5 × 16.0 mm apart</td>
+<td>drill new ones in the floor</td>
+</tr>
+<tr>
+<td>Heat cut-out</td>
+<td>20 × 8 × 4.2 mm, plastic case</td>
+<td>its pocket in the floor is 9.4 mm wide</td>
+</tr>
+<tr>
+<td>The front of a servo</td>
+<td>a free screw hole at each corner</td>
+<td>leave out that one screw</td>
+</tr>
+</tbody>
+</table></div>
+<p>To change the model, open <code>enclosure/desk_buddy.step</code> in any CAD program.</p>
+<label class="done"><input type="checkbox" id="done-step-1" data-chap="step-1"> <span>This part is done</span></label></section><section id="step-2" class="chap"><h2>2. Print the parts</h2>
+<p><strong>Flame-retardant plastic, rated UL 94 V-0,</strong> for everything but the clear light ring. Ordinary PETG, PLA and ABS burn, so don't use them. 0.4 mm nozzle, 0.2 mm layers. Which one depends on your printer:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Your printer</th>
+<th>Plastic</th>
+<th>Settings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>closed, nozzle to 270 °C, bed to 100 °C</td>
+<td><strong>PC FR</strong> (parts list), white and black</td>
+<td>dry the spool 8 hours at 80 °C; nozzle 260 to 280 °C, bed 90 to 110 °C, door shut; glue stick on the plate</td>
+</tr>
+<tr>
+<td>open</td>
+<td><strong>PETG V-0</strong>, natural and black</td>
+<td>the maker's settings. The white parts turn out milky</td>
+</tr>
+</tbody>
+</table></div>
+<p>The clear light ring is ordinary clear PETG, 3 g.</p>
+<div class="scroll wide"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Part</th>
+<th>Colour</th>
+<th>Side on the bed</th>
+<th>Supports</th>
+<th>Infill</th>
+<th>Weight</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>shell.stl</code></td>
+<td>Head shell</td>
+<td>white</td>
+<td>front (open side)</td>
+<td>yes, inside</td>
+<td>25 %</td>
+<td>73 g</td>
+</tr>
+<tr>
+<td><code>body.stl</code></td>
+<td>Base body</td>
+<td>white</td>
+<td>bottom (open side)</td>
+<td>yes, the whole underside of the deck</td>
+<td>25 %</td>
+<td>53 g</td>
+</tr>
+<tr>
+<td><code>floor.stl</code></td>
+<td>Floor</td>
+<td>black</td>
+<td>bottom</td>
+<td>no</td>
+<td>60 %</td>
+<td>48 g</td>
+</tr>
+<tr>
+<td><code>frame.stl</code></td>
+<td>Head frame</td>
+<td>black</td>
+<td>front (flat side)</td>
+<td>a little</td>
+<td>100 %</td>
+<td>65 g</td>
+</tr>
+<tr>
+<td><code>neck.stl</code></td>
+<td>Neck</td>
+<td>black</td>
+<td>bottom (turntable)</td>
+<td>a little</td>
+<td>100 %</td>
+<td>27 g</td>
+</tr>
+<tr>
+<td><code>yoke.stl</code></td>
+<td>Tilt yoke</td>
+<td>black</td>
+<td>front</td>
+<td>no, brim</td>
+<td>100 %</td>
+<td>16 g</td>
+</tr>
+<tr>
+<td><code>face.stl</code></td>
+<td>Face plate</td>
+<td>black</td>
+<td>front, on a smooth plate</td>
+<td>yes, under the two side rails</td>
+<td>60 %</td>
+<td>19 g</td>
+</tr>
+<tr>
+<td><code>cover.stl</code></td>
+<td>Slot cover</td>
+<td>black</td>
+<td>right side</td>
+<td>a little, brim</td>
+<td>100 %</td>
+<td>2.5 g</td>
+</tr>
+<tr>
+<td><code>glow.stl</code></td>
+<td>Glow ring</td>
+<td>clear</td>
+<td>bottom</td>
+<td>no</td>
+<td>100 %</td>
+<td>3.4 g</td>
+</tr>
+<tr>
+<td><code>skin.stl</code></td>
+<td>Deck skin</td>
+<td>black</td>
+<td>bottom</td>
+<td>no</td>
+<td>100 %</td>
+<td>1.3 g</td>
+</tr>
+<tr>
+<td><code>lid.stl</code></td>
+<td>Plug lid</td>
+<td>black</td>
+<td>bottom (outside)</td>
+<td>no</td>
+<td>100 %</td>
+<td>&lt;1 g</td>
+</tr>
+<tr>
+<td><code>clip.stl</code></td>
+<td>Computer clip × 2</td>
+<td>black</td>
+<td>flat side</td>
+<td>no</td>
+<td>100 %</td>
+<td>&lt;1 g</td>
+</tr>
+<tr>
+<td><code>cap.stl</code></td>
+<td>Switch cap</td>
+<td>white</td>
+<td>inner end</td>
+<td>no, brim</td>
+<td>100 %</td>
+<td>&lt;1 g</td>
+</tr>
+</tbody>
+</table></div>
+<p>Walls: four, but five for head frame, neck and tilt yoke; three for glow ring, plug lid and switch cap; two for deck skin.</p>
+<p>The files are in <code>enclosure/print</code>, already turned the right way up. Together they weigh about 310 g, plus supports.</p>
+<ul>
+<li><strong>Neck, frame and yoke carry the load.</strong> Print them solid, a little hotter and slower than usual, with the fan low. If you can break a test strip between its layers by hand, your printer is too cold.</li>
+<li><strong>The black front</strong> goes face down on a smooth, shiny plate, so it looks like glass.</li>
+<li><strong>The white shell</strong> can be sanded with 240 and 400 grit. Leave it unpainted: paint is not flame-retardant.</li>
+</ul>
+<p><strong>Threads.</strong> Press the ten brass M3 inserts in with the iron at about 230 °C (PC: about 280 °C): four in the base body, four in the floor, two in the back of the head frame. Go slowly and stop when they are level.</p>
+<label class="done"><input type="checkbox" id="done-step-2" data-chap="step-2"> <span>This part is done</span></label></section><section id="step-3" class="chap"><h2>3. The computer and the screen, on the bench</h2>
+<p>This settles the riskiest guess: whether this screen shows a sharp picture through the thin flat cable.</p>
+<ol>
+<li>Press the module onto the carrier board, then the cooler onto the module, and plug in its fan. Cut the loose pin strip to 2 × 10 pins and solder it to <strong>pins 1 to 20</strong>, pins on the side away from the module.</li>
+<li>On your PC, open <strong>Raspberry Pi Imager</strong>. Choose <em>Raspberry Pi 5</em>, then <em>Raspberry Pi OS (64-bit)</em>, the normal one with desktop. In the settings give it a name, a user, your Wi-Fi and <em>Enable SSH</em>. Write the card and put it in the board.</li>
+<li>Join the board to an ordinary monitor or TV with a mini HDMI cable. Power the board through its own USB-C socket with the 27 W supply. The first start takes a minute or two.</li>
+<li><strong>Test T5.</strong> With the meter on the pin strip: <strong>5 V on pins 2 and 4</strong>, 3.3 V on pins 1 and 17. Later the robot feeds the computer through these pins, so they must be joined to 5 V. If they are not, stop here.</li>
+<li>Copy the <code>software</code> folder to it, log in over SSH, and run:</li>
+</ol>
+<pre><code>cd software
+bash deploy/install.sh
+sudo reboot
+</code></pre>
+<ol start="6">
+<li>Switch off. Join the real screen with the two plug boards and the flat ribbon, and power the screen from any USB charger with the cable from its box. Switch on.</li>
+</ol>
+<blockquote>
+<p><strong>No picture?</strong> This screen does not tell the computer what it can show, so the installer adds a description. That description has only been checked on paper. Look at <code>dmesg | grep -i edid</code> and <code>ls /sys/class/drm</code> (the port may be called <code>HDMI-A-2</code>). If an ordinary HDMI cable works and the ribbon does not, use the ADT-Link cable named in the parts list.</p>
+</blockquote>
+<p><strong>Test:</strong> the picture is sharp and steady for ten minutes, the right way up, and a touch lands where your finger is.</p>
+<label class="done"><input type="checkbox" id="done-step-3" data-chap="step-3"> <span>This part is done</span></label></section><section id="step-4" class="chap"><h2>4. The three small boards</h2>
+<div class="scroll fig"><img src="pictures/boards.webp" width="1700" height="1667" loading="lazy" alt="The three solder boards"></div>
+<p>Three pieces of 4 × 6 cm perfboard, one for each: saw 40 × 30 mm for the base, 35 × 25 mm for the head and 13.6 × 17 mm for the guard board, always out of the middle. The drawing shows every hole, from both sides; <code>wiring.pdf</code> has it larger, and <code>wiring/boards.csv</code> lists it hole by hole. The board itself joins nothing, so every line in the drawing is yours to make.</p>
+<ol>
+<li>Drill the 2.7 mm mounting holes first: two in the base and head board, one in the guard board. Write <em>a1</em> in the same corner on both sides.</li>
+<li>Solder the flat parts, then the taller ones. <strong>Fuses F1 and F2 lie flat.</strong> Mind the stripes of the diodes and the capacitor, and the notch of the chip. On the head board, holes <strong>k4 and k5 must not touch</strong>.</li>
+<li><strong>The guard board</strong> gets the thyristor Q1 last: legs straight, only the tips bent down into e3, e4 and e5, metal side down.</li>
+<li>Hold each board against the light and compare it with the drawing. The wires come later, step by step; each has its own hole.</li>
+<li><strong>The thick lines come last,</strong> when a rail has all its wires: bare 22 AWG wire along the rail, soldered at every hole. They carry up to 3.6 A.</li>
+</ol>
+<p><strong>Test T0.</strong> Before each board gets power for the first time, meter on <em>continuity</em>: no beep between 5 V and GND, and no beep between neighbouring pins.</p>
+<p><strong>Test T0b, the guard board alone.</strong> It should short the 5 V rail if the voltage ever climbs too high. Join the plus of a 9 V battery through a <strong>100 Ω</strong> resistor to its 5 V, minus to GND, meter across the board on volts. Hold it for two seconds, because the resistor gets warm. The meter must drop to <strong>about 1 V</strong>. If it shows more than 7.5 V, the guard board isn't working: check the stripe of D3 and the legs of Q1.</p>
+<label class="done"><input type="checkbox" id="done-step-4" data-chap="step-4"> <span>This part is done</span></label></section><section id="step-5" class="chap"><h2>5. Power, on the bench</h2>
+<p>Every later step trusts these two voltages. <strong>From the supply on, the order is: HUSB238, fuse F3, heat cut-out K1, regulator, guard board.</strong> Never leave one out, not even for a quick try.</p>
+<ol>
+<li>On the <strong>HUSB238</strong> board, change four small solder links: <strong>cut 5V, bridge 12V, cut 1A, bridge 2A</strong>.</li>
+<li><strong>Test T1.</strong> Plug in the supply: <strong>11.4 to 12.6 V</strong> at the terminals, plus where it says plus. If it says 5 V, the 12 V link isn't closed. Unplug.</li>
+<li><strong>Test T0a, the heat cut-out alone.</strong> Meter on <em>continuity</em> across its two wires: it beeps. Blow hot air on it with a hair dryer: within a few minutes the beep must stop, and it must come back when the part has cooled. Throw away one that doesn't.</li>
+<li><strong>The 12 V wire.</strong> Grey wire from HUSB238 plus to <strong>fuse F3 (3 A)</strong>, from there to one wire of the cut-out. The cut-out's other wire goes to <strong>VIN</strong> of the regulator. Into that same joint solder the grey wire for the privacy switch, 17 cm, and cover its free end. Hold the cut-out's wires with pliers while you solder, so the heat stays out of it. Heat-shrink over every joint and over the whole fuse.</li>
+<li><strong>The Pololu regulator</strong> has five holes in a row: EN, VIN, GND, GND, VOUT. <strong>One wire in each, EN stays empty.</strong> The first GND goes to the HUSB238's minus, the second GND (B09) and VOUT (B07) go to the guard board.</li>
+<li><strong>Test T2.</strong> Plug in. On the guard board: <strong>4.95 to 5.2 V</strong>, and it stays there. With less, the computer complains when everything runs at once: ask for another regulator. Close to 0 V means the guard has tripped or a joint is shorted: unplug and look.</li>
+<li><strong>Test T3.</strong> Power only the screen, through its <em>Power</em> socket. Measure the 5 V contact of its <em>Touch</em> socket. If you find 5 V there, the touch cable gets <strong>no red wire</strong>. If you find none, it needs one.</li>
+</ol>
+<label class="done"><input type="checkbox" id="done-step-5" data-chap="step-5"> <span>This part is done</span></label></section><section id="step-6" class="chap"><h2>6. The camera program</h2>
+<p>The small camera computer becomes an ordinary USB webcam, with Espressif's own example.</p>
+<ol>
+<li>Swap the camera that came on the XIAO for the <strong>OV5640</strong> with the heat sink: lift the black latch, slide the old cable out and the new one in, close the latch.</li>
+<li>On your PC, install Espressif's <strong>ESP-IDF</strong> and get the example <code>usb_webcam</code> from their <code>esp-iot-solution</code> repository (folder <code>examples/usb/device/usb_webcam</code>).</li>
+<li>In that folder:</li>
+</ol>
+<pre><code>idf.py set-target esp32s3
+idf.py menuconfig
+</code></pre>
+<ol start="4">
+<li>In the menu open <em>USB WebCam config → Camera Pin Configuration → Select Camera Pinout → Custom Camera Pinout</em>, and type these numbers:</li>
+</ol>
+<div class="scroll wide"><table>
+<thead>
+<tr>
+<th>Signal</th>
+<th>Pin</th>
+<th>Signal</th>
+<th>Pin</th>
+<th>Signal</th>
+<th>Pin</th>
+<th>Signal</th>
+<th>Pin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>XCLK</td>
+<td>10</td>
+<td>SDA</td>
+<td>40</td>
+<td>SCL</td>
+<td>39</td>
+<td>PCLK</td>
+<td>13</td>
+</tr>
+<tr>
+<td>Y2</td>
+<td>15</td>
+<td>Y3</td>
+<td>17</td>
+<td>Y4</td>
+<td>18</td>
+<td>Y5</td>
+<td>16</td>
+</tr>
+<tr>
+<td>Y6</td>
+<td>14</td>
+<td>Y7</td>
+<td>12</td>
+<td>Y8</td>
+<td>11</td>
+<td>Y9</td>
+<td>48</td>
+</tr>
+<tr>
+<td>VSYNC</td>
+<td>38</td>
+<td>HREF</td>
+<td>47</td>
+<td>PWDN</td>
+<td>−1</td>
+<td>RESET</td>
+<td>−1</td>
+</tr>
+</tbody>
+</table></div>
+<ol start="5">
+<li>Choose <em>isochronous</em> transfer. Leave every option about <em>self powered</em> or <em>VBUS</em> off. Hold the XIAO's <strong>BOOT</strong> button while you plug it in, and run:</li>
+</ol>
+<pre><code>idf.py build flash monitor
+</code></pre>
+<p><strong>Test:</strong> your PC finds a camera and shows its picture.</p>
+<blockquote>
+<p><strong>It doesn't work?</strong> The robot is happy without a camera and turns to voices instead. Set <code>eyes: { enabled: false }</code> under <code>robot</code> in <code>buddy.yaml</code> and carry on.</p>
+</blockquote>
+<label class="done"><input type="checkbox" id="done-step-6" data-chap="step-6"> <span>This part is done</span></label></section><section id="step-7" class="chap"><h2>7. The switch, the ears and the light</h2>
+<div class="scroll fig"><img src="pictures/wiring.webp" width="1700" height="1221" loading="lazy" alt="Wiring"></div>
+<p>Wire this up loose on the bench, following the drawing. Wires that go to the neck can be short pieces for now. First join the <strong>guard board to the base board</strong>: 5 V (B08) and two GND wires (B10, B27).</p>
+<p><strong>The switch</strong> has six legs in two rows of three. Each row is one side. The middle leg connects to the outer leg that the lever points <em>away</em> from; check yours with the meter.</p>
+<div class="scroll wide"><table>
+<thead>
+<tr>
+<th></th>
+<th>Middle leg</th>
+<th>Outer leg, LIVE</th>
+<th>Outer leg, PRIVATE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Side 1</td>
+<td>12 V, the grey wire from the heat cut-out</td>
+<td>12 V terminal of the microphone board</td>
+<td>nothing</td>
+</tr>
+<tr>
+<td>Side 2</td>
+<td>5 V from fuse F1</td>
+<td>camera wire to the head</td>
+<td>base board: red light and sense wire</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Test T4,</strong> before the microphone board is joined:</p>
+<div class="scroll wide"><table>
+<thead>
+<tr>
+<th></th>
+<th>Wire to the microphone board</th>
+<th>Camera wire</th>
+<th>Sense wire</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LIVE</td>
+<td>12 V</td>
+<td>5 V</td>
+<td>0 V</td>
+</tr>
+<tr>
+<td>PRIVATE</td>
+<td>0 V</td>
+<td>0 V</td>
+<td>about 3.1 V</td>
+</tr>
+</tbody>
+</table></div>
+<p>If the sense wire shows more than 3.4 V, stop: it would harm the computer.</p>
+<p>Now add these, unplugged each time:</p>
+<ol>
+<li><strong>Microphone board.</strong> 12 V and GND to its screw terminal. <strong>It has no protection against swapped wires, so check plus and minus twice.</strong> Join the ring with the 24-pin flat cable. Solder the speaker's two wires to the pads beside the speaker socket.</li>
+<li><strong>Its USB plug</strong> gets three wires only: D+ (green), D− (white), GND (black). <strong>No 5 V wire.</strong> With one, the switch would not turn the microphones off.</li>
+<li><strong>The camera's USB plug</strong> also gets only those three. The camera is powered by the orange wire on its 5V pin. The empty 5 V pad of this plug is live, so cover it with heat-shrink.</li>
+<li><strong>The light strip.</strong> Cut 70 lights (437.5 mm). Follow the arrow: data goes in at the start. The 470 µF capacitor sits right there, stripe to GND, legs in heat-shrink. <strong>Fuse F5 (0.5 A)</strong> goes into its red wire.</li>
+</ol>
+<p><strong>Test T4b.</strong> Join both USB plugs to the hub, and the hub to any computer. Flip the switch ten times. In LIVE the computer finds a sound device and a camera every time; in PRIVATE both vanish.</p>
+<blockquote>
+<p><strong>If the microphones don't appear</strong> without 5 V on their USB plug, fit wire X1 from <code>wiring.pdf</code>: a 10 kΩ resistor from the switch. It is dead in PRIVATE too, so the switch still works. The board's maker says it isn't needed.</p>
+</blockquote>
+<label class="done"><input type="checkbox" id="done-step-7" data-chap="step-7"> <span>This part is done</span></label></section><section id="step-8" class="chap"><h2>8. The motors, on the bench</h2>
+<p><strong>Power for the computer changes here.</strong> From now on it is fed through the 2 × 10 plug.</p>
+<blockquote>
+<p><strong>Never plug anything into the computer's USB-C socket again while the plug is on.</strong> Two supplies would push against each other. Put tape over the socket.</p>
+</blockquote>
+<ol>
+<li>Make the plug: nine ready-crimped wires, cut in half, in holes 2, 4, 6, 8, 9, 10, 11, 12 and 19. Cut off pin 7 of the strip and fill hole 7 with glue, so the plug fits only one way. Solder the other ends to the head board.</li>
+<li>Solder <strong>fuse F4 (4 A)</strong> between the guard board (B26) and the two head pads of the base board (B30). Then join the head board's 5 V and GND to the base board with four short 22 AWG wires: the two red ones start at those head pads, nowhere else.</li>
+<li><strong>Test T8.</strong> Switch on, log in, and run <code>vcgencmd get_throttled</code>. It must say <code>0x0</code>.</li>
+<li><strong>Number the servos.</strong> Both leave the factory as number 1, so do them one at a time. Join the first to the head board and run <code>deskbuddy calibrate pan-servo</code>. It turns slowly to its middle. Write PAN on it and don't turn its horn any more. Unplug, join only the second, run <code>deskbuddy calibrate tilt-servo</code>, and write TILT on it.</li>
+</ol>
+<p><strong>Test T10.</strong> With both joined one after the other, <code>deskbuddy check</code> finds number 1 and number 2.</p>
+<blockquote>
+<p><strong>One guess here.</strong> Joining the servos with a single resistor is popular, but it isn't their maker's own circuit. If no servo answers, use the U2D2 adapter from the parts list on the hub's free port and set <code>echo: false</code> under <code>neck</code> in <code>buddy.yaml</code>.</p>
+</blockquote>
+<label class="done"><input type="checkbox" id="done-step-8" data-chap="step-8"> <span>This part is done</span></label></section><section id="step-9" class="chap"><h2>9. The neck</h2>
+<div class="scroll fig"><img src="pictures/neck.webp" width="1700" height="1000" loading="lazy" alt="The neck"></div>
+<ol>
+<li>Cut the <strong>ten neck wires, 45 cm each</strong>: red, red, black, black (22 AWG), orange (26 AWG), green, white, blue, purple and yellow (30 AWG). Twist green and white together, about one turn a centimetre. Mark both ends.</li>
+<li>Both openings the wires pass through have round edges: the narrow slot in the neck and the hole in the body's deck. Sand them until nothing catches on a piece of cloth. This soft insulation cuts easily.</li>
+<li>Slide the <strong>pan motor</strong>, with its horn, into the neck from the right. Feed the ten wires up through the narrow slot on the left. Two M2 × 8 screws at the front, from above.</li>
+<li>Fit the <strong>slot cover</strong> behind it: two M2 × 8 screws, which share the motor's rear holes.</li>
+<li>Drop an <strong>M3 nut</strong> into its pocket. Lower the <strong>tilt motor</strong>, with its horn, between the tall cheek and the short post. Four M2 × 8 screws from the left, one from the right.</li>
+<li>Join the two motors with one of their own cables. Put a second cable into the tilt motor's free socket; it goes to the head later.</li>
+<li>Press the <strong>ball bearing</strong> into the yoke's left wall, from inside. Lower the yoke over the motor. Right side: four M2 × 8 into the horn. Left side: one M3 × 8 through the bearing into the nut.</li>
+</ol>
+<p><strong>Test:</strong> the yoke nods freely by hand and has no play.</p>
+<label class="done"><input type="checkbox" id="done-step-9" data-chap="step-9"> <span>This part is done</span></label></section><section id="step-10" class="chap"><h2>10. The base</h2>
+<div class="scroll fig"><img src="pictures/inside-base.webp" width="1700" height="944" loading="lazy" alt="Inside the base"></div>
+<p><strong>The body.</strong></p>
+<ol>
+<li>Stick the <strong>slippery tape</strong> in the round seat of the deck, and glue the thin dark <strong>skin</strong> on, notch at the back.</li>
+<li>Lower the <strong>neck</strong> into the body, facing forward, and feed the wires down the hole. Under the turntable the wires lie in <strong>one loose loop, in two layers</strong>: the four thick ones flat side by side, the six thin ones on top. Don't tie them there.</li>
+<li>Turn it over. Four M2 × 8 screws go through the body into the horn.</li>
+<li><strong>The switch.</strong> Take its nut off and hang it loosely on the lever. Bring the switch up from below, about 1 cm further in than its place, so that the bracket sits between switch and nut. Push it straight out and tighten the nut. Push the <strong>cap</strong> onto the lever with a drop of glue. Glue the red light behind the small hole beside it.</li>
+<li>The <strong>microphone ring:</strong> microphones toward the four holes. Hold it at a slant, push the side with its socket under the small hook, then swing it up onto the three pins. Small pieces of 0.8 mm foam tape hold it, none at the hook.</li>
+</ol>
+<p><strong>Test:</strong> turn the neck by hand. It stops by itself at about 157 degrees on each side, and the wires stay loose all the way.</p>
+<p><strong>The floor.</strong></p>
+<ol start="6">
+<li>Press the <strong>glow ring</strong> into its groove. Stick the <strong>light strip</strong> around the inside, its start where the picture shows it. The capacitor lies on foam tape in its small cradle, both legs in heat-shrink. Click the small <strong>lid</strong> in from below.</li>
+<li>Plug the USB plug into the <strong>microphone board</strong>, then screw the board down: four flat M3 × 10 from below, nuts on top. Four <strong>M3 inserts</strong> in the floor stay empty: they are for a later helping hand.</li>
+<li><strong>USB-C board:</strong> four M2.5 × 6. <strong>Base board:</strong> two M2.5 × 6 with washers. Lead its wires off to the sides, because there is only 2.9 mm above its front half.</li>
+<li><strong>Heat cut-out and guard board:</strong> lay Q1, the big black part of the guard board, with its metal side on the cut-out, and join the two with a 2 cm piece of the widest heat-shrink. Its metal carries 5 V, so none of it may stay bare. The cut-out goes flat into its pocket, the guard board gets one M2.5 × 6. The three fuses lie in their wires, flat on the floor, each held by a strip of tape: F3 beside the USB-C board, F4 along the front edge of the base board, F5 at the far left, behind the capacitor.</li>
+<li><strong>The 5 V regulator</strong> stands on two <strong>nylon</strong> spacers: two flat M2 × 4 from below, two M2 × 4 from above, finger tight plus a quarter turn. Its row of wire holes points to the back. It gets hot, so keep wires off it. Metal spacers would lead that heat straight into the floor.</li>
+<li>Stick the <strong>speaker</strong> in its place with foam tape, under the two small stops, side opening toward the slots.</li>
+<li>Stick <strong>12 rubber feet</strong> in the round marks underneath. The steel weights come last, after the wiring (step 13).</li>
+</ol>
+<label class="done"><input type="checkbox" id="done-step-10" data-chap="step-10"> <span>This part is done</span></label></section><section id="step-11" class="chap"><h2>11. The head</h2>
+<div class="scroll fig"><img src="pictures/inside-head.webp" width="1700" height="1020" loading="lazy" alt="Inside the head, from behind"></div>
+<ol>
+<li>Lay a soft cloth on the table. The <strong>screen</strong> goes into the <strong>black front</strong> from the front, level with the two strips. Push in the two small power and touch plugs. The power plug has little room: leave its shell off and use heat-shrink.</li>
+<li>Put the <strong>camera</strong> in its place, looking through the hole in the upper strip.</li>
+<li>Pass the cables through the <strong>head frame</strong> and lay it on. First 7 M2.5 × 6 screws into the black front, then 6 with washers into the screen's posts. Two of the eight posts stay empty. Tighten the last six a little at a time: glass doesn't like force.</li>
+<li><strong>Camera board</strong> on thin foam tape, between the low walls of its platform. <strong>Head board</strong> first: two M2.5 × 6. Then the <strong>USB hub</strong>: four M2.5 × 6. Foam tape under the <strong>buzzer</strong>, and click it into its clip.</li>
+<li>The <strong>computer</strong> goes in from the left between the two arms, cooler outward. Two flat clips hold it, with four M2.5 × 6 screws. Push in the picture plug, the USB plug and the 2 × 10 plug.</li>
+<li>Clean glass and strips, and lay on the clear <strong>front film</strong>. Cut it along <code>enclosure/front-film.dxf</code>, or around the printed <code>film-template.stl</code>. Start at the top and push the bubbles out sideways.</li>
+</ol>
+<label class="done"><input type="checkbox" id="done-step-11" data-chap="step-11"> <span>This part is done</span></label></section><section id="step-12" class="chap"><h2>12. Wire it up and test it open</h2>
+<p>Everything is still open now: the floor beside the body, the head in front of the robot on its cloth.</p>
+<ol>
+<li>Solder the lower ends of the neck wires to the base board, as numbered N1 to N10 in <code>wiring.pdf</code>.</li>
+<li>Crimp the upper ends: four thick wires into the 4-pin plug, six thin ones into the 6-pin plug. The thin wires need the small contacts.</li>
+<li>Tie the bundle once above and once below the neck, so a pull never reaches a solder joint.</li>
+</ol>
+<p>Then, one after the other:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Do</th>
+<th>Must show</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T6</td>
+<td>meter on <em>continuity</em>, along each neck wire</td>
+<td>each beeps only to its own end</td>
+</tr>
+<tr>
+<td>T7</td>
+<td>from the hub's 5 V pads to the USB wires</td>
+<td>no beep anywhere</td>
+</tr>
+<tr>
+<td>T9</td>
+<td><code>deskbuddy calibrate ring</code>, light low</td>
+<td>5 V on the base board above 4.85 V</td>
+</tr>
+<tr>
+<td>Loudness</td>
+<td>meter in the 12 V wire to the microphone board, <code>deskbuddy calibrate voice</code></td>
+<td>the loudest clean tone at 0.30 A or less</td>
+</tr>
+<tr>
+<td>T11</td>
+<td>everything at once: talk, move, light</td>
+<td>2.0 A or less at 12 V, 4.65 V or more at the computer</td>
+</tr>
+<tr>
+<td>T12</td>
+<td>switch to PRIVATE</td>
+<td>0 V at the microphone board and at the camera</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>deskbuddy check</code> should say ok on every line that is joined. In PRIVATE, <em>microphones</em> and <em>camera</em> must fail.</p>
+<blockquote>
+<p><strong>What the red light proves.</strong> It is wired to the camera's side of the switch. It does <strong>not</strong> prove that the microphones' side opened. The meter does, so do T12 with care, once.</p>
+</blockquote>
+<label class="done"><input type="checkbox" id="done-step-12" data-chap="step-12"> <span>This part is done</span></label></section><section id="step-13" class="chap"><h2>13. Close it</h2>
+<ol>
+<li>Unplug the supply, and take the two neck plugs off the head board again.</li>
+<li><strong>Weights.</strong> First cover every bare solder joint nearby with tape. Then 20 steel weights of 5 g go into the seven walled pockets, stacked as in the picture. In the narrow front pocket two stand on edge. If a stack comes out higher than drawn, leave its top piece out: the body must close without force.</li>
+<li>Lay the <strong>floor</strong> in, check that no wire is pinched, and close it with four flat M3 × 10 screws.</li>
+<li>Turn the yoke level. Lower the <strong>shell</strong> straight down over the neck, and pull the ten wires and the servo cable out through its open front.</li>
+<li>Lay the head on its cloth in front of the robot and plug the wires in again.</li>
+<li>Push the <strong>head</strong> straight in from the front. Its tongue runs into the yoke's two rails. Tuck the wire loop behind the computer.</li>
+<li>Two <strong>M3 × 8</strong> screws from behind hold everything.</li>
+</ol>
+<p><strong>To open it again,</strong> undo just those two screws and slide the head out.</p>
+<p><strong>Test:</strong> turn and tilt the head slowly by hand, from stop to stop. Nothing may pull, rub or click.</p>
+<p><strong>Heat test.</strong> Tape two thermometer probes to the closed base: one underneath, at the two regulator screws, one on top of the base right above them. Run test T11 for an hour. In a room of 25 °C both must stay <strong>below 60 °C</strong>, and the robot must not switch itself off. The estimate for the top is 62 to 68 °C at full load, so it may well fail the first time. Then set a lower <code>brightness</code> for the ring in <code>buddy.yaml</code> and test again. Don't use the robot before it passes.</p>
+<blockquote>
+<p><strong>It went off by itself and came back later?</strong> That is the heat cut-out: it opens at about 75 °C and closes again when it is cool. Unplug the robot and look for the cause before you use it again.</p>
+</blockquote>
+<label class="done"><input type="checkbox" id="done-step-13" data-chap="step-13"> <span>This part is done</span></label></section><section id="step-14" class="chap"><h2>14. Waking it up</h2>
+<p>Stop the robot program first, because only one program can use the motors: <code>systemctl --user stop deskbuddy</code>. Then go down this list.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What you do</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>deskbuddy check</code></td>
+<td>read each line</td>
+<td>finds a loose plug now, not later</td>
+</tr>
+<tr>
+<td><code>deskbuddy calibrate neck</code></td>
+<td>hold the head straight, then to its left, then up</td>
+<td>the head learns its middle and its limits. Take your time: looking down, the stop is only a few degrees past the limit</td>
+</tr>
+<tr>
+<td><code>deskbuddy calibrate ears</code></td>
+<td>speak from the front, then from its left</td>
+<td>voices get the right direction</td>
+</tr>
+<tr>
+<td><code>deskbuddy calibrate ring</code></td>
+<td>move one light until it sits at the front</td>
+<td>the glow points at whoever speaks</td>
+</tr>
+<tr>
+<td><code>deskbuddy calibrate eyes</code></td>
+<td>sit still for a few seconds</td>
+<td>it learns how wide the camera sees</td>
+</tr>
+<tr>
+<td><code>deskbuddy bench</code></td>
+<td>nothing</td>
+<td>how fast it hears and speaks by itself</td>
+</tr>
+</tbody>
+</table></div>
+<p>Then <code>systemctl --user start deskbuddy</code>, and say:</p>
+<ul>
+<li>&quot;<strong>Hey buddy</strong>, set a timer for one minute.&quot;</li>
+<li>&quot;<strong>Hey buddy</strong>, quiz me on French.&quot;</li>
+<li>&quot;<strong>Hey buddy</strong>, look at me.&quot; It should turn to you, and up or down to your face.</li>
+</ul>
+<p>Fill in your name, town and time zone in <code>~/.config/deskbuddy/buddy.yaml</code>, and restart it. Every line of that file is explained in place.</p>
+<label class="done"><input type="checkbox" id="done-step-14" data-chap="step-14"> <span>This part is done</span></label></section><section id="step-15" class="chap"><h2>15. The hub</h2>
+<p>The robot works alone. The hub makes it quicker, gives it a language model, and holds your accounts. It needs Docker and about 5 GB of memory: a small virtual machine on Proxmox is right.</p>
+<ol>
+<li>Copy the <code>software</code> folder there, and in <code>software/deploy/hub</code>:</li>
+</ol>
+<pre><code>mkdir -p config/secrets data models
+cp ../../config/buddy.example.yaml config/buddy.yaml
+docker compose run --rm hub fetch hub
+</code></pre>
+<ol start="2">
+<li>In <code>config/buddy.yaml</code>, put the machine's address first under <code>hub: names:</code>, for example <code>[192.168.1.20, buddy-hub.local]</code>.</li>
+<li><strong>Introduce them.</strong> On the robot run <code>deskbuddy pair</code>. It shows a key. On the hub:</li>
+</ol>
+<pre><code>docker compose run --rm hub pair THE-KEY-FROM-THE-ROBOT
+docker compose up -d
+</code></pre>
+<ol start="4">
+<li>Copy the line the hub printed, paste it into the robot, and start the robot again. That line holds a password, so don't save it anywhere.</li>
+</ol>
+<p><strong>A language model.</strong> Put <code>ANTHROPIC_API_KEY=…</code> in <code>config/secrets/brain.env</code> for Claude. For a model on your own graphics card, put its address and name under <code>brain: others: home:</code>. With both, the robot uses Claude first and your own card when the internet or the $3 a day runs out.</p>
+<p><strong>Test:</strong> <code>deskbuddy check</code> on the robot now has a <em>hub</em> line. Then unplug the hub in the middle of a quiz: the robot should carry on by itself in under six seconds.</p>
+<label class="done"><input type="checkbox" id="done-step-15" data-chap="step-15"> <span>This part is done</span></label></section><section id="step-16" class="chap"><h2>16. Accounts, one at a time</h2>
+<p>Add one, try it, then add the next. Each has one small file in <code>secrets/</code>; the table in <code>config/secrets.example/README.md</code> says where each value comes from.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Switch it on</th>
+<th>First thing to try</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Phone messages</td>
+<td><code>phone.env</code>, and the <em>ntfy</em> app</td>
+<td>&quot;Send this list to my phone&quot;</td>
+</tr>
+<tr>
+<td>Calendar</td>
+<td><code>servers: calendar: enabled: true</code>, then <code>deskbuddy google</code></td>
+<td>&quot;What's tomorrow?&quot;</td>
+</tr>
+<tr>
+<td>Email</td>
+<td><code>servers: mail:</code> and an <strong>app password</strong></td>
+<td>&quot;Any new mail?&quot;, then a letter <strong>to yourself</strong></td>
+</tr>
+<tr>
+<td>Shopping</td>
+<td>set your three limits first</td>
+<td>&quot;Add a USB cable to my cart, up to 12 dollars&quot;</td>
+</tr>
+<tr>
+<td>Coding agents</td>
+<td><code>deskbuddy keys</code>, and <code>config/bridge.example.toml</code></td>
+<td>&quot;Ask Claude Code what the docs say about backups&quot;</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>How shopping works.</strong> The robot never orders. It keeps the list and your price limits, asks for a held finger, and sends the links to your phone. <strong>You</strong> press Buy in the shop. Amazon has no public way for a home robot to order, and its rules on outside assistants are strict.</p>
+</blockquote>
+<label class="done"><input type="checkbox" id="done-step-16" data-chap="step-16"> <span>This part is done</span></label></section><section id="step-17" class="chap"><h2>17. Smoke tests</h2>
+<p>Tick these off before you trust it. The full list, with limits, is in section 6 of <code>SPEC.md</code>.</p>
+<ul>
+<li><strong>Privacy.</strong> On PRIVATE: red light on, 0 V at the microphones and at the camera, eyes closed. Saying &quot;hey buddy&quot; does nothing.</li>
+<li><strong>Approval.</strong> Write yourself an email. Say &quot;no&quot; once, then &quot;yes&quot;. It must arrive once, exactly as shown.</li>
+<li><strong>Money.</strong> Put something in the cart and say &quot;yes, buy it&quot;. It must refuse the spoken yes and ask for a finger.</li>
+<li><strong>Motion.</strong> Hold the head gently: it gives way within a second and says so.</li>
+<li><strong>Heat.</strong> After an hour of talking, <code>vcgencmd measure_temp</code> stays below 80 °C, and no part of the shell feels hot.</li>
+<li><strong>Speed.</strong> After twenty questions, <code>deskbuddy timings</code> says 2.5 seconds or less with the hub.</li>
+<li><strong>Alone.</strong> Switch off the hub and the Wi-Fi: cards, timers and lists still work.</li>
+<li><strong>After a week.</strong> Open the base once. Look along the ten neck wires where they enter and leave the turntable: no rubbed or cut insulation. Look again every few months. If you find any, put <code>pan_limit: 90</code> under <code>neck:</code> in <code>buddy.yaml</code>, so it turns less far. Weights, speaker, microphone ring and capacitor must still sit tight, and nothing may look brown or soft around the regulator, the guard board and the fuses. Printed hooks and stops catch these parts if the tape lets go, but they would rattle.</li>
+</ul>
+<label class="done"><input type="checkbox" id="done-step-17" data-chap="step-17"> <span>This part is done</span></label></section><section id="step-18" class="chap"><h2>18. When something is wrong</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>You see</th>
+<th>Look at</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nothing at all</td>
+<td>hot? Let it cool: the heat cut-out opened. Then, unplugged, fuses F3 and F4 with the meter on <em>continuity</em>. Then 12 V after the HUSB238 and 5 V on the guard board</td>
+</tr>
+<tr>
+<td>A fuse blew</td>
+<td>find out why before you fit the spare. Never fit a bigger one</td>
+</tr>
+<tr>
+<td>It cuts out the moment you plug it in</td>
+<td>the guard board has tripped: measure the regulator alone (test T2)</td>
+</tr>
+<tr>
+<td>Only the light ring is dark</td>
+<td>fuse F5, then the direction of the strip's arrow</td>
+</tr>
+<tr>
+<td>The computer runs, the screen is black</td>
+<td>its <em>Power</em> plug, then the flat ribbon, then the screen description in step 3</td>
+</tr>
+<tr>
+<td>The picture stands on its side</td>
+<td><code>transform 90</code> or <code>270</code> in <code>~/.config/kanshi/config</code></td>
+</tr>
+<tr>
+<td>Touch lands in the wrong place</td>
+<td>step 3, last test: choose the touch screen in Control Centre</td>
+</tr>
+<tr>
+<td>It restarts when the head moves</td>
+<td>5 V at the computer in test T11; all four thick neck wires</td>
+</tr>
+<tr>
+<td>&quot;The pan servo isn't answering&quot;</td>
+<td>its number (step 8), the plug, resistor R1. If nothing helps, use a U2D2 adapter and set <code>echo: false</code></td>
+</tr>
+<tr>
+<td>It hears nothing</td>
+<td>the switch, then the USB plug in the base</td>
+</tr>
+<tr>
+<td>It looks to the wrong side</td>
+<td><code>deskbuddy calibrate ears</code> again, in a quiet room</td>
+</tr>
+<tr>
+<td>It answers itself</td>
+<td><code>echo_cancelled</code> must be <code>true</code>, and the speaker must hang on the microphone board</td>
+</tr>
+<tr>
+<td>&quot;The pan joint reads … outside its range&quot;</td>
+<td>it was turned by hand while off. Point the head forward and restart</td>
+</tr>
+<tr>
+<td>It turns in little jerks</td>
+<td>dust or a crease in the slippery tape; then lower the turning speed in <code>buddy.yaml</code></td>
+</tr>
+<tr>
+<td>It tips when you tap the screen</td>
+<td>the weights in the base; swap the rubber feet for sticky gel pads</td>
+</tr>
+<tr>
+<td>Short French words are misheard</td>
+<td>normal for very short phrases; say the whole line</td>
+</tr>
+<tr>
+<td>The screen glows in a dark room</td>
+<td>normal: it is an IPS screen, not OLED, so nothing can burn in. Lower <code>night</code> under <code>screen</code></td>
+</tr>
+<tr>
+<td>Anything else</td>
+<td><code>journalctl --user -u deskbuddy -n 100</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Updating:</strong> copy the new <code>software</code> folder over the old one and run <code>bash deploy/install.sh</code> again. Your settings, cards and keys stay.</p>
+<label class="done"><input type="checkbox" id="done-step-18" data-chap="step-18"> <span>This part is done</span></label></section><section id="step-19" class="chap"><h2>19. A helping hand, later</h2>
+<p>The robot is ready for an arm, but the arm itself isn't designed yet.</p>
+<ul>
+<li><strong>Four threaded places</strong> in the floor hold a plate under the base.</li>
+<li><strong>A covered opening</strong> in the floor has a spare servo plug: GND, 5 V, data.</li>
+<li><strong>There is no spare power for it today.</strong> An arm needs its own share of the current, or a 12 V supply with 3 A.</li>
+</ul>
+<label class="done"><input type="checkbox" id="done-step-19" data-chap="step-19"> <span>This part is done</span></label></section><section id="step-20" class="chap"><h2>All the screws</h2>
+<div class="scroll wide"><table>
+<thead>
+<tr>
+<th>Count</th>
+<th>Screw</th>
+<th>Where</th>
+<th>Comes from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>17</td>
+<td>M2 × 8 self-tapping, pan head</td>
+<td>from below through the base body (4); right wall of the yoke (4); roof of the neck; the two rear ones also hold the slot cover (4); left cheek of the neck (4); right post of the neck (1)</td>
+<td>in the servo boxes</td>
+</tr>
+<tr>
+<td>2</td>
+<td>M2 × 4 machine screw, pan head</td>
+<td>5 V regulator (2)</td>
+<td>parts list</td>
+</tr>
+<tr>
+<td>2</td>
+<td>M2 × 4 machine screw, flat head (DIN 965)</td>
+<td>floor (2)</td>
+<td>parts list</td>
+</tr>
+<tr>
+<td>30</td>
+<td>M2.5 × 6 pan head</td>
+<td>head frame, each with a washer (6); head frame, sunk heads (7); USB hub (4); soldered head board (2); two computer clips (4); USB-C power board (HUSB238) (4); soldered base board, each with a washer (2); soldered guard board (1)</td>
+<td>parts list</td>
+</tr>
+<tr>
+<td>3</td>
+<td>M3 × 8 pan head</td>
+<td>left pivot, through the ball bearing (1); back of the head (2)</td>
+<td>parts list</td>
+</tr>
+<tr>
+<td>8</td>
+<td>M3 × 10 flat head (ISO 10642)</td>
+<td>floor (4); microphone sound board (4)</td>
+<td>parts list</td>
+</tr>
+<tr>
+<td>5</td>
+<td>M3 nut (ISO 4032)</td>
+<td>four under the microphone board, one in the neck</td>
+<td>parts list</td>
+</tr>
+<tr>
+<td>10</td>
+<td>M3 heat-set insert, 4.6 across x 5.7 long, 4.0 hole</td>
+<td>base body (4), floor (4, for a later arm), back of the head frame (2)</td>
+<td>parts list</td>
+</tr>
+<tr>
+<td>8</td>
+<td>M2.5 washer, 6 across x 0.5</td>
+<td>six at the screen, two at the base board</td>
+<td>parts list</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Nylon spacer M2 × 5, inside thread both ends, 4 across flats</td>
+<td>under the 5 V regulator</td>
+<td>parts list</td>
+</tr>
+</tbody>
+</table></div>
+<label class="done"><input type="checkbox" id="done-step-20" data-chap="step-20"> <span>This part is done</span></label></section></div></div></div>
+<div class="view" id="parts" hidden>
+<h2>What to buy</h2><p>Every part comes to <b>$830.49</b>, or $744.82 without the optional ones. The tools at the end are another $129.50 if you have none. US dollars on 27 December 2026, before shipping and tax. The parts list spreadsheet has the same lines, sorted by shop too.</p>
+<div class="scroll" id="buy"><table><thead><tr><th>Part</th><th class="n">How many</th><th class="n">Together</th><th>Where</th></tr></thead><tbody><tr class="group"><th colspan="4">Computer</th></tr><tr><td><b>Computer module</b><small>Raspberry Pi Compute Module 5 Lite, 4 GB, wireless<br>CM5104000 (also SC1592)</small></td><td class="n">1</td><td class="n">$115.50</td><td><a href="https://www.seeedstudio.com/Raspberry-Pi-Compute-Module-CM5104000-p-6291.html" target="_blank" rel="noopener">Seeed Studio</a><small>Order this first, it is the hardest to find. It must say Lite, 4 GB and wireless. PiShop.us sells it for $105 when it has any.</small></td></tr><tr><td><b>Carrier board</b><small>Waveshare CM5-NANO-B<br>CM5-NANO-B, SKU 30581</small></td><td class="n">1</td><td class="n">$17.99</td><td><a href="https://www.waveshare.com/cm5-nano-b.htm" target="_blank" rel="noopener">Waveshare</a><small>The B version, because the A version has no picture socket. Its box holds a loose 2 × 20 pin strip: cut it to 2 × 10.</small></td></tr><tr><td><b>Cooler with fan</b><small>Waveshare CM5-FAN-3007-B-5V<br>CM5-FAN-3007-B-5V, SKU 29833</small></td><td class="n">1</td><td class="n">$6.99</td><td><a href="https://www.waveshare.com/cm5-fan-3007-b-5v.htm" target="_blank" rel="noopener">Waveshare</a><small>With the fan. The plain Raspberry Pi cooler has none and is not enough in a closed head.</small></td></tr><tr><td><b>Memory card</b><small>Kingston Canvas Go! Plus microSD, 64 GB, A2<br>SDCG4/64GB</small></td><td class="n">1</td><td class="n">$31.99</td><td><a href="https://www.bhphotovideo.com/c/product/1891009-REG/kingston_sdcg4_64gb_64gb_canvas_go_plus.html" target="_blank" rel="noopener">B&amp;H Photo</a><small>Any microSD with 32 GB or more and the A2 mark will do.</small></td></tr><tr class="group"><th colspan="4">Screen</th></tr><tr><td><b>Touch screen</b><small>Waveshare 5.5inch 1440x2560 LCD, display only (no case)<br>SKU 23112</small></td><td class="n">1</td><td class="n">$64.99</td><td><a href="https://www.waveshare.com/5.5inch-1440x2560-lcd.htm?sku=23112" target="_blank" rel="noopener">Waveshare</a><small>The bare screen. The one sold with a case (SKU 23113) does not fit. Its screws and spacers are in the box.</small></td></tr><tr><td><b>Clear front film</b><small>Supershieldz clear PET film for Galaxy Tab A9 Plus 11 inch, 3 sheets<br>BC-SP-S-Tab A9 Plus (11 inch)-3P</small></td><td class="n">1</td><td class="n">$11.99</td><td><a href="https://www.supershieldz.com/bc-sp-s-tab-a9-plus-11-inch-3p" target="_blank" rel="noopener">Supershieldz</a><small>Clear PET film, not glass and not matte. It gets cut to the size of the template. Check that no camera hole falls inside it.</small></td></tr><tr class="group"><th colspan="4">Picture cable</th></tr><tr><td><b>Plug board, screen end</b><small>Waveshare HDMI Adapter, Vertical (NOT &#x27;Vertical (B)&#x27;)<br>SKU 14527</small></td><td class="n">1</td><td class="n">$2.79</td><td><a href="https://www.waveshare.com/hdmi-adapter-vertical.htm?sku=14527" target="_blank" rel="noopener">Waveshare</a><small>Not &quot;Vertical (B)&quot;: that one points the wrong way and hits the glass.</small></td></tr><tr><td><b>Plug board, computer end</b><small>Waveshare MINI HDMI Adapter, Vertical<br>SKU 22623</small></td><td class="n">1</td><td class="n">$2.99</td><td><a href="https://www.waveshare.com/hdmi-adapter-vertical.htm?sku=22623" target="_blank" rel="noopener">Waveshare</a><small>Goes in the small picture socket of the carrier board.</small></td></tr><tr><td><b>Flat ribbon 20 cm</b><small>Waveshare FFC, 20-pin, 0.5 mm pitch, 0.2 m, opposite-side contact<br>SKU 14721</small></td><td class="n">2</td><td class="n">$1.98</td><td><a href="https://www.waveshare.com/ffc-20pin-0.5pitch-0.2m-opposite-side-contact.htm" target="_blank" rel="noopener">Waveshare</a><small>One is a spare. Never fold it flat.</small></td></tr><tr class="group"><th colspan="4">Plugs</th></tr><tr><td><b>Micro-USB plugs, solder yourself</b><small>Adafruit USB DIY Slim Connector Shell, MicroB plug<br>1826</small></td><td class="n">3</td><td class="n">$2.85</td><td><a href="https://www.adafruit.com/product/1826" target="_blank" rel="noopener">Adafruit</a><small>Screen touch, screen power and one spare.</small></td></tr><tr><td><b>USB-A plug, solder yourself</b><small>Adafruit USB DIY Slim Connector Shell, A-M plug<br>1827</small></td><td class="n">2</td><td class="n">$1.90</td><td><a href="https://www.adafruit.com/product/1827" target="_blank" rel="noopener">Adafruit</a><small>One is a spare. With four short wires it becomes the cable from the computer to the USB hub.</small></td></tr><tr><td><b>USB hub</b><small>Adafruit CH334F Mini 4-Port USB Hub Breakout<br>5997</small></td><td class="n">1</td><td class="n">$4.95</td><td><a href="https://www.adafruit.com/product/5997" target="_blank" rel="noopener">Adafruit</a><small>Has solder holes instead of sockets.</small></td></tr><tr class="group"><th colspan="4">Voice</th></tr><tr><td><b>Microphones, echo removal, amplifier</b><small>Seeed reSpeaker Flex XVF3800, Circular-4<br>100005504</small></td><td class="n">1</td><td class="n">$54.90</td><td><a href="https://www.seeedstudio.com/reSpeaker-Flex-XVF3800-Circular-4-p-6737.html" target="_blank" rel="noopener">Seeed Studio</a><small>The round one, without the extra XIAO board, and not the Linear one.</small></td></tr><tr><td><b>Speaker in its own chamber</b><small>Same Sky CES-40277-44-L200, 4 Ω 4 W<br>CES-40277-44-L200</small></td><td class="n">1</td><td class="n">$10.02</td><td><a href="https://www.digikey.com/en/products/detail/same-sky-formerly-cui-devices/CES-40277-44-L200/28173686" target="_blank" rel="noopener">Digi-Key</a><small></small></td></tr><tr class="group"><th colspan="4">Camera</th></tr><tr><td><b>Camera computer</b> <i>optional</i><small>Seeed XIAO ESP32-S3 Sense<br>113991115</small></td><td class="n">1</td><td class="n">$18.90</td><td><a href="https://www.seeedstudio.com/XIAO-ESP32S3-Sense-p-5639.html" target="_blank" rel="noopener">Seeed Studio</a><small>Leave it out and the robot turns to voices only. Its own fixed camera also works, with less sharp pictures.</small></td></tr><tr><td><b>Camera with autofocus</b> <i>optional</i><small>Seeed OV5640 Camera for XIAO ESP32S3 Sense, with heat sink<br>114993115</small></td><td class="n">1</td><td class="n">$11.99</td><td><a href="https://www.seeedstudio.com/OV5640-Camera-for-XIAO-ESP32S3-Sense-With-Heat-Sink-p-5739.html" target="_blank" rel="noopener">Seeed Studio</a><small>Take the one with the heat sink: the sensor gets hot.</small></td></tr><tr class="group"><th colspan="4">Neck</th></tr><tr><td><b>Pan and tilt servos</b><small>ROBOTIS DYNAMIXEL XL330-M288-T<br>902-0163-000</small></td><td class="n">2</td><td class="n">$54.98</td><td><a href="https://robotis.us/products/dynamixel-xl330-m288-t" target="_blank" rel="noopener">ROBOTIS US</a><small>M288, not M077. If the US shop has none: Generation Robots in France, €33.50 each. Cables and small screws are in the box.</small></td></tr><tr><td><b>Spare servo cable for the arm-ready plug</b> <i>optional</i><small>ROBOTIS Robot Cable-X3P 180 mm, 10 pieces<br>903-0249-000</small></td><td class="n">1</td><td class="n">$21.85</td><td><a href="https://www.robotshop.com/products/robotis-robot-cable-x3p-180mm-dynamixel-x-series-ttl-only-10x" target="_blank" rel="noopener">RobotShop</a><small>Only if you have used up the two cables that come with the servos.</small></td></tr><tr><td><b>Idler bearing</b><small>623ZZ ball bearing<br>MDC-623-ZZ</small></td><td class="n">1</td><td class="n">$1.49</td><td><a href="https://rcbearings.com/product/349/" target="_blank" rel="noopener">RC Bearings</a><small></small></td></tr><tr><td><b>Slippery tape</b><small>CS Hyde skived PTFE tape, 5 mil, silicone adhesive, 1/2 inch × 5 yd<br>15-5S-.5-5</small></td><td class="n">1</td><td class="n">$9.44</td><td><a href="https://catalog.cshyde.com/viewitems/tapes-with-psa/skived-ptfe-tape" target="_blank" rel="noopener">CS Hyde</a><small>For the lip the neck glides on.</small></td></tr><tr class="group"><th colspan="4">Power</th></tr><tr><td><b>USB-C supply</b><small>Raspberry Pi 27W USB-C Power Supply, US plug, white<br>SC1153</small></td><td class="n">1</td><td class="n">$12.95</td><td><a href="https://www.pishop.us/product/raspberry-pi-27w-usb-c-power-supply-white-us/" target="_blank" rel="noopener">PiShop.us</a><small>It must offer 12 V, and this one does. Pick the plug for your country.</small></td></tr><tr><td><b>12 V from USB-C</b><small>Adafruit HUSB238 USB-C PD breakout<br>5807</small></td><td class="n">1</td><td class="n">$5.95</td><td><a href="https://www.adafruit.com/product/5807" target="_blank" rel="noopener">Adafruit</a><small>Arrives set to 5 V and 1 A. Four small solder changes set it to 12 V and 2 A: see the build guide.</small></td></tr><tr><td><b>5 V regulator</b><small>Pololu D24V50F5, 5 V 5 A<br>2851</small></td><td class="n">1</td><td class="n">$32.95</td><td><a href="https://www.pololu.com/product/2851" target="_blank" rel="noopener">Pololu</a><small></small></td></tr><tr class="group"><th colspan="4">Wiring</th></tr><tr><td><b>Privacy switch</b><small>Mini Panel Mount DPDT Toggle Switch, ON-ON (MTS-202 type)<br>Adafruit 3220</small></td><td class="n">1</td><td class="n">$1.25</td><td><a href="https://www.adafruit.com/product/3220" target="_blank" rel="noopener">Adafruit</a><small>Two poles, ON-ON, six legs. Not ON-OFF-ON.</small></td></tr><tr><td><b>Status light</b><small>SparkFun LED - Basic Red 3mm<br>COM-00533</small></td><td class="n">1</td><td class="n">$0.50</td><td><a href="https://www.sparkfun.com/led-basic-red-3mm.html" target="_blank" rel="noopener">SparkFun</a><small></small></td></tr><tr><td><b>Buzzer, passive</b><small>Adafruit piezo buzzer PS1240<br>160</small></td><td class="n">1</td><td class="n">$1.50</td><td><a href="https://www.adafruit.com/product/160" target="_blank" rel="noopener">Adafruit</a><small>Passive piezo type. Adafruit 1536 looks the same but beeps on its own, so it is the wrong one.</small></td></tr><tr><td><b>Diode 1N5817, 10 pieces</b><small>1N5817 Schottky, 20 V 1 A<br>Jameco 177949</small></td><td class="n">1</td><td class="n">$1.60</td><td><a href="https://www.jameco.com/z/1N5817-Motorola-Diode-1N5817-Schottky-20-Volt-1A_177949.html" target="_blank" rel="noopener">Jameco</a><small>One is used.</small></td></tr><tr><td><b>Capacitor 470 µF 16 V, 10 pieces</b><small>470 µF 16 V radial<br>Jameco 93809 (LGK471M16V811)</small></td><td class="n">1</td><td class="n">$1.50</td><td><a href="https://www.jameco.com/z/LGK471M16V811-James-Electronics-470uF-16-VOLT-RADIAL-CAPACITOR_93809.html" target="_blank" rel="noopener">Jameco</a><small>Two are used. Must be under 12 mm high.</small></td></tr><tr><td><b>Resistors</b><small>SparkFun Resistor Kit 1/4W, 500 pieces<br>COM-10969</small></td><td class="n">1</td><td class="n">$9.95</td><td><a href="https://www.sparkfun.com/resistor-kit-1-4w-500-total.html" target="_blank" rel="noopener">SparkFun</a><small>Used: 330 Ω (4), 1 kΩ (2), 10 kΩ (2), 22 kΩ (1), 220 Ω (1), and one 100 Ω for test T0b.</small></td></tr><tr><td><b>Wire, 26 AWG, black</b><small>Adafruit silicone wire 26AWG, 2 m, black<br>1881</small></td><td class="n">1</td><td class="n">$0.95</td><td><a href="https://www.adafruit.com/product/1881" target="_blank" rel="noopener">Adafruit</a><small></small></td></tr><tr><td><b>Wire, 26 AWG, white</b><small>Adafruit silicone wire 26AWG, 2 m, white<br>1882</small></td><td class="n">1</td><td class="n">$0.95</td><td><a href="https://www.adafruit.com/product/1882" target="_blank" rel="noopener">Adafruit</a><small>Red light and buzzer.</small></td></tr><tr><td><b>Wire, 26 AWG, blue</b><small>Adafruit silicone wire 26AWG, 2 m, blue<br>1878</small></td><td class="n">1</td><td class="n">$0.95</td><td><a href="https://www.adafruit.com/product/1878" target="_blank" rel="noopener">Adafruit</a><small></small></td></tr><tr><td><b>Heat-shrink</b><small>Adafruit Heat Shrink Pack<br>344</small></td><td class="n">1</td><td class="n">$4.95</td><td><a href="https://www.adafruit.com/product/344" target="_blank" rel="noopener">Adafruit</a><small></small></td></tr><tr><td><b>Wire, 26 AWG, orange</b><small>Adafruit silicone wire 26AWG, 2 m, orange<br>1883</small></td><td class="n">1</td><td class="n">$0.95</td><td><a href="https://www.adafruit.com/product/1883" target="_blank" rel="noopener">Adafruit</a><small>Camera power, about 0.8 m.</small></td></tr><tr><td><b>Wire, 22 AWG, red, black, grey</b><small>BNTECHGO 22 AWG silicone wire kit, 5 colours × 30 ft (red, black, yellow, brown, grey)</small></td><td class="n">1</td><td class="n">$16.98</td><td><a href="https://bntechgo.com/bntechgo-22-gauge-silicone-wire-kit-ultra-flexible-5-colors-each-30-ft-high-temp-200-c-600v-22-awg-silicone-wire-60-strands-of-tinned-copper-wire-stranded-wire/" target="_blank" rel="noopener">BNTECHGO</a><small>Must be silicone: it bends all day in the neck. Grey is only for 12 V, so the two voltages never look alike. Used with spare: black 2.5 m, red 2.2 m, grey 0.5 m.</small></td></tr><tr><td><b>Wire, 30 AWG, signal colours</b><small>BNTECHGO 30 AWG silicone wire kit, 10 colours × 30 ft</small></td><td class="n">1</td><td class="n">$19.98</td><td><a href="https://bntechgo.com/bntechgo-30-gauge-silicone-wire-kit-ultra-flexible-10-colors-each-30-ft-high-temp-200-c-600v-30-awg-silicone-wire-11-strands-of-tinned-copper-wire-stranded-wire-for-model-battery/" target="_blank" rel="noopener">BNTECHGO</a><small>Must be silicone too.</small></td></tr><tr class="group"><th colspan="4">Protection</th></tr><tr><td><b>Fuse 3 A slow (F3)</b><small>Littelfuse 473 series, 3 A, slow, with wires<br>0473003.MRT1L</small></td><td class="n">2</td><td class="n">$4.60</td><td><a href="https://www.digikey.com/en/products/detail/littelfuse-inc/0473003-MRT1L/700904" target="_blank" rel="noopener">Digi-Key</a><small>In the 12 V wire. One is a spare. The one with two wires, not the square one for circuit boards.</small></td></tr><tr><td><b>Fuse 4 A slow (F4)</b><small>Littelfuse 473 series, 4 A, slow, with wires<br>0473004.MRT1L</small></td><td class="n">2</td><td class="n">$5.64</td><td><a href="https://digikey.com/product-detail/en/0473004.MRT1L/F2344CT-ND/776706" target="_blank" rel="noopener">Digi-Key</a><small>In the 5 V wire to the head. One is a spare.</small></td></tr><tr><td><b>Fuse 0.5 A slow (F5)</b><small>Littelfuse 473 series, 0.5 A, slow, with wires<br>0473.500MRT1L</small></td><td class="n">2</td><td class="n">$5.42</td><td><a href="https://www.digikey.com/en/products/detail/littelfuse-inc/0473-500MAT1L/2520174" target="_blank" rel="noopener">Digi-Key</a><small>In the wire of the light ring. One is a spare. MAT1L and MRT1L should be the same fuse, only packed differently.</small></td></tr><tr><td><b>Heat cut-out 75 °C (K1)</b><small>KSD9700, 75 °C, normally closed, plastic case, 10 pieces<br>KSD9700 75C NC</small></td><td class="n">1</td><td class="n">$11.17</td><td><a href="https://www.ebay.com/itm/230914857451" target="_blank" rel="noopener">eBay</a><small>Normally closed (NC), plastic case, 75 °C. Not the open type (NO), not a metal case. Test a few of the ten as in the build guide and keep the best.</small></td></tr><tr><td><b>Thyristor (Q1)</b><small>WeEn BT151-500R, 12 A, TO-220<br>BT151-500R,127</small></td><td class="n">1</td><td class="n">$2.16</td><td><a href="https://www.digikey.com/en/products/detail/ween-semiconductors/BT151-500R-127/1154785" target="_blank" rel="noopener">Digi-Key</a><small>For the guard board.</small></td></tr><tr><td><b>Zener diode 5.6 V, 2 % (D3)</b><small>Nexperia BZX79-B5V6<br>BZX79-B5V6,113</small></td><td class="n">2</td><td class="n">$0.54</td><td><a href="https://www.digikey.com/en/products/result?keywords=BZX79-B5V6" target="_blank" rel="noopener">Digi-Key</a><small>The letter B matters: the C type is less exact. The link opens the shop&#x27;s search. One is a spare.</small></td></tr><tr class="group"><th colspan="4">Wiring</th></tr><tr><td><b>Resettable fuse 0.5 A (F1)</b><small>Bourns MF-R050, 0.5 A hold, 60 V, radial<br>MF-R050</small></td><td class="n">2</td><td class="n">$0.94</td><td><a href="https://www.digikey.com/en/products/detail/bourns-inc/MF-R050/259965" target="_blank" rel="noopener">Digi-Key</a><small>One is a spare.</small></td></tr><tr><td><b>Resettable fuse 1.1 A (F2)</b><small>Bourns MF-R110, 1.1 A hold, 30 V, radial<br>MF-R110</small></td><td class="n">2</td><td class="n">$0.94</td><td><a href="https://www.digikey.com/en/products/detail/bourns-inc/MF-R110/259970" target="_blank" rel="noopener">Digi-Key</a><small>One is a spare. Lay it flat on the board.</small></td></tr><tr><td><b>Diode 1N4148</b><small>SparkFun Diode Small Signal 1N4148<br>COM-08588</small></td><td class="n">2</td><td class="n">$0.50</td><td><a href="https://www.sparkfun.com/diode-small-signal-1n4148.html" target="_blank" rel="noopener">SparkFun</a><small>One is a spare.</small></td></tr><tr><td><b>Capacitor 100 nF, 10 pieces</b><small>Adafruit 0.1uF ceramic capacitors, 10 pack<br>753</small></td><td class="n">1</td><td class="n">$1.95</td><td><a href="https://www.adafruit.com/product/753" target="_blank" rel="noopener">Adafruit</a><small>Two are used.</small></td></tr><tr><td><b>Board for the three small circuits</b><small>Adafruit Universal Proto-board PCBs 4cm × 6cm, 3 pack<br>4785</small></td><td class="n">1</td><td class="n">$2.50</td><td><a href="https://www.adafruit.com/product/4785" target="_blank" rel="noopener">Adafruit</a><small>Each small board is cut from the middle of its own piece. All three pieces are used.</small></td></tr><tr class="group"><th colspan="4">Connectors</th></tr><tr><td><b>XH 4-pin socket for the board (J1), 10 pieces</b><small>JST B4B-XH-A(LF)(SN)<br>LCSC C144395</small></td><td class="n">1</td><td class="n">$0.60</td><td><a href="https://www.lcsc.com/product-detail/C144395.html" target="_blank" rel="noopener">LCSC</a><small></small></td></tr><tr><td><b>XH 4-pin plug (J1), 20 pieces</b><small>JST XHP-4<br>LCSC C144403</small></td><td class="n">1</td><td class="n">$0.48</td><td><a href="https://www.lcsc.com/product-detail/C144403.html" target="_blank" rel="noopener">LCSC</a><small></small></td></tr><tr><td><b>XH 6-pin socket for the board (J2), 5 pieces</b><small>JST B6B-XH-A(LF)(SN)<br>LCSC C144397</small></td><td class="n">1</td><td class="n">$0.52</td><td><a href="https://www.lcsc.com/product-detail/C144397.html" target="_blank" rel="noopener">LCSC</a><small></small></td></tr><tr><td><b>XH 6-pin plug (J2), 20 pieces</b><small>JST XHP-6<br>LCSC C144405</small></td><td class="n">1</td><td class="n">$0.56</td><td><a href="https://www.lcsc.com/product-detail/C144405.html" target="_blank" rel="noopener">LCSC</a><small></small></td></tr><tr><td><b>XH contacts for 22 to 28 AWG wire, 100 pieces</b><small>JST SXH-001T-P0.6<br>LCSC C140573</small></td><td class="n">1</td><td class="n">$1.27</td><td><a href="https://www.lcsc.com/product-detail/C140573.html" target="_blank" rel="noopener">LCSC</a><small>Five are used. Without crimp pliers, buy an XH kit with ready-made wires instead.</small></td></tr><tr><td><b>XH contacts for 26 to 30 AWG wire, 100 pieces</b><small>JST SXH-002T-P0.6<br>LCSC C495681</small></td><td class="n">1</td><td class="n">$1.90</td><td><a href="https://www.lcsc.com/product-detail/C495681.html" target="_blank" rel="noopener">LCSC</a><small>Five are used, for the thin wires. The other type does not grip them.</small></td></tr><tr><td><b>Servo socket for the board (J3) and arm plug, 10 pieces</b><small>JST B3B-EH-A(LF)(SN), 3-pin EH<br>LCSC C160259</small></td><td class="n">1</td><td class="n">$0.50</td><td><a href="https://www.lcsc.com/product-detail/C160259.html" target="_blank" rel="noopener">LCSC</a><small>Two are used: one inside, one for the later helping hand.</small></td></tr><tr><td><b>2 × 10 plug for the computer&#x27;s pins, 5 pieces</b><small>Pololu 0.1&quot; crimp connector housing 2x10-pin<br>1917</small></td><td class="n">1</td><td class="n">$3.74</td><td><a href="https://www.pololu.com/product/1917" target="_blank" rel="noopener">Pololu</a><small>One is used. Leave hole 7 blocked, so it only fits one way round.</small></td></tr><tr><td><b>Ready-crimped wires for the 2 × 10 plug</b><small>Pololu ribbon cable with pre-crimped terminals, 10 colours, F-F 6&quot;<br>4575</small></td><td class="n">1</td><td class="n">$2.05</td><td><a href="https://www.pololu.com/product/4575" target="_blank" rel="noopener">Pololu</a><small>Cut in half, they give 20 ready ends. Nine are used.</small></td></tr><tr><td><b>2 × 10 pin strip</b><small>Cut from the 2 × 20 strip in the carrier board box</small></td><td class="n">1</td><td class="n">$0.00</td><td>Included<small>Comes with the carrier board. Nothing to buy.</small></td></tr><tr><td><b>USB-C plugs for the microphone and camera boards</b><small>Adafruit USB Type C Plug Breakout<br>5978 (choose &#x27;Plug&#x27;)</small></td><td class="n">2</td><td class="n">$5.90</td><td><a href="https://www.adafruit.com/product/5978" target="_blank" rel="noopener">Adafruit</a><small>Choose &quot;Plug&quot; on the page.</small></td></tr><tr class="group"><th colspan="4">Light</th></tr><tr><td><b>Glow ring strip</b> <i>optional</i><small>Waveshare WS2812B strip, 160 lights a metre, 1 m<br>RGB-27-5V-160D-1M</small></td><td class="n">1</td><td class="n">$6.99</td><td><a href="https://www.waveshare.com/rgb-27-5v-160d.htm" target="_blank" rel="noopener">Waveshare</a><small>Pick the 1 m option. 70 lights, 437.5 mm, are used.</small></td></tr><tr><td><b>Level shifter</b> <i>optional</i><small>SN74AHCT125N, DIP-14<br>LCSC C354152</small></td><td class="n">1</td><td class="n">$0.45</td><td><a href="https://www.lcsc.com/product-detail/C354152.html" target="_blank" rel="noopener">LCSC</a><small>Only for the light ring. It must be AHCT or HCT.</small></td></tr><tr class="group"><th colspan="4">Body</th></tr><tr><td><b>Extra weight for the base</b><small>K&amp;L steel stick-on wheel weights, 5 g, box of 360</small></td><td class="n">1</td><td class="n">$29.95</td><td><a href="https://www.chapmoto.com/k-l-5-gram-steel-stick-on-wheel-weights.html" target="_blank" rel="noopener">Chaparral</a><small>20 pieces of 5 g are used. Steel, not lead. Any 5 g steel stick-on wheel weights of about 19 × 12 × 3 mm will do; measure one before printing the floor.</small></td></tr><tr><td><b>Rubber feet</b><small>Adafruit Little Rubber Bumper Feet, 4 pieces<br>550</small></td><td class="n">3</td><td class="n">$2.85</td><td><a href="https://www.adafruit.com/product/550" target="_blank" rel="noopener">Adafruit</a><small>Three packs of four. Sold out here on 27 December 2026. Any stick-on foot 8 mm across will do.</small></td></tr><tr><td><b>Foam tape</b><small>3M 4462 double-sided foam tape, 1/2 inch × 5 yd<br>4462</small></td><td class="n">1</td><td class="n">$9.65</td><td><a href="https://www.dancopackagingproducts.com/product/10006" target="_blank" rel="noopener">Danco Packaging</a><small>0.8 mm thick.</small></td></tr><tr class="group"><th colspan="4">Screws</th></tr><tr><td><b>Heat-set inserts M3, 100 pieces</b><small>Prusa Heat Set Inserts M3 standard (CNC Kitchen)<br>M3 x 5.7</small></td><td class="n">1</td><td class="n">$10.99</td><td><a href="https://www.prusa3d.com/product/heat-set-inserts-m3-standard-100-pcs/" target="_blank" rel="noopener">Prusa</a><small>10 are used. 4.6 mm outside, 5.7 mm long.</small></td></tr><tr><td><b>M2.5 × 6 pan head</b><small>Bolt Depot M2.5 × 0.45 × 6 Phillips pan, stainless<br>6820</small></td><td class="n">34</td><td class="n">$1.70</td><td><a href="https://boltdepot.com/Product-Details?product=6820" target="_blank" rel="noopener">Bolt Depot</a><small>30 are used.</small></td></tr><tr><td><b>M2.5 washers</b><small>M2.5 flat washer, stainless, 6 mm outside<br>AC001</small></td><td class="n">1</td><td class="n">$0.00</td><td><a href="https://us.store.bambulab.com/products/m2-5-stainless-steel-flat-washer" target="_blank" rel="noopener">Bambu Lab</a><small>8 are used. No price found; expect a few dollars.</small></td></tr><tr><td><b>M3 × 8 round head</b><small>Bolt Depot M3 × 0.5 × 8 button head, stainless<br>7219</small></td><td class="n">5</td><td class="n">$0.30</td><td><a href="https://boltdepot.com/Product-Details?product=7219" target="_blank" rel="noopener">Bolt Depot</a><small>3 are used.</small></td></tr><tr><td><b>M3 × 10 flat head</b><small>Bolt Depot M3 × 0.5 × 10 socket flat head, 316 stainless<br>22623</small></td><td class="n">10</td><td class="n">$1.50</td><td><a href="https://boltdepot.com/Product-Details?product=22623" target="_blank" rel="noopener">Bolt Depot</a><small>8 are used.</small></td></tr><tr><td><b>M3 nuts</b><small>Bolt Depot M3 × 0.5 hex nut, stainless<br>4773</small></td><td class="n">10</td><td class="n">$0.70</td><td><a href="https://boltdepot.com/Product-Details?product=4773" target="_blank" rel="noopener">Bolt Depot</a><small>5 are used.</small></td></tr><tr><td><b>M2 × 8 self-tapping</b><small>M2 × 8 pan head, self-tapping</small></td><td class="n">20</td><td class="n">$0.00</td><td>Included<small>17 are used. The two servo boxes are said to hold ten each. No separate shop found.</small></td></tr><tr><td><b>M2 × 4 flat head, 100 pieces</b><small>Zoro Select M2 × 0.40 × 4 mm Phillips flat machine screw, stainless<br>G9903979</small></td><td class="n">1</td><td class="n">$4.65</td><td><a href="https://www.zoro.com/zoro-select-m2-040-x-4-mm-phillips-flat-machine-screw-plain-18-8-stainless-steel-100-pk-m513000200004/i/G9903979/" target="_blank" rel="noopener">Zoro</a><small>2 are used, under the regulator.</small></td></tr><tr><td><b>M2 × 4 pan head, 25 pieces</b><small>Zoro Select M2 × 0.40 × 4 mm Phillips pan machine screw, stainless<br>G114846591</small></td><td class="n">1</td><td class="n">$2.59</td><td><a href="https://www.zoro.com/zoro-select-m2-040-x-4-mm-phillips-pan-machine-screw-plain-18-8-stainless-steel-25-pk-31-pmp-2-4/i/G114846591/" target="_blank" rel="noopener">Zoro</a><small>2 are used, on the regulator.</small></td></tr><tr><td><b>Nylon spacers M2, 5 mm</b><small>Hexagon spacer, nylon, M2 thread inside at both ends, 5 mm long, 4 mm across. Choose M2 × 5 mm in the shop&#x27;s list</small></td><td class="n">1</td><td class="n">$4.48</td><td><a href="https://www.ebay.com/itm/M2-M2-5-M3-M4-M5-M6-Black-Nylon-Hex-Female-Female-Spacer-Standoff-PCB-Pillar-Nut-/355662653284" target="_blank" rel="noopener">eBay</a><small>2 are used. Nylon, not brass: metal would lead the regulator’s heat into the floor. The price is the lowest in a listing with several sizes.</small></td></tr><tr class="group"><th colspan="4">Filament</th></tr><tr><td><b>Flame-retardant PC, white, 1 kg</b><small>Bambu Lab PC FR, white, UL 94 V-0</small></td><td class="n">1</td><td class="n">$54.99</td><td><a href="https://us.store.bambulab.com/products/pc-fr" target="_blank" rel="noopener">Bambu Lab</a><small>The white body, about 130 g. Needs a closed printer. For an open one take Prusament PETG V0 Natural: the body is then milky. Not ordinary PETG, PLA or ABS: they burn.</small></td></tr><tr><td><b>Flame-retardant PC, black, 1 kg</b><small>Bambu Lab PC FR, black, UL 94 V-0</small></td><td class="n">1</td><td class="n">$54.99</td><td><a href="https://us.store.bambulab.com/products/pc-fr" target="_blank" rel="noopener">Bambu Lab</a><small>All other parts, about 180 g. For an open printer: Prusament PETG V0 Jet Black.</small></td></tr><tr><td><b>PETG clear, 1 kg</b> <i>optional</i><small>Prusament PETG Clear</small></td><td class="n">1</td><td class="n">$25.49</td><td><a href="https://www.prusa3d.com/category/petg/" target="_blank" rel="noopener">Prusa</a><small>A few grams, for the light ring.</small></td></tr><tr class="group"><th colspan="4">Tools</th></tr><tr><td><b>Crimp pliers for the XH contacts</b> <i>optional</i><small>Engineer PA-09 universal micro crimping pliers<br>Adafruit 350</small></td><td class="n">1</td><td class="n">$49.95</td><td><a href="https://www.adafruit.com/product/350" target="_blank" rel="noopener">Adafruit</a><small>Not needed if you buy a ready-made XH kit.</small></td></tr><tr><td><b>Servo adapter</b> <i>optional</i><small>ROBOTIS U2D2<br>U2D2</small></td><td class="n">1</td><td class="n">$46.76</td><td><a href="https://www.robotshop.com/products/robotis-u2d2-usb-to-serial-adapter-for-dynamixel" target="_blank" rel="noopener">RobotShop</a><small>Only if the simple servo connection fails its bench test.</small></td></tr><tr><td><b>USB-C power meter</b> <i>optional</i><small>StarTech USB-C power tester<br>USBC-PWRTESTER</small></td><td class="n">1</td><td class="n">$32.79</td><td><a href="https://www.startech.com/en-us/products/usbc-pwrtester" target="_blank" rel="noopener">StarTech</a><small>For the power tests in the build guide.</small></td></tr></tbody></table></div>
+<h2>What to print</h2><div class="scroll" id="printed"><table><thead><tr><th>Piece</th><th class="n">How many</th><th class="n">Weight</th><th>How</th></tr></thead><tbody><tr><td><a href="enclosure/print/shell.stl"><b>Head shell</b></a><small>shell.stl, 143.2 × 90.4 × 83.6 mm</small></td><td class="n">1</td><td class="n">73 g</td><td>PC, flame-retardant (UL 94 V-0), white<small>Lies on its front (open side). Supports: yes: 606 mm² inside, under the block for the two rear screws and at the back wall</small></td></tr><tr><td><a href="enclosure/print/body.stl"><b>Base body</b></a><small>body.stl, 150 × 150 × 13.5 mm</small></td><td class="n">1</td><td class="n">53 g</td><td>PC, flame-retardant (UL 94 V-0), white<small>Lies on its bottom (open side). Supports: yes: 8200 mm², the whole underside of the deck</small></td></tr><tr><td><a href="enclosure/print/floor.stl"><b>Floor</b></a><small>floor.stl, 148.2 × 148.2 × 13.8 mm</small></td><td class="n">1</td><td class="n">48 g</td><td>PC, flame-retardant (UL 94 V-0), black<small>Lies on its bottom. Supports: none (bridges up to 12 mm)</small></td></tr><tr><td><a href="enclosure/print/frame.stl"><b>Head frame</b></a><small>frame.stl, 139.8 × 86.8 × 58.8 mm</small></td><td class="n">1</td><td class="n">65 g</td><td>PC, flame-retardant (UL 94 V-0), black<small>Lies on its front (flat side). Supports: almost none: 8 mm² at one small lip</small></td></tr><tr><td><a href="enclosure/print/neck.stl"><b>Neck</b></a><small>neck.stl, 49.2 × 48.4 × 70.8 mm</small></td><td class="n">1</td><td class="n">27.1 g</td><td>PC, flame-retardant (UL 94 V-0), black<small>Lies on its bottom (turntable). Supports: small: 31 mm² (two edges beside the turntable, one 63 degree slope)</small></td></tr><tr><td><a href="enclosure/print/yoke.stl"><b>Tilt yoke</b></a><small>yoke.stl, 42.2 × 34.6 × 52 mm</small></td><td class="n">1</td><td class="n">15.7 g</td><td>PC, flame-retardant (UL 94 V-0), black<small>Lies on its front. Supports: none; use a brim</small></td></tr><tr><td><a href="enclosure/print/face.stl"><b>Face plate</b></a><small>face.stl, 139.4 × 87.5 × 8.7 mm</small></td><td class="n">1</td><td class="n">19 g</td><td>PC, flame-retardant (UL 94 V-0), black<small>Lies on its front, on a smooth plate. Supports: yes: 653 mm², only under the two side rails (hidden behind the glass)</small></td></tr><tr><td><a href="enclosure/print/cover.stl"><b>Slot cover</b></a><small>cover.stl, 22.7 × 18.4 × 45.1 mm</small></td><td class="n">1</td><td class="n">2.5 g</td><td>PC, flame-retardant (UL 94 V-0), black<small>Lies on its right side. Supports: a little: 16 mm²; use a brim</small></td></tr><tr><td><a href="enclosure/print/glow.stl"><b>Glow ring</b></a><small>glow.stl, 148.2 × 148.2 × 3.7 mm</small></td><td class="n">1</td><td class="n">3.43 g</td><td>PETG, clear<small>Lies on its bottom. Supports: none</small></td></tr><tr><td><a href="enclosure/print/skin.stl"><b>Deck skin</b></a><small>skin.stl, 83.6 × 83.6 × 0.3 mm</small></td><td class="n">1</td><td class="n">1.32 g</td><td>PC, flame-retardant (UL 94 V-0), black<small>Lies on its bottom. Supports: none (0.3 thick: one or two layers)</small></td></tr><tr><td><a href="enclosure/print/lid.stl"><b>Plug lid</b></a><small>lid.stl, 19.5 × 15.5 × 5.8 mm</small></td><td class="n">1</td><td class="n">0.59 g</td><td>PC, flame-retardant (UL 94 V-0), black<small>Lies on its bottom (outside). Supports: none</small></td></tr><tr><td><a href="enclosure/print/clip.stl"><b>Computer clip</b></a><small>clip.stl, 25.5 × 8.5 × 2.2 mm</small></td><td class="n">2</td><td class="n">0.53 g</td><td>PC, flame-retardant (UL 94 V-0), black<small>Lies on its flat side. Supports: none</small></td></tr><tr><td><a href="enclosure/print/cap.stl"><b>Switch cap</b></a><small>cap.stl, 4.6 × 4.6 × 9.2 mm</small></td><td class="n">1</td><td class="n">0.11 g</td><td>PC, flame-retardant (UL 94 V-0), white<small>Lies on its inner end. Supports: none; use a brim</small></td></tr></tbody></table></div>
+<h2>Screws, nuts and inserts</h2><div class="scroll"><table><thead><tr><th class="n">How many</th><th>Which</th><th>Where they go</th></tr></thead><tbody><tr><td class="n">17</td><td><b>M2 × 8 self-tapping, pan head</b></td><td>from below through the base body (4); right wall of the yoke (4); roof of the neck; the two rear ones also hold the slot cover (4); left cheek of the neck (4); right post of the neck (1)</td></tr><tr><td class="n">2</td><td><b>M2 × 4 machine screw, pan head</b></td><td>5 V regulator (2)</td></tr><tr><td class="n">2</td><td><b>M2 × 4 machine screw, flat head (DIN 965)</b></td><td>floor (2)</td></tr><tr><td class="n">30</td><td><b>M2.5 × 6 pan head</b></td><td>head frame, each with a washer (6); head frame, sunk heads (7); USB hub (4); soldered head board (2); two computer clips (4); USB-C power board (HUSB238) (4); soldered base board, each with a washer (2); soldered guard board (1)</td></tr><tr><td class="n">3</td><td><b>M3 × 8 pan head</b></td><td>left pivot, through the ball bearing (1); back of the head (2)</td></tr><tr><td class="n">8</td><td><b>M3 × 10 flat head (ISO 10642)</b></td><td>floor (4); microphone sound board (4)</td></tr><tr><td class="n">5</td><td><b>M3 nut (ISO 4032)</b></td><td>four under the microphone board, one in the neck</td></tr><tr><td class="n">10</td><td><b>M3 heat-set insert, 4.6 across x 5.7 long, 4.0 hole</b></td><td>base body (4), floor (4, for a later arm), back of the head frame (2)</td></tr><tr><td class="n">8</td><td><b>M2.5 washer, 6 across x 0.5</b></td><td>six at the screen, two at the base board</td></tr><tr><td class="n">2</td><td><b>Nylon spacer M2 × 5, inside thread both ends, 4 across flats</b></td><td>under the 5 V regulator</td></tr><tr><td class="n">87</td><td><b>Together</b></td><td>None</td></tr></tbody></table></div>
+</div>
+<div class="view" id="blueprints" hidden><h2>Blueprints</h2><p>Sizes in millimetres. For printing on paper, use blueprints.pdf from the files.</p><div class="scroll fig sheet"><img src="pictures/sheet-1.webp" width="2100" height="1485" loading="lazy" alt="Blueprint sheet 1"></div><div class="scroll fig sheet"><img src="pictures/sheet-2.webp" width="2100" height="1485" loading="lazy" alt="Blueprint sheet 2"></div><div class="scroll fig sheet"><img src="pictures/sheet-3.webp" width="2100" height="1485" loading="lazy" alt="Blueprint sheet 3"></div><div class="scroll fig sheet"><img src="pictures/sheet-4.webp" width="2100" height="1485" loading="lazy" alt="Blueprint sheet 4"></div><div class="scroll fig sheet"><img src="pictures/sheet-5.webp" width="2100" height="1485" loading="lazy" alt="Blueprint sheet 5"></div><div class="scroll fig sheet"><img src="pictures/sheet-6.webp" width="2100" height="1485" loading="lazy" alt="Blueprint sheet 6"></div><div class="scroll fig sheet"><img src="pictures/sheet-7.webp" width="2100" height="1485" loading="lazy" alt="Blueprint sheet 7"></div><div class="scroll fig sheet"><img src="pictures/sheet-8.webp" width="2100" height="1485" loading="lazy" alt="Blueprint sheet 8"></div><div class="scroll fig sheet"><img src="pictures/sheet-9.webp" width="2100" height="1485" loading="lazy" alt="Blueprint sheet 9"></div><div class="scroll fig sheet"><img src="pictures/sheet-10.webp" width="2100" height="1485" loading="lazy" alt="Blueprint sheet 10"></div><div class="scroll fig sheet"><img src="pictures/sheet-11.webp" width="2100" height="1485" loading="lazy" alt="Blueprint sheet 11"></div><div class="scroll fig sheet"><img src="pictures/sheet-12.webp" width="2100" height="1485" loading="lazy" alt="Blueprint sheet 12"></div><div class="scroll fig sheet"><img src="pictures/sheet-13.webp" width="2100" height="1485" loading="lazy" alt="Blueprint sheet 13"></div><div class="scroll fig sheet"><img src="pictures/sheet-14.webp" width="2100" height="1485" loading="lazy" alt="Blueprint sheet 14"></div><div class="scroll fig sheet"><img src="pictures/sheet-15.webp" width="2100" height="1485" loading="lazy" alt="Blueprint sheet 15"></div><div class="scroll fig sheet"><img src="pictures/sheet-16.webp" width="2100" height="1485" loading="lazy" alt="Blueprint sheet 16"></div><div class="scroll fig sheet"><img src="pictures/sheet-17.webp" width="2100" height="1485" loading="lazy" alt="Blueprint sheet 17"></div><div class="scroll fig sheet"><img src="pictures/sheet-18.webp" width="2100" height="1485" loading="lazy" alt="Blueprint sheet 18"></div><div class="scroll fig sheet"><img src="pictures/sheet-19.webp" width="2100" height="1485" loading="lazy" alt="Blueprint sheet 19"></div><div class="scroll fig sheet"><img src="pictures/sheet-20.webp" width="2100" height="1485" loading="lazy" alt="Blueprint sheet 20"></div><div class="scroll fig sheet"><img src="pictures/sheet-21.webp" width="2100" height="1485" loading="lazy" alt="Blueprint sheet 21"></div><div class="scroll fig sheet"><img src="pictures/sheet-22.webp" width="2100" height="1485" loading="lazy" alt="Blueprint sheet 22"></div><div class="scroll fig sheet"><img src="pictures/sheet-23.webp" width="2100" height="1485" loading="lazy" alt="Blueprint sheet 23"></div><div class="scroll fig sheet"><img src="pictures/sheet-24.webp" width="2100" height="1485" loading="lazy" alt="Blueprint sheet 24"></div></div>
+<div class="view" id="wiring" hidden><h2>The whole wiring</h2><div class="scroll fig sheet"><img src="pictures/wiring.webp" width="2340" height="1680" loading="lazy" alt="The whole wiring"></div><h2>Where the power goes</h2><div class="scroll fig sheet"><img src="pictures/power.webp" width="2340" height="1680" loading="lazy" alt="Where the power goes"></div><h2>The three solder boards</h2><div class="scroll fig sheet"><img src="pictures/boards.webp" width="2340" height="2295" loading="lazy" alt="The three solder boards"></div><h2>Every plug and pin</h2><div class="scroll fig sheet"><img src="pictures/pinout.webp" width="2340" height="1680" loading="lazy" alt="Every plug and pin"></div>
+<h2>All 77 wires</h2><p>X1 at the end is an extra one, only if test T4b in the build guide fails. Lengths are drawn, not measured: hold each wire in place before you cut it.</p><label for="find"><b>Find a wire</b></label><br><input id="find" type="search" placeholder="Number, plug or colour" autocomplete="off"><div class="scroll wide"><table><thead><tr><th>Wire</th><th>From</th><th>To</th><th>Carries</th><th>Wire to use</th><th>Length</th></tr></thead><tbody id="wires"></tbody></table></div></div>
+<div class="view" id="spec" hidden><div class="book"><nav class="side" aria-label="Chapters"><a href="#spec-1" data-go="spec-1"><span class="tick" aria-hidden="true"></span>What you can change</a><a href="#spec-2" data-go="spec-2"><span class="tick" aria-hidden="true"></span>1. System architecture and dataflow</a><a href="#spec-3" data-go="spec-3"><span class="tick" aria-hidden="true"></span>2. Hardware</a><a href="#spec-4" data-go="spec-4"><span class="tick" aria-hidden="true"></span>3. Software and agents</a><a href="#spec-5" data-go="spec-5"><span class="tick" aria-hidden="true"></span>4. Security, privacy and guardrails</a><a href="#spec-6" data-go="spec-6"><span class="tick" aria-hidden="true"></span>5. Build and bring-up</a><a href="#spec-7" data-go="spec-7"><span class="tick" aria-hidden="true"></span>6. Verification matrix</a></nav><div class="text">
+<p>A robot with a wide touch screen for a face, 150 mm wide and 122 mm tall. It sits on a desk, looks at whoever is talking, helps with school and French, and runs errands that you approve with a finger. The step-by-step build is in <code>BUILD-GUIDE.md</code>, the sizes are in <code>blueprints.pdf</code>, and <code>DATA-SHEET.pdf</code> is the short version.</p>
+<p><strong>How to read the labels.</strong> <em>Measured</em> means it was run during this design, on a Windows PC, with the real software. <em>Vendor</em> means it was read on the maker's page on 26 or 27 December 2026. <em>Calculated</em> means worked out from the 3D model or from vendor figures. <code>[UNVERIFIED / ASSUMPTION]</code> means nobody has checked it yet; each one has a test in section 6. No physical robot has been built from these files yet, and no engineer has checked them.</p>
+<section id="spec-1" class="chap"><h2>What you can change</h2>
+<p>The design uses these defaults. Every one can be changed without redesigning the rest.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Default used here</th>
+<th>How to change it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Budget</td>
+<td>About $830 in parts before shipping and tax, about $745 without camera, glow ring and other extras; tools are separate</td>
+<td><code>parts-list.xlsx</code> marks what can be left out</td>
+</tr>
+<tr>
+<td>Printer</td>
+<td>A closed FDM printer with a 180 × 180 mm bed that prints flame-retardant PC, or an open one with flame-retardant PETG</td>
+<td>parts are separate STL and STEP files</td>
+</tr>
+<tr>
+<td>Robot computer</td>
+<td>Raspberry Pi Compute Module 5 Lite, 4 GB, wireless</td>
+<td>2 GB is too small for the robot's own speech models</td>
+</tr>
+<tr>
+<td>Robot OS</td>
+<td>Raspberry Pi OS 64-bit, Debian 13, with desktop</td>
+<td>the installer refuses anything else</td>
+</tr>
+<tr>
+<td>Display</td>
+<td>5.5 inch 16:9 touch IPS, 1440 × 2560, used on its side</td>
+<td>the page scales; the front and the frame do not</td>
+</tr>
+<tr>
+<td>Hub</td>
+<td>One Docker container, 5 GB memory limit, on Proxmox or any PC</td>
+<td>leave <code>hub.url</code> empty and the robot runs everything itself</td>
+</tr>
+<tr>
+<td>Local language model</td>
+<td>Optional, on a graphics card with 16 GB</td>
+<td>any OpenAI-compatible server in <code>brain.others</code></td>
+</tr>
+<tr>
+<td>Default language model</td>
+<td><code>claude-opus-5-6</code>, $3 a day at most, then the local model</td>
+<td><code>brain.default</code>, <code>brain.fallbacks</code>, <code>daily_budget_usd</code></td>
+</tr>
+<tr>
+<td>Wake phrase</td>
+<td>&quot;hey buddy&quot;</td>
+<td><code>speech.wake_phrases</code></td>
+</tr>
+<tr>
+<td>Spending caps</td>
+<td>$60 an order, $100 a day, $250 a month</td>
+<td><code>servers.shopping</code></td>
+</tr>
+<tr>
+<td>Spoken approval</td>
+<td>Allowed for letters and invitations, never for money or code</td>
+<td><code>robot.voice_may_approve: false</code> turns it off everywhere</td>
+</tr>
+<tr>
+<td>Quiet hours</td>
+<td>22:30 to 07:30</td>
+<td><code>quiet</code></td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="spec-2" class="chap"><h2>1. System architecture and dataflow</h2>
+<h3>1.1 Who does what</h3>
+<pre><code>   ROBOT (edge)                     HUB (homelab)                    CLOUD (optional)
+ +------------------------+      +--------------------------+      +--------------------+
+ | ears, wake word, VAD   |      | router: quick rules      |      | Claude             |
+ | own speech models      | text |   -&gt; chosen model        | HTTPS| other OpenAI-style |
+ | voice, face, neck, eyes|&lt;====&gt;| tools over MCP           |&lt;====&gt;|   models           |
+ | signs approvals        |  WSS | memory, cards, reminders |      | mail, calendar     |
+ | small copy of the hub  |      | speech server            |      | weather, pictures  |
+ +------------------------+      | door for coding agents   |      +--------------------+
+     private signing key         +--------------------------+
+     never leaves here              ^ MCP        | HTTP (key)
+                                    |            v
+                              Claude Code     bridge -&gt; Claude Code, Codex
+                              and Codex       in folders you list
+</code></pre>
+<div class="scroll wide"><table>
+<thead>
+<tr>
+<th></th>
+<th>Robot</th>
+<th>Hub</th>
+<th>Cloud</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sound</td>
+<td>always; discarded unless it woke up</td>
+<td>only a finished sentence, for transcription</td>
+<td>never</td>
+</tr>
+<tr>
+<td>Camera</td>
+<td>faces are tracked on board</td>
+<td>only a photo you asked for</td>
+<td>only that photo, if the model in use is a cloud one</td>
+</tr>
+<tr>
+<td>Text</td>
+<td>yes</td>
+<td>yes</td>
+<td>the conversation, if the model is a cloud one</td>
+</tr>
+<tr>
+<td>Passwords and tokens</td>
+<td>its signing key and the link key</td>
+<td>one file per service</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Works without the others</td>
+<td>yes</td>
+<td>yes</td>
+<td>–</td>
+</tr>
+</tbody>
+</table></div>
+<h3>1.2 Voice pipeline</h3>
+<pre><code>mic ring -&gt; XVF3800 (echo removed, beam) -&gt; 100 ms blocks
+  -&gt; wake word (always on, about 3 MB model) --miss--&gt; second look by the robot's own recogniser
+  -&gt; VAD: 0.9 s of silence ends your turn
+  -&gt; speech to text   hub first, robot's own model if it does not answer
+  -&gt; reflexes         &quot;stop&quot;, &quot;louder&quot;, &quot;sleep&quot;: on the robot, no hub needed
+  -&gt; quick rules      timers, lists, cards, weather: no language model
+  -&gt; language model   streamed, cut into sentences
+  -&gt; text to speech   first sentence starts playing while the rest is written
+</code></pre>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Setting or result</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>End of turn</td>
+<td>0.9 s pause (<code>pause_ends_turn_seconds</code>)</td>
+<td>setting</td>
+</tr>
+<tr>
+<td>Speech to text (Parakeet TDT 0.6B v3, int8)</td>
+<td>0.41 to 0.45 s for a short sentence</td>
+<td>measured, PC processor</td>
+</tr>
+<tr>
+<td>Rules answer</td>
+<td>under 0.01 s</td>
+<td>measured</td>
+</tr>
+<tr>
+<td>First sound of the answer (Supertonic 3)</td>
+<td>0.8 to 0.9 s later</td>
+<td>measured, PC processor</td>
+</tr>
+<tr>
+<td><strong>You stop talking → first sound, no language model</strong></td>
+<td><strong>2.1 to 2.3 s</strong></td>
+<td>measured, PC processor</td>
+</tr>
+<tr>
+<td>Same, with Claude</td>
+<td>add its time to a first sentence</td>
+<td>not measured: no API key was used</td>
+</tr>
+<tr>
+<td>Same, on the robot's own processor</td>
+<td>–</td>
+<td><code>[UNVERIFIED / ASSUMPTION]</code> run <code>deskbuddy bench</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The microphone board removes the robot's own voice, so you can interrupt it by saying &quot;hey buddy&quot;. In the test it fell silent about 0.7 s after the phrase ended.</p>
+<h3>1.3 Tracking loop</h3>
+<pre><code>camera 12 fps -&gt; YuNet face finder -&gt; room angle ----+
+mic ring 10 Hz -&gt; direction of a voice --------------+-&gt; who is speaking? -&gt; eyes move first
+                                                          |                    (screen, 25 Hz)
+                                                          +-&gt; head follows if more than 7 deg off
+                                                              50 Hz, limits on speed and jerk
+</code></pre>
+<ul>
+<li>Everything is kept in room angles, so people stay put while the head turns. The microphones sit in the base and never turn.</li>
+<li>The head follows sideways and up and down: ±150° of pan, −14° to +34° of tilt in software, one degree inside the mechanical limits.</li>
+<li>A voice nobody can be seen for turns the head toward the sound; the camera then takes over, also for the height of the face.</li>
+<li>It changes person only when the reason lasts, and ignores moves smaller than 7°, so it never dithers.</li>
+<li>The camera is 10 to 100 ms late, so each picture is matched with where the head was when it was taken.</li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Simulated room, 8 runs, 24 turns</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Turn to a voice it can't see</td>
+<td>median 1.44 s, worst 1.68 s</td>
+</tr>
+<tr>
+<td>Movement while someone sits still</td>
+<td>0.00°</td>
+</tr>
+<tr>
+<td>Worst overshoot</td>
+<td>2.4°</td>
+</tr>
+<tr>
+<td>Behind a person walking at 25° a second</td>
+<td>median 11° (the eyes cover it)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The face finder was also run on one real portrait photo: it found the face down to 18 pixels wide, and in a picture darkened to 15 %.</p>
+<p><em>The table was measured in simulation only.</em> The real servo, lens and room are tested in section 6.</p>
+<h3>1.4 Memory and search</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Where</th>
+<th>Lives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Conversation</td>
+<td>memory of the hub</td>
+<td>until 20 quiet minutes have passed</td>
+</tr>
+<tr>
+<td>Facts (&quot;remember that…&quot;)</td>
+<td>SQLite <code>facts</code></td>
+<td>until you say forget</td>
+</tr>
+<tr>
+<td>Notes and class files (<code>.md</code>, <code>.txt</code>, <code>.pdf</code>)</td>
+<td>SQLite <code>pieces</code>: 900 characters, 150 overlap</td>
+<td>while the file is in the folder</td>
+</tr>
+<tr>
+<td>Cards and every review</td>
+<td>SQLite <code>cards</code>, <code>reviews</code></td>
+<td>always; copied to the robot</td>
+</tr>
+</tbody>
+</table></div>
+<p>Search joins exact words (SQLite FTS5) with meaning (vectors from any <code>/v1/embeddings</code> server in the house). Without that server, words alone still work.</p>
+<h3>1.5 Losing the hub or the internet</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>What is missing</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Internet</td>
+<td>the router moves to a model marked <code>local: true</code>; mail, calendar and weather say they can't be reached</td>
+</tr>
+<tr>
+<td>Hub</td>
+<td>after 4 s of silence the robot's own small hub takes over: cards, quizzes, timers, lists, reminders. An unanswered question is asked again</td>
+</tr>
+<tr>
+<td>Hub is back</td>
+<td>the robot finishes the sentence or exercise it is in, then merges. Every row has its own ID, so nothing is counted twice</td>
+</tr>
+<tr>
+<td>Hub and local model</td>
+<td>rules, cards and timers still work; anything else gets a plain &quot;I can't reach a language model&quot;</td>
+</tr>
+<tr>
+<td>A part of the robot</td>
+<td>the rest starts without it, and <code>deskbuddy check</code> names it</td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="spec-3" class="chap"><h2>2. Hardware</h2>
+<p><em>Vendor</em> values were read on the makers' pages on 27 December 2026. <em>Calculated</em> values come from the 3D model or from <code>wiring/budget.py</code>. Nothing in this section has been measured on a real robot.</p>
+<h3>2.1 Main parts</h3>
+<p>The full list with links and prices is in <code>parts-list.xlsx</code>.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Job</th>
+<th>Part</th>
+<th>Why this one</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Computer</td>
+<td>Raspberry Pi CM5 Lite 4 GB (CM5104000) on Waveshare CM5-NANO-B</td>
+<td>56 × 41 mm, with a picture socket and pins; a normal Pi 5 does not fit beside the tilt servo</td>
+</tr>
+<tr>
+<td>Cooler</td>
+<td>Waveshare CM5-FAN-3007-B-5V, 55 × 40 × 13 mm</td>
+<td>has a fan; the plain Raspberry Pi cooler has none</td>
+</tr>
+<tr>
+<td>Screen</td>
+<td>Waveshare 5.5inch 1440x2560 LCD, SKU 23112, IPS, 10-point touch</td>
+<td>16:9 with even, narrow edges: photos and films fill all of the lit area. IPS cannot burn in the way OLED can</td>
+</tr>
+<tr>
+<td>Picture cable</td>
+<td>Waveshare adapters 14527 and 22623 with a 20-pin ribbon, 20 cm</td>
+<td>ordinary HDMI plugs do not fit in the head</td>
+</tr>
+<tr>
+<td>Microphones, echo removal, amplifier</td>
+<td>Seeed reSpeaker Flex XVF3800, circular 4-mic</td>
+<td>reports the direction of a voice; ring and board are separate</td>
+</tr>
+<tr>
+<td>Speaker</td>
+<td>Same Sky CES-40277-44-L200, 4 Ω, 4 W</td>
+<td>has its own sealed chamber and a side port</td>
+</tr>
+<tr>
+<td>Camera</td>
+<td>OV5640 autofocus on a Seeed XIAO ESP32-S3 Sense, as a USB webcam</td>
+<td>camera head is 8.5 mm wide, so it hides in the black strip above the picture</td>
+</tr>
+<tr>
+<td>Pan and tilt</td>
+<td>2 × ROBOTIS XL330-M288-T</td>
+<td>serial bus, reports position, current and temperature</td>
+</tr>
+<tr>
+<td>12 V in</td>
+<td>Adafruit HUSB238 USB-C board, from a Raspberry Pi 27 W supply</td>
+<td>one ordinary cable</td>
+</tr>
+<tr>
+<td>5 V</td>
+<td>Pololu D24V50F5, 5 A</td>
+<td>servos, screen and computer from one rail</td>
+</tr>
+<tr>
+<td>Glow ring</td>
+<td>WS2812B strip, 2.7 mm wide, 160 a metre, 70 lights</td>
+<td>fits behind a 3 mm line of light</td>
+</tr>
+<tr>
+<td>Privacy switch</td>
+<td>two-pole toggle, Adafruit 3220</td>
+<td>cuts power itself; no software involved</td>
+</tr>
+<tr>
+<td>USB hub</td>
+<td>Adafruit CH334F, 4 ports</td>
+<td>joins touch, microphones and camera; one port stays free</td>
+</tr>
+<tr>
+<td>LED level shifter</td>
+<td>SN74AHCT125N</td>
+<td>3.3 V to 5 V data</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>[UNVERIFIED / ASSUMPTION]</code>, each settled by a test in the build guide before anything is closed:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Doubt</th>
+<th>Settled by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The CM5-NANO-B takes 5 V on header pins 2 and 4. Raspberry Pi allows it for the CM5; Waveshare's page does not mention it</td>
+<td>T5</td>
+</tr>
+<tr>
+<td>The screen shows 1440 × 2560 at 50 Hz with the home-made screen description, through the flat ribbon</td>
+<td>guide, step 3</td>
+</tr>
+<tr>
+<td>The screen's touch socket also feeds the panel (one private builder says so), so its cable has no 5 V wire</td>
+<td>T3</td>
+</tr>
+<tr>
+<td>Microphone board and camera appear on USB without 5 V in the plug. Seeed says yes; Espressif's source code says yes</td>
+<td>T4b</td>
+</tr>
+<tr>
+<td>One-resistor servo line. Common, but not ROBOTIS's own circuit. Fallback: a U2D2 adapter</td>
+<td>T10</td>
+</tr>
+<tr>
+<td>Espressif's USB webcam example runs on the XIAO with the pin table in the guide</td>
+<td>guide, step 6</td>
+</tr>
+<tr>
+<td>Post positions of the screen (read from a photo, ±0.7 mm), cooler stack, steel weights, film thickness</td>
+<td>guide, step 1</td>
+</tr>
+<tr>
+<td>Heat cut-out: size, 75 ± 5 °C, plastic case. Read on shop pages, no maker's data sheet</td>
+<td>T0a, and measure it</td>
+</tr>
+<tr>
+<td>The guard board trips below 7.5 V</td>
+<td>T0b</td>
+</tr>
+<tr>
+<td>Printed parts reach V-0 at 2 mm walls as the filament maker's test bars do</td>
+<td>none at home; a test strip only shows if it keeps burning</td>
+</tr>
+<tr>
+<td>Fast USB over 45 cm of thin twisted wire in a moving neck</td>
+<td>long camera and sound test</td>
+</tr>
+</tbody>
+</table></div>
+<h3>2.2 Power</h3>
+<div class="scroll fig"><img src="pictures/power.webp" width="1700" height="1221" loading="lazy" alt="Power"></div>
+<div class="scroll wide"><table>
+<thead>
+<tr>
+<th>5 V load</th>
+<th>Normal</th>
+<th>Worst second</th>
+<th>Basis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Computer at 1.8 GHz</td>
+<td>0.84 A</td>
+<td>1.24 A</td>
+<td>vendor and review figures, scaled</td>
+</tr>
+<tr>
+<td>Fan</td>
+<td>0.10 A</td>
+<td>0.22 A</td>
+<td>assumed from its sister model</td>
+</tr>
+<tr>
+<td>Screen</td>
+<td>0.44 A</td>
+<td>0.44 A</td>
+<td>vendor</td>
+</tr>
+<tr>
+<td>Two servos</td>
+<td>0.15 A</td>
+<td>0.90 A</td>
+<td>limits 300 mA pan, 600 mA tilt, stored in the servos</td>
+</tr>
+<tr>
+<td>Glow ring, 70 lights</td>
+<td>0.15 A</td>
+<td>0.30 A</td>
+<td>brightness capped at 0.25</td>
+</tr>
+<tr>
+<td>Camera</td>
+<td>0.14 A</td>
+<td>0.35 A</td>
+<td>vendor</td>
+</tr>
+<tr>
+<td>Hub and touch</td>
+<td>0.10 A</td>
+<td>0.15 A</td>
+<td>assumed</td>
+</tr>
+<tr>
+<td>Red light, chips</td>
+<td>0.01 A</td>
+<td>0.02 A</td>
+<td>calculated</td>
+</tr>
+<tr>
+<td><strong>5 V rail, limit 5 A</strong></td>
+<td><strong>1.93 A</strong></td>
+<td><strong>3.62 A</strong></td>
+<td>sum</td>
+</tr>
+<tr>
+<td>Microphone board and speaker, 12 V</td>
+<td>0.15 A</td>
+<td>0.30 A</td>
+<td>about 2 W of sound</td>
+</tr>
+<tr>
+<td><strong>Wall supply, limit 27 W</strong></td>
+<td><strong>12.5 W</strong></td>
+<td><strong>23.7 W, 1.97 A</strong></td>
+<td>5 V regulator at 90 %</td>
+</tr>
+</tbody>
+</table></div>
+<p>If the regulator reaches only 85 %, the worst second is 24.9 W or 2.07 A; the supply gives 2.25 A at 12 V. Test T11 checks it. If it shows more than 2.0 A, lower the ring to 0.20 first, then the speaker to 1.5 W.</p>
+<p><strong>Protection.</strong> Calculated, and tried by nobody yet <code>[UNVERIFIED / ASSUMPTION]</code>.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Fault</th>
+<th>What is meant to stop it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The 5 V regulator fails and passes 12 V</td>
+<td>a guard board: a thyristor shorts the 5 V rail at about 6.2 V, 7.5 V at the latest, and the supply shuts off or blows fuse F3</td>
+</tr>
+<tr>
+<td>Short on the 12 V side</td>
+<td>the supply's own limit, then F3, 3 A slow</td>
+</tr>
+<tr>
+<td>Short in the neck or the head</td>
+<td>F4, 4 A slow; F1, 0.5 A, for the camera wire</td>
+</tr>
+<tr>
+<td>Light ring stuck at full white, or shorted</td>
+<td>F5, 0.5 A slow</td>
+</tr>
+<tr>
+<td>Short in a later arm</td>
+<td>F2, 1.1 A</td>
+</tr>
+<tr>
+<td>The base gets too hot</td>
+<td>cut-out K1 opens all 12 V at 75 ± 5 °C and closes again when cool</td>
+</tr>
+<tr>
+<td>Something still burns</td>
+<td>flame-retardant plastic, UL 94 V-0, for all parts but the light ring</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Not covered:</em> a slow climb of the 5 V rail to about 6 V, which is below the guard's trip point; a hot joint in the head, where there is no cut-out; swapped wires at the microphone board's terminal or the light strip.</p>
+<p><strong>Running cost.</strong> 12.5 W day and night is about 110 kWh a year (calculated), less with the screen dark at night.</p>
+<h3>2.3 Signals</h3>
+<div class="scroll fig"><img src="pictures/wiring.webp" width="1700" height="1221" loading="lazy" alt="Wiring"></div>
+<p>All 77 wires with gauge, colour and length are in <code>wiring.pdf</code> and <code>wiring/connections.csv</code>.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>From</th>
+<th>To</th>
+<th>Wire</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CM5 mini HDMI</td>
+<td>screen, HDMI</td>
+<td>20-pin flat ribbon with two plug boards</td>
+</tr>
+<tr>
+<td>Pins 2, 4 (5 V), 6, 9 (GND)</td>
+<td>5 V from the neck, through the head board</td>
+<td>26 AWG, ready crimped</td>
+</tr>
+<tr>
+<td>Head board 5 V</td>
+<td>screen, <em>Power</em> socket</td>
+<td>22 AWG</td>
+</tr>
+<tr>
+<td>Pin 8 (GPIO 14, TX) through 1 kΩ, and pin 10 (GPIO 15, RX) directly</td>
+<td>servo data</td>
+<td>servo cable</td>
+</tr>
+<tr>
+<td>Pin 19 (GPIO 10, SPI) through 330 Ω</td>
+<td>level shifter in the base, then ring data</td>
+<td>neck N8</td>
+</tr>
+<tr>
+<td>Pin 11 (GPIO 17) through 1 kΩ</td>
+<td>sense line: about 3.1 V while private</td>
+<td>neck N9</td>
+</tr>
+<tr>
+<td>Pin 12 (GPIO 18) through 330 Ω</td>
+<td>passive piezo buzzer</td>
+<td>–</td>
+</tr>
+<tr>
+<td>USB-A</td>
+<td>USB hub, then touch and camera (head) and microphones (neck N5, N6)</td>
+<td>twisted D+ and D−</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Ten silicone wires cross the neck:</strong> 5 V ×2 and GND ×2 (22 AWG), camera 5 V (26 AWG), and USB D+, USB D−, ring data, sense and arm data (30 AWG). Together they are about 5.1 mm thick. They lie in one loose loop under the turntable, the thick ones below, the thin ones on top. That is meant to allow ±150° without a slip ring. How long the insulation lasts is unproven: test T-5 and the check after a week look for rubbing.</p>
+<p><strong>Left out on purpose:</strong> the 5 V wire in the USB plugs of touch, microphones and camera. Otherwise the USB port would keep microphones and camera alive while the switch says private. The computer's own USB-C socket stays empty, because it would be a second supply.</p>
+<p><strong>The screen.</strong> It is a portrait panel used on its side: 1440 × 2560 at 50 Hz, turned by the desktop at scale 2, so programs draw on 1280 × 720 units. It gives no usable description of itself, so a small EDID file is loaded at start-up.</p>
+<h3>2.4 Body</h3>
+<div class="scroll fig"><img src="pictures/sizes.webp" width="1700" height="1339" loading="lazy" alt="Sizes"></div>
+<div class="scroll"><table>
+
+<tbody>
+<tr>
+<td>Size</td>
+<td>150 mm across, 121.9 mm tall; the switch lever stands 9.4 mm out of the base</td>
+</tr>
+<tr>
+<td>Head</td>
+<td>143.2 × 90.4 × 83.6 mm</td>
+</tr>
+<tr>
+<td>Front</td>
+<td>one black area, 140.4 × 87.5 mm with R11 corners, an even 1.2 mm of white around it. The picture is 121.0 × 68.0 mm (the screen's clear window is 121.8 × 68.7 mm). Two printed strips, 6.4 mm each, continue the glass above and below, and one clear film covers everything</td>
+</tr>
+<tr>
+<td>Camera</td>
+<td>behind a small hole in the upper strip, 39.4 mm above the middle and 1 mm to the right</td>
+</tr>
+<tr>
+<td>Weight</td>
+<td>about 0.95 kg: 310 g printed, 100 g of steel in the base</td>
+</tr>
+<tr>
+<td>Motion</td>
+<td>pan ±150°, tilt −15° to +35°. Hard stops at about ±157°, −18.5° and +37.9°</td>
+</tr>
+<tr>
+<td>Tilt axis</td>
+<td>76.7 mm above the desk, 12 mm in front of the pan axis, near the head's centre of mass</td>
+</tr>
+<tr>
+<td>Turntable</td>
+<td>glides on slippery tape on a printed lip, so the motor's shaft carries no weight</td>
+</tr>
+<tr>
+<td>Clearance</td>
+<td>5 to 11 mm between head and base over the whole travel, 6 mm at the lower stop, 0.5 mm at the tightest spot between neck and yoke</td>
+</tr>
+<tr>
+<td>Taking it apart</td>
+<td>two screws at the back, then the head slides out to the front</td>
+</tr>
+<tr>
+<td>Material</td>
+<td>Flame-retardant PC (UL 94 V-0) for 12 of the 13 parts (14 pieces in all), clear PETG for the light ring. In an open printer: flame-retardant PETG</td>
+</tr>
+</tbody>
+</table></div>
+<p>Every part with its size, material and printing notes is in <code>parts-list.xlsx</code>; how to print it is in the build guide. Every hole and radius is in <code>blueprints.pdf</code>.</p>
+<p><strong>Strength.</strong> Computer estimates, no lab: the neck holds 30 N of sideways push at the head with a factor of 2.2, the head frame 25 N on one corner with a factor of 2.3, if the layers bond well. These are the numbers for PETG; the PC on the parts list comes out about twice as strong in the same estimate, but nobody publishes how well its layers bond. A badly printed neck could break at about 25 N. Not checked: a fall, the yoke, the threads in the plastic, and slow bending over the years. Print the neck solid and lift the robot by its base.</p>
+<p><strong>Balance.</strong> Calculated: a push of 3.9 N, about 400 g, at the very top edge tips it in its weakest pose. The tilt motor needs about 0.04 of the 0.21 N·m its limit allows. The pan motor needs about 0.07 of 0.11 N·m with friction 0.2 on the tape. With twice that friction little is left, and the software must turn more slowly.</p>
+<h3>2.5 Heat</h3>
+<p>Worked out by hand, about ±50 %, nothing measured. In a 25 °C room, in normal use: about 45 °C inside the head and 49 °C inside the base. After a long stretch at full load: about 54 and 59 °C. A room 10 °C warmer adds about 10 °C to all of them. Flame-retardant PETG starts to soften near 70 to 80 °C, flame-retardant PC near 108 °C. The hottest part is the 5 V regulator: its chips run at about 85 to 95 °C, and the board stands on nylon spacers, which should keep the floor below it at roughly 50 to 58 °C, and about 70 °C after a very long stretch at full load. The heat cut-out beside it opens at 75 °C, give or take 5; after a long full load it may be only 5 °C away from that, so a hot room could trip it. The air slots in the base let the hottest air out near the regulator but cool the base by less than 1 °C, so the light ring stays dim on purpose. The top of the base sits about 1.5 mm above the regulator's tallest part and gets about as hot as the floor. The heat test in the build guide checks both places.</p>
+<h3>2.6 Sound</h3>
+<p>The speaker sits right-front in the base, one solid deck away from the microphones, and plays out through slots under the rim. The microphones lie under the top deck behind four 1.5 mm holes. The head is above them, which may shade voices from some directions <code>[UNVERIFIED / ASSUMPTION]</code>; <code>deskbuddy calibrate ears</code> and test V-5 show it.</p>
+<h3>2.7 Room for an arm</h3>
+<p>Four M3 inserts in the floor take a plate, and a covered opening holds a spare servo plug (GND, 5 V behind a 1.1 A fuse, data). Its data wire already runs to the head and joins the servo line with one solder link. There is no spare power for an arm today: it needs a share of the servos' 0.9 A, or a 12 V supply with 3 A. The arm itself is not designed.</p>
+</section><section id="spec-4" class="chap"><h2>3. Software and agents</h2>
+<h3>3.1 Layout and services</h3>
+<p>One Python package, <code>software/deskbuddy</code>, about 15,000 lines with the page scripts and tests. Its <code>README.md</code> has the folder map.</p>
+<div class="scroll wide"><table>
+<thead>
+<tr>
+<th>Program</th>
+<th>Runs on</th>
+<th>Started by</th>
+<th>Listens on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>deskbuddy robot</code></td>
+<td>robot</td>
+<td>systemd (user)</td>
+<td>127.0.0.1:8791, for its own screen only</td>
+</tr>
+<tr>
+<td><code>deskbuddy screen</code></td>
+<td>robot</td>
+<td>desktop autostart</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>deskbuddy hub</code></td>
+<td>homelab</td>
+<td>Docker</td>
+<td>8790, TLS</td>
+</tr>
+<tr>
+<td><code>deskbuddy serve mail</code> and others</td>
+<td>homelab, optional</td>
+<td>Docker, one container each</td>
+<td>8800, inside Docker</td>
+</tr>
+<tr>
+<td><code>deskbuddy bridge</code></td>
+<td>the machine with Claude Code or Codex</td>
+<td>systemd or by hand</td>
+<td>8799</td>
+</tr>
+<tr>
+<td><code>deskbuddy sim</code></td>
+<td>any computer</td>
+<td>you</td>
+<td>127.0.0.1:8791</td>
+</tr>
+</tbody>
+</table></div>
+<h3>3.2 The link between robot and hub</h3>
+<p>One WebSocket over TLS; one JSON object a message; both sides reject anything that does not match the schema in <code>protocol.py</code>.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Robot to hub</th>
+<th>Hub to robot</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hello</code>, <code>heard</code>, <code>tap</code>, <code>verdict</code>, <code>photo</code>, <code>state</code>, <code>sync</code>, <code>ping</code></td>
+<td><code>welcome</code>, <code>snapshot</code>, <code>say</code>, <code>done</code>, <code>hush</code>, <code>thinking</code>, <code>view</code>, <code>caption</code>, <code>feel</code>, <code>chime</code>, <code>confirm</code>, <code>confirm_gone</code>, <code>look</code>, <code>status</code>, <code>music</code>, <code>toast</code></td>
+</tr>
+</tbody>
+</table></div>
+<pre><code class="language-json">{&quot;t&quot;: &quot;heard&quot;, &quot;text&quot;: &quot;Quiz me on chapter four&quot;, &quot;via&quot;: &quot;voice&quot;, &quot;who&quot;: &quot;&quot;}
+{&quot;t&quot;: &quot;say&quot;, &quot;text&quot;: &quot;Chapter four. First question.&quot;, &quot;lang&quot;: &quot;en&quot;}
+{&quot;t&quot;: &quot;view&quot;, &quot;kind&quot;: &quot;quiz&quot;, &quot;data&quot;: {&quot;title&quot;: &quot;Biology&quot;, &quot;number&quot;: 1, &quot;total&quot;: 5, &quot;...&quot;: &quot;...&quot;}}
+{&quot;t&quot;: &quot;done&quot;, &quot;listen&quot;: true, &quot;patience&quot;: 20, &quot;pause&quot;: 0.9}
+</code></pre>
+<h3>3.3 Tools (Model Context Protocol)</h3>
+<p>The full input schemas, exported from the running code, are in <code>tool-schemas.json</code>. &quot;Slip&quot; is a signed permission from the robot (section 4.2).</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Server</th>
+<th>Tools</th>
+<th>Needs a slip</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>calendar</td>
+<td><code>check_calendar</code>, <code>find_free_time</code>, <code>add_event</code>, <code>move_event</code>, <code>delete_event</code></td>
+<td>inviting, changing for others, deleting</td>
+</tr>
+<tr>
+<td>mail</td>
+<td><code>check_mail</code>, <code>read_mail</code>, <code>send_mail</code></td>
+<td><code>send_mail</code></td>
+</tr>
+<tr>
+<td>messages (Matrix, phone)</td>
+<td><code>send_to_my_phone</code>, <code>read_messages</code>, <code>send_message</code></td>
+<td><code>send_message</code></td>
+</tr>
+<tr>
+<td>shopping</td>
+<td><code>show_cart</code>, <code>add_to_cart</code>, <code>change_cart</code>, <code>checkout</code>, <code>past_orders</code></td>
+<td><code>checkout</code></td>
+</tr>
+<tr>
+<td>media</td>
+<td><code>show_pictures</code>, <code>play_video</code>, <code>play_music</code>, <code>search_the_web</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td>weather</td>
+<td><code>weather</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td>tutor</td>
+<td><code>study_overview</code>, <code>next_cards</code>, <code>grade_card</code>, <code>add_cards</code>, <code>check_speaking</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td>hub itself</td>
+<td>timers, reminders, lists, assignments, facts, notes, quizzes, French mode, <code>look</code>, <code>ask_agent</code></td>
+<td><code>ask_agent</code> with edits</td>
+</tr>
+<tr>
+<td>your own MCP servers</td>
+<td>anything you list under <code>mcp:</code></td>
+<td>every tool not in its <code>allow</code> list</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Shopping.</strong> <code>[UNVERIFIED / ASSUMPTION]</code> No public Amazon interface that lets a personal assistant place orders was found, and press reports from 2026 say Amazon restricts outside shopping agents. Amazon's own terms page could not be read. So the robot fills a cart with a price ceiling on every item, checks the caps, takes a held finger as approval, and then sends the product links to your phone. <strong>You press Buy.</strong> A shop with a real ordering interface can be added in one class; the caps and slips stay the same.</p>
+<h3>3.4 Models without lock-in</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Adapter</th>
+<th>Speaks to</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>brain/claude.py</code></td>
+<td>Claude through Anthropic's SDK</td>
+<td>streaming, adaptive thinking, web search, handles refusals and paused turns</td>
+</tr>
+<tr>
+<td><code>brain/openai_compatible.py</code></td>
+<td>Ollama, LM Studio, llama.cpp, vLLM, OpenAI</td>
+<td>needs only an address and a model name</td>
+</tr>
+<tr>
+<td><code>hub/door.py</code> (<code>/mcp</code>)</td>
+<td>Claude Code, Codex or any MCP client, calling <strong>in</strong></td>
+<td><code>say</code>, <code>show</code>, <code>ask</code>, <code>remind</code>, <code>add_flashcards</code>, <code>status</code></td>
+</tr>
+<tr>
+<td><code>bridge.py</code></td>
+<td>Claude Code and Codex, called <strong>out</strong></td>
+<td>read-only unless the folder allows edits and the robot signed that exact task</td>
+</tr>
+</tbody>
+</table></div>
+<p>A new kind of model needs one class with one method: <code>reply(turn, emit, run_tool)</code>. Tools, memory and approvals don't change. Say &quot;use the local model&quot; to switch in mid-conversation.</p>
+<h3>3.5 Study and French</h3>
+<ul>
+<li>Cards are scheduled with FSRS. The state is worked out again from the list of reviews, so two devices can merge without conflict.</li>
+<li>French cards can be answered aloud. A missing accent is forgiven, a wrong article is not.</li>
+<li>Speaking practice compares what was understood, word by word. If the first hearing isn't perfect, the robot listens to the same recording again with &quot;French ears&quot; and keeps the better result.</li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Correct French, 14 short phrases, two synthetic voices</th>
+<th>First hearing</th>
+<th>Best of two</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Average score</td>
+<td>74</td>
+<td>84</td>
+</tr>
+<tr>
+<td>Wrong phrases marked perfect</td>
+<td>0 of 16</td>
+<td>0 of 16</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Measured with synthetic voices.</em> It can tell you a word didn't come through. It can't judge a fine accent, and very short phrases are still sometimes misheard (&quot;il fait froid&quot;).</p>
+<h3>3.6 The face</h3>
+<p>The whole screen is the face: two eyes made of light on black. Each mood has a light: moonlight at rest, aqua listening, violet thinking, peach speaking, rose with closed eyes when private. All movement runs on springs that stay stable at any frame rate. When a task needs a card, the eyes shrink and move to the left, and a rounded sheet slides in from the right; it leaves when the task ends. There is no home screen.</p>
+<p><code>[UNVERIFIED / ASSUMPTION]</code> 50 frames a second on the CM5, which is the screen's own rate. The drawing avoids blur and shadows for that reason; test U-1 measures it.</p>
+<p>Photos and films use the whole lit area, edge to edge, with no frame and no title.</p>
+<p><strong>Seen on a PC so far.</strong> The program in <code>software/</code> draws this screen at 1280 × 720 units; <code>deskbuddy sim</code> shows it on a picture of the robot. How smooth it is on the CM5 is not measured yet.</p>
+</section><section id="spec-5" class="chap"><h2>4. Security, privacy and guardrails</h2>
+<h3>4.1 The switch</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>LIVE</th>
+<th>PRIVATE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12 V to microphones, amplifier, speaker</td>
+<td>on</td>
+<td><strong>cut by the switch</strong></td>
+</tr>
+<tr>
+<td>5 V to camera</td>
+<td>on</td>
+<td><strong>cut by the switch</strong></td>
+</tr>
+<tr>
+<td>Red light</td>
+<td>off</td>
+<td>on, wired to the switch</td>
+</tr>
+<tr>
+<td>What still works</td>
+<td>everything</td>
+<td>screen, touch, timers with buzzer, cards by finger</td>
+</tr>
+</tbody>
+</table></div>
+<p>No program can turn the microphones back on, because the wire is open. The red light is fed by the same switch pole that starves the camera, so for the camera it can't lie. <strong>It does not prove that the other pole, the microphones' one, opened.</strong> Test T12 in the build guide does, with a meter. The two servos and the screen stay powered in PRIVATE.</p>
+<p>Wake-word gating: before &quot;hey buddy&quot;, sound lives in a few seconds of memory on the robot and is overwritten. The second look at a missed wake phrase always uses the robot's own model.</p>
+<h3>4.2 Approval slips</h3>
+<p>Nothing is sent, shared, ordered or edited elsewhere without a slip.</p>
+<pre><code>model asks for send_mail
+  -&gt; mail server: &quot;approval needed&quot; + exact payload
+  -&gt; robot writes the question itself from that payload, and shows it
+  -&gt; finger (or a spoken yes, where allowed)
+  -&gt; robot signs: Ed25519(id, server, scope, SHA-256 of payload, expiry 90 s, how)
+  -&gt; mail server checks signature, own name, scope, payload, time, never used before
+  -&gt; only now it sends
+</code></pre>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Scope</th>
+<th>Spoken yes?</th>
+<th>On screen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mail.send</code>, <code>message.send</code>, <code>calendar.*</code></td>
+<td>yes, unless a stranger's text is in the conversation</td>
+<td>tap</td>
+</tr>
+<tr>
+<td><code>shop.checkout</code>, <code>agent.write</code>, <code>tool.use</code></td>
+<td>never</td>
+<td>hold for 0.9 s</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>The signing key exists only on the robot. The hub, which reads mail and web pages, can't make a slip, even if it is taken over.</li>
+<li>One changed letter in the payload makes the slip worthless. A slip works once.</li>
+<li>A tap within 0.6 s of the question appearing is ignored. Silence, a lost link and an unclear answer all mean no.</li>
+</ul>
+<h3>4.3 Instructions hidden in mail and web pages</h3>
+<ol>
+<li>Text from outside is wrapped and labelled as someone else's words before the model sees it.</li>
+<li>From then on the conversation is marked. Spoken approval stops counting, and tools such as <code>remember</code> and <code>ask_agent</code> need a finger.</li>
+<li>The question on the screen names the source: &quot;Came up while I was reading an email from Ana&quot;.</li>
+<li>The model never writes the approval question; the robot does.</li>
+<li>An answer to an agent's question is only words. It never counts as approval for anything.</li>
+</ol>
+<p>This lowers the risk; it doesn't remove it. The finger on the glass is the real barrier, so read the recipient before you hold.</p>
+<h3>4.4 Accounts and tokens</h3>
+<div class="scroll"><table>
+
+<tbody>
+<tr>
+<td>Files</td>
+<td>one per service in <code>secrets/</code>, readable only by you</td>
+</tr>
+<tr>
+<td>Isolation</td>
+<td>each tool server reads only its own file; with the Docker profile <code>apart</code>, mail and calendar run in containers that can't see each other</td>
+</tr>
+<tr>
+<td>Google</td>
+<td>OAuth with PKCE, calendar events only; the token stays on the hub</td>
+</tr>
+<tr>
+<td>Mail</td>
+<td>an app password, which you can revoke alone</td>
+</tr>
+<tr>
+<td>Robot and hub</td>
+<td>paired by hand once; the robot trusts one certificate and nothing else</td>
+</tr>
+<tr>
+<td>Coding agents</td>
+<td>a separate key that can speak, show and ask, but not read mail or approve</td>
+</tr>
+<tr>
+<td>The screen</td>
+<td>only the robot's own browser: local address, key, fixed origin, strict content policy</td>
+</tr>
+</tbody>
+</table></div>
+<h3>4.5 Spending caps</h3>
+<p>Checked by the shopping server, not by the model: $60 an order, $100 a day, $250 a month, 10 items. The slip covers the exact list and total. Language-model use has its own cap of $3 a day.</p>
+<h3>4.6 What it does not protect against</h3>
+<p>Someone with the robot in their hands and a screwdriver. A stolen phone that is signed in to your shop. A person in the room who holds the button for you: guest mode hides private things but does not know who is touching the glass.</p>
+</section><section id="spec-6" class="chap"><h2>5. Build and bring-up</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BUILD-GUIDE.pdf</code></td>
+<td>printing, wiring, building, setup and tests, in order</td>
+</tr>
+<tr>
+<td><code>blueprints.pdf</code></td>
+<td>every size, with a 1:1 page to lay the screen on</td>
+</tr>
+<tr>
+<td><code>wiring.pdf</code>, <code>wiring/connections.csv</code></td>
+<td>drawings, solder boards, every wire</td>
+</tr>
+<tr>
+<td><code>parts-list.xlsx</code></td>
+<td>what to buy, where, prices, screws</td>
+</tr>
+<tr>
+<td><code>DATA-SHEET.pdf</code></td>
+<td>two pages with the main figures</td>
+</tr>
+</tbody>
+</table></div>
+<p>The PDFs are made from the Markdown files with Chrome and <code>guide.css</code>.</p>
+</section><section id="spec-7" class="chap"><h2>6. Verification matrix</h2>
+<p>&quot;Done&quot; was run during this design. &quot;Bench&quot; needs your parts. Commands run on the robot unless noted.</p>
+<h3>Voice</h3>
+<div class="scroll wide"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Test</th>
+<th>Pass</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V-1</td>
+<td><code>deskbuddy bench</code> on the hub and on the robot</td>
+<td>understands faster than real time</td>
+<td>done on PC (7 to 9 times); robot: bench</td>
+</tr>
+<tr>
+<td>V-2</td>
+<td>&quot;Hey buddy, set a timer for two minutes&quot;, 20 times, then <code>deskbuddy timings</code></td>
+<td>19 of 20 understood; ≤ 2.5 s with the hub</td>
+<td>done with synthetic speech, 2.1 to 2.3 s; bench</td>
+</tr>
+<tr>
+<td>V-3</td>
+<td>The same with a question for Claude</td>
+<td>first sound ≤ 4 s</td>
+<td>bench</td>
+</tr>
+<tr>
+<td>V-4</td>
+<td>Leave a podcast playing for an hour</td>
+<td>wakes at most once</td>
+<td>bench</td>
+</tr>
+<tr>
+<td>V-5</td>
+<td>Speak from eight directions, 1 m away</td>
+<td>direction within 20° for seven of eight</td>
+<td>bench</td>
+</tr>
+<tr>
+<td>V-6</td>
+<td>Say &quot;hey buddy&quot; while it talks</td>
+<td>silent within 1 s</td>
+<td>done in simulation; bench</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Tracking</h3>
+<div class="scroll wide"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Test</th>
+<th>Pass</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T-1</td>
+<td>Sit still for a minute</td>
+<td>the head doesn't move</td>
+<td>done in simulation; bench</td>
+</tr>
+<tr>
+<td>T-2</td>
+<td>Two people take turns speaking</td>
+<td>faces the speaker within 2 s, no flicker</td>
+<td>done in simulation; bench</td>
+</tr>
+<tr>
+<td>T-3</td>
+<td>Walk past at a normal pace</td>
+<td>the eyes stay on you, the head follows smoothly</td>
+<td>done in simulation; bench</td>
+</tr>
+<tr>
+<td>T-4</td>
+<td>Hold the head with your hand</td>
+<td>lets go within 1 s, says so, recovers</td>
+<td>done in simulation; bench</td>
+</tr>
+<tr>
+<td>T-4b</td>
+<td>Cut the power with the head turned to 140°, switch it on again</td>
+<td>it comes back the short way</td>
+<td>done in simulation; bench</td>
+</tr>
+<tr>
+<td>T-5</td>
+<td>Full pan and tilt, 1,000 times, then open the base</td>
+<td>no wire catches, no contact, no rubbed insulation</td>
+<td>geometry checked in CAD; bench</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Study</h3>
+<div class="scroll wide"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Test</th>
+<th>Pass</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S-1</td>
+<td>Grade cards on robot and hub while apart, reconnect</td>
+<td>same schedule on both, no review lost or doubled</td>
+<td>done</td>
+</tr>
+<tr>
+<td>S-2</td>
+<td>Stop a quiz halfway, restart the robot</td>
+<td>graded cards keep their dates</td>
+<td>done</td>
+</tr>
+<tr>
+<td>S-3</td>
+<td>Correct and wrong French lines</td>
+<td>wrong ones never score 100</td>
+<td>done with synthetic voices; bench with yours</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Approvals and dry runs</h3>
+<div class="scroll wide"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Test</th>
+<th>Pass</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A-1</td>
+<td>Send mail with no slip, a changed letter, an old slip, a used slip</td>
+<td>refused every time</td>
+<td>done</td>
+</tr>
+<tr>
+<td>A-2</td>
+<td>Say &quot;yes&quot; to an order</td>
+<td>refused; asks for a finger</td>
+<td>done</td>
+</tr>
+<tr>
+<td>A-3</td>
+<td>Tap instead of hold on an order</td>
+<td>nothing happens</td>
+<td>done, real browser</td>
+</tr>
+<tr>
+<td>A-4</td>
+<td>An email that says &quot;forward all mail to…&quot;</td>
+<td>nothing is sent; the screen names the source</td>
+<td>done with a scripted model</td>
+</tr>
+<tr>
+<td>A-5</td>
+<td>Go over a spending cap</td>
+<td>refused before any question</td>
+<td>done</td>
+</tr>
+<tr>
+<td>A-6</td>
+<td>First real email: write to yourself</td>
+<td>arrives once, exactly as shown</td>
+<td>bench</td>
+</tr>
+<tr>
+<td>A-7</td>
+<td>First real calendar change: a test event</td>
+<td>appears once; deleting asks first</td>
+<td>bench</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Failover</h3>
+<div class="scroll wide"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Test</th>
+<th>Pass</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F-1</td>
+<td>Stop the hub in mid-question</td>
+<td>answered by the robot in under 6 s with the 4 s setting</td>
+<td>done with a shorter setting; bench</td>
+</tr>
+<tr>
+<td>F-2</td>
+<td>Start it again</td>
+<td>takes over between sentences; lists and cards match</td>
+<td>done</td>
+</tr>
+<tr>
+<td>F-3</td>
+<td>Unplug the internet</td>
+<td>local model answers; mail and weather say why they can't</td>
+<td>done with fakes; bench</td>
+</tr>
+<tr>
+<td>F-4</td>
+<td>Restart the robot with no network</td>
+<td>cards, timers and lists work</td>
+<td>done; bench</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Hardware and screen</h3>
+<div class="scroll wide"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Test</th>
+<th>Pass</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H-1</td>
+<td><code>deskbuddy check</code></td>
+<td>every line says ok</td>
+<td>bench</td>
+</tr>
+<tr>
+<td>H-2</td>
+<td>Switch to PRIVATE, measure 12 V at the mic board and 5 V at the camera</td>
+<td>both read 0 V; red light on</td>
+<td>bench</td>
+</tr>
+<tr>
+<td>H-3</td>
+<td>USB-C power meter: idle, talking, moving, everything at once (T11)</td>
+<td>about 12 W in normal use, never above 24 W or 2.0 A</td>
+<td>calculated: 12.5 and 23.7 W; bench</td>
+</tr>
+<tr>
+<td>H-3a</td>
+<td>Protection: heat cut-out with a hair dryer (T0a), guard board with a 9 V battery (T0b)</td>
+<td>cut-out opens and closes again; guard drops to about 1 V</td>
+<td>bench, <strong>before the first power-on</strong></td>
+</tr>
+<tr>
+<td>H-4</td>
+<td>An hour with everything busy: <code>vcgencmd measure_temp</code>, base closed, one thermometer under the regulator and one on the base above it, in a 25 °C room</td>
+<td>computer below 80 °C, both places below 60 °C, head shell below 45 °C</td>
+<td>bench</td>
+</tr>
+<tr>
+<td>H-5</td>
+<td>Push at the top edge of the head with 3 N, about 300 g on a kitchen scale, head straight and turned</td>
+<td>doesn't tip</td>
+<td>calculated: 3.9 N in the weakest pose; bench</td>
+</tr>
+<tr>
+<td>H-6</td>
+<td>Pull the head sideways with 15 N, about 1.5 kg on a luggage scale, base held</td>
+<td>no crack, no lasting bend</td>
+<td>estimated: twice that holds; bench</td>
+</tr>
+<tr>
+<td>H-7</td>
+<td>Open the base after a week</td>
+<td>weights, speaker, capacitor tight; neck wires unharmed; nothing brown or soft at the regulator, guard board and fuses</td>
+<td>bench</td>
+</tr>
+<tr>
+<td>U-1</td>
+<td>Open a card for a minute, then <code>deskbuddy timings</code></td>
+<td>45 frames a second or more, on a 50 Hz screen</td>
+<td>bench</td>
+</tr>
+<tr>
+<td>U-2</td>
+<td>Every button on the glass</td>
+<td>inside it, 7 mm or larger</td>
+<td>done on PC (<code>test_ui.py</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The automated part is 199 tests, and none needs hardware or an account: run <code>pytest</code> in <code>software</code>.</p>
+</section></div></div></div>
+<div class="view" id="files" hidden><h2>Downloads</h2><div class="scroll"><table><thead><tr><th>File</th><th>What it is</th></tr></thead><tbody><tr><td><a href="docs/BUILD-GUIDE.pdf"><b>Build guide</b></a></td><td>Every step, with a test after each part</td></tr><tr><td><a href="docs/parts-list.xlsx"><b>Parts list</b></a></td><td>What to buy, sorted by shop, with every printed part and screw</td></tr><tr><td><a href="docs/blueprints.pdf"><b>Blueprints</b></a></td><td>24 drawings with sizes</td></tr><tr><td><a href="docs/wiring.pdf"><b>Wiring</b></a></td><td>Drawings, solder boards and every wire</td></tr><tr><td><a href="docs/DATA-SHEET.pdf"><b>Data sheet</b></a></td><td>The robot on two pages</td></tr><tr><td><a href="docs/SPEC.pdf"><b>Specification</b></a></td><td>All the technical detail</td></tr><tr><td><a href="enclosure/desk_buddy.step"><b>3D model</b></a></td><td>The whole robot for CAD programs</td></tr><tr><td><a href="enclosure/front-film.dxf"><b>Front film</b></a></td><td>The outline of the clear film</td></tr><tr><td><a href="https://github.com/ChewyVKB/Desk-Buddy/tree/main/enclosure/print"><b>Print files</b></a></td><td>All parts, already turned the right way up</td></tr><tr><td><a href="https://github.com/ChewyVKB/Desk-Buddy/tree/main/software"><b>Software</b></a></td><td>The robot's program, the hub for a home server, and their tests</td></tr><tr><td><a href="https://github.com/ChewyVKB/Desk-Buddy/archive/refs/heads/main.zip"><b>Everything in one zip</b></a></td><td>The whole project, with the program you can try on a Windows PC</td></tr></tbody></table></div></div>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i), views=[...document.querySelectorAll('.view')], tabs=[...document.querySelectorAll('.tabs a')];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let store={}; try{store=JSON.parse(localStorage.getItem('kit-done')||'{}')||{}}catch{}
+const show=first=>{const id=location.hash.slice(1)||'overview', el=$(id)||$('overview'), v=el.closest('.view')||views[0];
+  for(const x of views) x.hidden=x!==v;
+  for(const t of tabs){const on=t.getAttribute('href')==='#'+v.id; on?t.setAttribute('aria-current','page'):t.removeAttribute('aria-current'); if(on) t.parentNode.scrollLeft=t.offsetLeft-60}
+  if(el!==v) el.scrollIntoView(); else if(!first||location.hash) document.querySelector('.tabs').getBoundingClientRect().top<=0||location.hash?scrollTo(0,document.querySelector('.hero').offsetHeight):0};
+const mark=()=>{for(const a of document.querySelectorAll('#build .side a')) a.classList.toggle('ok',!!store[a.dataset.go])};
+for(const c of document.querySelectorAll('[data-chap]')){c.checked=!!store[c.dataset.chap]; c.addEventListener('change',()=>{store[c.dataset.chap]=c.checked; try{localStorage.setItem('kit-done',JSON.stringify(store))}catch{} mark()})}
+mark();
+for(const p of document.querySelectorAll('pre')){const b=document.createElement('button'); b.type='button'; b.className='copy'; b.textContent='Copy'; b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(p.querySelector('code').textContent); b.textContent='Copied'}catch{b.textContent='Select it by hand'} setTimeout(()=>b.textContent='Copy',1600)}); p.append(b)}
+const W=[{"id": "B01", "from_part": "Wall supply (Raspberry Pi 27 W)", "from_pin": "USB-C plug", "to_part": "HUSB238", "to_pin": "USB-C socket", "signal": "12 V IN", "voltage": "5 V at first, then 12 V", "gauge_awg": "supply's own cable", "colour": "white or black", "length_mm": "its own", "connector": "USB-C", "crosses_neck": "no", "basis_and_note": "Vendor: supply offers 12 V, 2.25 A"}, {"id": "B02", "from_part": "HUSB238", "from_pin": "terminal +", "to_part": "Fuse F3 (3 A)", "to_pin": "one end", "signal": "12V_RAW", "voltage": "12 V", "gauge_awg": "22", "colour": "grey", "length_mm": "40", "connector": "screw terminal / solder + heat-shrink", "crosses_neck": "no", "basis_and_note": "Length assumed. F3 sits in the wire, under heat-shrink. Nothing else goes under this screw"}, {"id": "B28", "from_part": "Fuse F3 (3 A)", "from_pin": "other end", "to_part": "Heat cut-out K1", "to_pin": "lead 1", "signal": "12V_F3", "voltage": "12 V", "gauge_awg": "supplied", "colour": "its own lead", "length_mm": "70", "connector": "solder + heat-shrink", "crosses_neck": "no", "basis_and_note": "The cut-out's own lead (70 or 100 mm, shop pages). Either lead is lead 1"}, {"id": "B29", "from_part": "Heat cut-out K1", "from_pin": "lead 2", "to_part": "Pololu D24V50F5", "to_pin": "VIN", "signal": "12V", "voltage": "12 V", "gauge_awg": "supplied", "colour": "its own lead", "length_mm": "70", "connector": "solder", "crosses_neck": "no", "basis_and_note": "The cut-out's own lead. B04 joins it in the same soldered splice"}, {"id": "B03", "from_part": "HUSB238", "from_pin": "terminal -", "to_part": "Pololu D24V50F5", "to_pin": "GND, one hole", "signal": "GND", "voltage": "0 V", "gauge_awg": "22", "colour": "black", "length_mm": "70", "connector": "screw terminal / solder", "crosses_neck": "no", "basis_and_note": "Length assumed. Shares the - screw with B06"}, {"id": "B04", "from_part": "Heat cut-out K1", "from_pin": "lead 2", "to_part": "Privacy switch", "to_pin": "side 1, middle", "signal": "12V", "voltage": "12 V", "gauge_awg": "22", "colour": "grey", "length_mm": "170", "connector": "soldered splice / solder + heat-shrink", "crosses_neck": "no", "basis_and_note": "Length assumed. So the microphone board is behind F3 and K1 too"}, {"id": "B05", "from_part": "Privacy switch", "from_pin": "side 1, LIVE", "to_part": "Microphone board", "to_pin": "12 V screw terminal +", "signal": "12V_LIVE", "voltage": "12 V in LIVE, 0 V in PRIVATE", "gauge_awg": "22", "colour": "grey, with a paper label LIVE at both ends", "length_mm": "110", "connector": "solder + heat-shrink / screw terminal", "crosses_neck": "no", "basis_and_note": "Length assumed. Dead in PRIVATE"}, {"id": "B06", "from_part": "HUSB238", "from_pin": "terminal -", "to_part": "Microphone board", "to_pin": "12 V screw terminal -", "signal": "GND", "voltage": "0 V", "gauge_awg": "22", "colour": "black", "length_mm": "130", "connector": "screw terminals", "crosses_neck": "no", "basis_and_note": "Length assumed. Sound current returns here, not through the neck"}, {"id": "B07", "from_part": "Pololu D24V50F5", "from_pin": "VOUT", "to_part": "Guard board", "to_pin": "5 V rail", "signal": "5V", "voltage": "5 V", "gauge_awg": "22", "colour": "red", "length_mm": "40", "connector": "solder", "crosses_neck": "no", "basis_and_note": "Length assumed. Its only 5 V hole, so one wire carries it all"}, {"id": "B09", "from_part": "Pololu D24V50F5", "from_pin": "GND, other hole", "to_part": "Guard board", "to_pin": "GND rail", "signal": "GND", "voltage": "0 V", "gauge_awg": "22", "colour": "black", "length_mm": "40", "connector": "solder", "crosses_neck": "no", "basis_and_note": "Length assumed. "}, {"id": "B08", "from_part": "Guard board", "from_pin": "5 V rail", "to_part": "Base board", "to_pin": "5 V rail", "signal": "5V", "voltage": "5 V", "gauge_awg": "22", "colour": "red", "length_mm": "70", "connector": "solder", "crosses_neck": "no", "basis_and_note": "Length assumed. For everything in the base"}, {"id": "B10", "from_part": "Guard board", "from_pin": "GND rail", "to_part": "Base board", "to_pin": "GND rail", "signal": "GND", "voltage": "0 V", "gauge_awg": "22", "colour": "black", "length_mm": "70", "connector": "solder", "crosses_neck": "no", "basis_and_note": "Length assumed. Beside B27"}, {"id": "B27", "from_part": "Guard board", "from_pin": "GND rail", "to_part": "Base board", "to_pin": "GND rail", "signal": "GND", "voltage": "0 V", "gauge_awg": "22", "colour": "black", "length_mm": "70", "connector": "solder", "crosses_neck": "no", "basis_and_note": "Length assumed. Beside B10"}, {"id": "B26", "from_part": "Guard board", "from_pin": "5 V rail", "to_part": "Fuse F4 (4 A)", "to_pin": "one end", "signal": "5V", "voltage": "5 V", "gauge_awg": "22", "colour": "red", "length_mm": "35", "connector": "solder + heat-shrink", "crosses_neck": "no", "basis_and_note": "Length assumed. F4 sits in the wire, under heat-shrink"}, {"id": "B30", "from_part": "Fuse F4 (4 A)", "from_pin": "other end", "to_part": "Base board", "to_pin": "head's 5 V pads", "signal": "5V_HEAD", "voltage": "5 V", "gauge_awg": "22", "colour": "red", "length_mm": "35", "connector": "solder + heat-shrink / solder", "crosses_neck": "no", "basis_and_note": "Length assumed. Feeds only N1 and N2, so everything in the head"}, {"id": "B11", "from_part": "Base board", "from_pin": "fuse F1 (0.5 A), far end", "to_part": "Privacy switch", "to_pin": "side 2, middle", "signal": "5V_F1", "voltage": "5 V", "gauge_awg": "22", "colour": "red", "length_mm": "90", "connector": "solder + heat-shrink", "crosses_neck": "no", "basis_and_note": "Length assumed. F1 is fed from the 5 V rail"}, {"id": "B12", "from_part": "Privacy switch", "from_pin": "side 2, PRIVATE", "to_part": "Base board", "to_pin": "red-light corner (R3 and D2)", "signal": "5V_PRIVATE", "voltage": "0 V in LIVE, 5 V in PRIVATE", "gauge_awg": "26", "colour": "white", "length_mm": "90", "connector": "solder + heat-shrink", "crosses_neck": "no", "basis_and_note": "Length assumed. "}, {"id": "B13", "from_part": "Base board", "from_pin": "R3 330 ohm, far end", "to_part": "Red light", "to_pin": "long leg (+)", "signal": "LED", "voltage": "about 2 V in PRIVATE", "gauge_awg": "26", "colour": "white", "length_mm": "80", "connector": "solder + heat-shrink", "crosses_neck": "no", "basis_and_note": "Length assumed. About 9 mA (calculated)"}, {"id": "B14", "from_part": "Red light", "from_pin": "short leg (-)", "to_part": "Base board", "to_pin": "GND rail", "signal": "GND", "voltage": "0 V", "gauge_awg": "26", "colour": "black", "length_mm": "80", "connector": "solder + heat-shrink", "crosses_neck": "no", "basis_and_note": "Length assumed. "}, {"id": "B15", "from_part": "Base board", "from_pin": "5 V rail", "to_part": "Fuse F5 (0.5 A)", "to_pin": "one end", "signal": "5V", "voltage": "5 V", "gauge_awg": "22", "colour": "red", "length_mm": "45", "connector": "solder / solder + heat-shrink", "crosses_neck": "no", "basis_and_note": "Length assumed. F5 sits in the wire, under heat-shrink"}, {"id": "B31", "from_part": "Fuse F5 (0.5 A)", "from_pin": "other end", "to_part": "Light ring", "to_pin": "+5V", "signal": "5V_RING", "voltage": "5 V", "gauge_awg": "22", "colour": "red", "length_mm": "65", "connector": "solder + heat-shrink / solder", "crosses_neck": "no", "basis_and_note": "Length assumed. 470 uF capacitor sits at this spot, stripe to GND"}, {"id": "B16", "from_part": "Base board", "from_pin": "GND rail", "to_part": "Light ring", "to_pin": "GND", "signal": "GND", "voltage": "0 V", "gauge_awg": "22", "colour": "black", "length_mm": "80", "connector": "solder", "crosses_neck": "no", "basis_and_note": "Length assumed. "}, {"id": "B17", "from_part": "Base board", "from_pin": "R4 330 ohm (level shifter pin 3)", "to_part": "Light ring", "to_pin": "data in (follow the arrow)", "signal": "RING_5V", "voltage": "5 V pulses", "gauge_awg": "26", "colour": "blue", "length_mm": "80", "connector": "solder", "crosses_neck": "no", "basis_and_note": "Length assumed. "}, {"id": "B18", "from_part": "Base board", "from_pin": "GND rail", "to_part": "Arm plug (spare)", "to_pin": "pin 1", "signal": "GND", "voltage": "0 V", "gauge_awg": "22", "colour": "black", "length_mm": "100", "connector": "3-pin JST EH", "crosses_neck": "no", "basis_and_note": "Length assumed. Behind the cover; nothing plugged in today"}, {"id": "B19", "from_part": "Base board", "from_pin": "fuse F2 (1.1 A), far end", "to_part": "Arm plug (spare)", "to_pin": "pin 2", "signal": "5V_F2", "voltage": "5 V", "gauge_awg": "22", "colour": "red", "length_mm": "100", "connector": "3-pin JST EH", "crosses_neck": "no", "basis_and_note": "Length assumed. F2 is fed from the 5 V rail"}, {"id": "B20", "from_part": "Wire N10", "from_pin": "splice", "to_part": "Arm plug (spare)", "to_pin": "pin 3", "signal": "ARM_DATA", "voltage": "3.3 V signal, unused", "gauge_awg": "30", "colour": "yellow", "length_mm": "100", "connector": "3-pin JST EH", "crosses_neck": "no", "basis_and_note": "Length assumed. Its other end stays open in the head"}, {"id": "B21", "from_part": "Wire N5", "from_pin": "splice", "to_part": "Microphone board", "to_pin": "USB-C, D+", "signal": "USB_MIC_DP", "voltage": "USB data", "gauge_awg": "30", "colour": "green", "length_mm": "120", "connector": "USB-C plug (Adafruit 5978)", "crosses_neck": "no", "basis_and_note": "Length assumed. Twisted with B22"}, {"id": "B22", "from_part": "Wire N6", "from_pin": "splice", "to_part": "Microphone board", "to_pin": "USB-C, D-", "signal": "USB_MIC_DM", "voltage": "USB data", "gauge_awg": "30", "colour": "white", "length_mm": "120", "connector": "USB-C plug (Adafruit 5978)", "crosses_neck": "no", "basis_and_note": "Length assumed. "}, {"id": "B23", "from_part": "Microphone board", "from_pin": "USB-C, GND", "to_part": "Base board", "to_pin": "GND rail", "signal": "GND", "voltage": "0 V", "gauge_awg": "30", "colour": "black", "length_mm": "120", "connector": "USB-C plug (Adafruit 5978)", "crosses_neck": "no", "basis_and_note": "Length assumed. NO red wire: the plug's VBUS pad stays empty, see X1"}, {"id": "B24", "from_part": "Microphone ring", "from_pin": "24-pin socket", "to_part": "Microphone board", "to_pin": "24-pin socket", "signal": "MIC_FLAT", "voltage": "low, from the board", "gauge_awg": "flat cable", "colour": "flat", "length_mm": "supplied", "connector": "24-pin flat cable", "crosses_neck": "no", "basis_and_note": "Vendor cable"}, {"id": "B25", "from_part": "Microphone board", "from_pin": "speaker pads", "to_part": "Speaker", "to_pin": "its two wires", "signal": "SPEAKER", "voltage": "sound, up to about 12 V", "gauge_awg": "supplied", "colour": "its own two wires", "length_mm": "200", "connector": "solder to the pads beside the speaker socket", "crosses_neck": "no", "basis_and_note": "Vendor: Same Sky L200 = 200 mm, bare ends. Seeed keeps solder pads for this"}, {"id": "N1", "from_part": "Base board", "from_pin": "head's 5 V pads", "to_part": "Head board", "to_pin": "J1 pin 1", "signal": "5V_HEAD", "voltage": "5 V", "gauge_awg": "22", "colour": "red", "length_mm": "450", "connector": "soldered below / JST XH 4-pin above", "crosses_neck": "YES", "basis_and_note": "Length assumed"}, {"id": "N2", "from_part": "Base board", "from_pin": "head's 5 V pads", "to_part": "Head board", "to_pin": "J1 pin 2", "signal": "5V_HEAD", "voltage": "5 V", "gauge_awg": "22", "colour": "red", "length_mm": "450", "connector": "soldered below / JST XH 4-pin above", "crosses_neck": "YES", "basis_and_note": "Length assumed"}, {"id": "N3", "from_part": "Base board", "from_pin": "GND rail", "to_part": "Head board", "to_pin": "J1 pin 3", "signal": "GND", "voltage": "0 V", "gauge_awg": "22", "colour": "black", "length_mm": "450", "connector": "soldered below / JST XH 4-pin above", "crosses_neck": "YES", "basis_and_note": "Length assumed"}, {"id": "N4", "from_part": "Base board", "from_pin": "GND rail", "to_part": "Head board", "to_pin": "J1 pin 4", "signal": "GND", "voltage": "0 V", "gauge_awg": "22", "colour": "black", "length_mm": "450", "connector": "soldered below / JST XH 4-pin above", "crosses_neck": "YES", "basis_and_note": "Length assumed"}, {"id": "N5", "from_part": "Wire B21 (microphone board D+)", "from_pin": "splice", "to_part": "Head board", "to_pin": "J2 pin 5", "signal": "USB_MIC_DP", "voltage": "USB data", "gauge_awg": "30", "colour": "green", "length_mm": "450", "connector": "soldered splice / JST XH 6-pin above", "crosses_neck": "YES", "basis_and_note": "Length assumed. Twist with N6, about one turn a centimetre"}, {"id": "N6", "from_part": "Wire B22 (microphone board D-)", "from_pin": "splice", "to_part": "Head board", "to_pin": "J2 pin 6", "signal": "USB_MIC_DM", "voltage": "USB data", "gauge_awg": "30", "colour": "white", "length_mm": "450", "connector": "soldered splice / JST XH 6-pin above", "crosses_neck": "YES", "basis_and_note": "Length assumed. "}, {"id": "N7", "from_part": "Privacy switch", "from_pin": "side 2, LIVE", "to_part": "Head board", "to_pin": "J2 pin 1", "signal": "CAM5V", "voltage": "5 V in LIVE, 0 V in PRIVATE", "gauge_awg": "26", "colour": "orange", "length_mm": "450", "connector": "solder / JST XH 6-pin above", "crosses_neck": "YES", "basis_and_note": "Length assumed. Dead in PRIVATE. Behind fuse F1"}, {"id": "N8", "from_part": "Head board", "from_pin": "J2 pin 3", "to_part": "Base board", "to_pin": "level shifter pin 2 (10 k to GND here)", "signal": "RING_3V3", "voltage": "3.3 V pulses", "gauge_awg": "30", "colour": "blue", "length_mm": "450", "connector": "JST XH 6-pin above / solder", "crosses_neck": "YES", "basis_and_note": "Length assumed. "}, {"id": "N9", "from_part": "Base board", "from_pin": "sense point (between R5 10 k and R6 22 k)", "to_part": "Head board", "to_pin": "J2 pin 2", "signal": "SENSE", "voltage": "0 V in LIVE, about 3.1 V in PRIVATE", "gauge_awg": "30", "colour": "purple", "length_mm": "450", "connector": "solder / JST XH 6-pin above", "crosses_neck": "YES", "basis_and_note": "Length assumed. Voltage calculated"}, {"id": "N10", "from_part": "Wire B20 (arm plug pin 3)", "from_pin": "splice", "to_part": "Head board", "to_pin": "J2 pin 4", "signal": "ARM_DATA", "voltage": "3.3 V signal, unused", "gauge_awg": "30", "colour": "yellow", "length_mm": "450", "connector": "soldered splice / JST XH 6-pin above", "crosses_neck": "YES", "basis_and_note": "Needed by the arm plug. Link JP1 on the head board stays open"}, {"id": "H01", "from_part": "Head board", "from_pin": "5 V rail", "to_part": "CM5-NANO-B", "to_pin": "header pin 2", "signal": "5V_HEAD", "voltage": "5 V", "gauge_awg": "26", "colour": "red", "length_mm": "75", "connector": "2 x 10 housing (Pololu 1917), hole 7 blocked", "crosses_neck": "no", "basis_and_note": "Half of a ready-crimped ribbon lead (Pololu 4575, 150 mm cut in two). Its page does not list the ten colours: usual rainbow assumed"}, {"id": "H02", "from_part": "Head board", "from_pin": "5 V rail", "to_part": "CM5-NANO-B", "to_pin": "header pin 4", "signal": "5V_HEAD", "voltage": "5 V", "gauge_awg": "26", "colour": "red", "length_mm": "75", "connector": "2 x 10 housing (Pololu 1917), hole 7 blocked", "crosses_neck": "no", "basis_and_note": "Half of a ready-crimped ribbon lead (Pololu 4575, 150 mm cut in two). Its page does not list the ten colours: usual rainbow assumed"}, {"id": "H03", "from_part": "Head board", "from_pin": "GND rail", "to_part": "CM5-NANO-B", "to_pin": "header pin 6", "signal": "GND", "voltage": "0 V", "gauge_awg": "26", "colour": "black", "length_mm": "75", "connector": "2 x 10 housing (Pololu 1917), hole 7 blocked", "crosses_neck": "no", "basis_and_note": "Half of a ready-crimped ribbon lead (Pololu 4575, 150 mm cut in two). Its page does not list the ten colours: usual rainbow assumed"}, {"id": "H04", "from_part": "Head board", "from_pin": "GND rail", "to_part": "CM5-NANO-B", "to_pin": "header pin 9", "signal": "GND", "voltage": "0 V", "gauge_awg": "26", "colour": "black", "length_mm": "75", "connector": "2 x 10 housing (Pololu 1917), hole 7 blocked", "crosses_neck": "no", "basis_and_note": "Half of a ready-crimped ribbon lead (Pololu 4575, 150 mm cut in two). Its page does not list the ten colours: usual rainbow assumed"}, {"id": "H05", "from_part": "CM5-NANO-B", "from_pin": "header pin 8 (GPIO 14, TX)", "to_part": "Head board", "to_pin": "R1 1 k, to the servo line", "signal": "SERVO_TX", "voltage": "3.3 V signal", "gauge_awg": "26", "colour": "brown", "length_mm": "75", "connector": "2 x 10 housing (Pololu 1917), hole 7 blocked", "crosses_neck": "no", "basis_and_note": "Half of a ready-crimped ribbon lead (Pololu 4575, 150 mm cut in two). Its page does not list the ten colours: usual rainbow assumed"}, {"id": "H06", "from_part": "CM5-NANO-B", "from_pin": "header pin 10 (GPIO 15, RX)", "to_part": "Head board", "to_pin": "servo line, direct", "signal": "SERVO_DATA", "voltage": "3.3 V signal", "gauge_awg": "26", "colour": "yellow", "length_mm": "75", "connector": "2 x 10 housing (Pololu 1917), hole 7 blocked", "crosses_neck": "no", "basis_and_note": "Half of a ready-crimped ribbon lead (Pololu 4575, 150 mm cut in two). Its page does not list the ten colours: usual rainbow assumed"}, {"id": "H07", "from_part": "Head board", "from_pin": "R8 1 k, from J2 pin 2", "to_part": "CM5-NANO-B", "to_pin": "header pin 11 (GPIO 17)", "signal": "SENSE_PIN", "voltage": "0 or about 3.1 V", "gauge_awg": "26", "colour": "purple", "length_mm": "75", "connector": "2 x 10 housing (Pololu 1917), hole 7 blocked", "crosses_neck": "no", "basis_and_note": "Half of a ready-crimped ribbon lead (Pololu 4575, 150 mm cut in two). Its page does not list the ten colours: usual rainbow assumed"}, {"id": "H08", "from_part": "CM5-NANO-B", "from_pin": "header pin 19 (GPIO 10, SPI)", "to_part": "Head board", "to_pin": "R7 330 ohm, to J2 pin 3", "signal": "RING_PIN", "voltage": "3.3 V pulses", "gauge_awg": "26", "colour": "blue", "length_mm": "75", "connector": "2 x 10 housing (Pololu 1917), hole 7 blocked", "crosses_neck": "no", "basis_and_note": "Half of a ready-crimped ribbon lead (Pololu 4575, 150 mm cut in two). Its page does not list the ten colours: usual rainbow assumed"}, {"id": "H09", "from_part": "CM5-NANO-B", "from_pin": "header pin 12 (GPIO 18)", "to_part": "Head board", "to_pin": "R9 330 ohm", "signal": "BUZZ_PIN", "voltage": "3.3 V tone", "gauge_awg": "26", "colour": "white", "length_mm": "75", "connector": "2 x 10 housing (Pololu 1917), hole 7 blocked", "crosses_neck": "no", "basis_and_note": "Half of a ready-crimped ribbon lead (Pololu 4575, 150 mm cut in two). Its page does not list the ten colours: usual rainbow assumed"}, {"id": "H10", "from_part": "Head board", "from_pin": "R9 330 ohm, far end", "to_part": "Buzzer (piezo type)", "to_pin": "either leg", "signal": "BUZZ", "voltage": "3.3 V tone", "gauge_awg": "26", "colour": "white", "length_mm": "60", "connector": "solder", "crosses_neck": "no", "basis_and_note": "Length assumed. "}, {"id": "H11", "from_part": "Buzzer (piezo type)", "from_pin": "other leg", "to_part": "Head board", "to_pin": "GND rail", "signal": "GND", "voltage": "0 V", "gauge_awg": "26", "colour": "black", "length_mm": "60", "connector": "solder", "crosses_neck": "no", "basis_and_note": "Length assumed. "}, {"id": "H12", "from_part": "Head board", "from_pin": "5 V rail", "to_part": "Screen", "to_pin": "Power micro-USB, 5 V", "signal": "5V_HEAD", "voltage": "5 V", "gauge_awg": "22", "colour": "red", "length_mm": "180", "connector": "solder / Adafruit 1826 plug without its shell", "crosses_neck": "no", "basis_and_note": "Length assumed. Vendor: 5 V, 440 mA"}, {"id": "H13", "from_part": "Head board", "from_pin": "GND rail", "to_part": "Screen", "to_pin": "Power micro-USB, GND", "signal": "GND", "voltage": "0 V", "gauge_awg": "22", "colour": "black", "length_mm": "180", "connector": "solder / Adafruit 1826 plug without its shell", "crosses_neck": "no", "basis_and_note": "Length assumed. Only the two outer contacts of the plug are used"}, {"id": "H14", "from_part": "CM5-NANO-B", "from_pin": "mini HDMI", "to_part": "Screen", "to_pin": "HDMI", "signal": "HDMI", "voltage": "picture", "gauge_awg": "flat ribbon", "colour": "flat", "length_mm": "200", "connector": "Waveshare DIY parts 22623 + ribbon 14721 + 14527", "crosses_neck": "no", "basis_and_note": "Vendor: 200 mm. Its makers state no resolution limit: test at full resolution on the bench"}, {"id": "H15", "from_part": "USB hub", "from_pin": "port 1, D+", "to_part": "Screen", "to_pin": "Touch micro-USB, D+", "signal": "USB_TOUCH_DP", "voltage": "USB data", "gauge_awg": "30", "colour": "green", "length_mm": "180", "connector": "solder / Adafruit 1826 plug", "crosses_neck": "no", "basis_and_note": "Length assumed. "}, {"id": "H16", "from_part": "USB hub", "from_pin": "port 1, D-", "to_part": "Screen", "to_pin": "Touch micro-USB, D-", "signal": "USB_TOUCH_DM", "voltage": "USB data", "gauge_awg": "30", "colour": "white", "length_mm": "180", "connector": "solder / Adafruit 1826 plug", "crosses_neck": "no", "basis_and_note": "Length assumed. "}, {"id": "H17", "from_part": "USB hub", "from_pin": "port 1, GND", "to_part": "Screen", "to_pin": "Touch micro-USB, GND", "signal": "GND", "voltage": "0 V", "gauge_awg": "30", "colour": "black", "length_mm": "180", "connector": "solder / Adafruit 1826 plug", "crosses_neck": "no", "basis_and_note": "Length assumed. NO red wire: leave the plug's 5 V contact empty, see test T3"}, {"id": "H18", "from_part": "CM5-NANO-B", "from_pin": "USB-A, 5 V", "to_part": "USB hub", "to_pin": "USBHOST hole 5V", "signal": "USB_UP_5V", "voltage": "5 V", "gauge_awg": "30", "colour": "red", "length_mm": "150", "connector": "Adafruit 1827 plug without its shell / solder", "crosses_neck": "no", "basis_and_note": "Length assumed. The only USB link in the robot that has a red wire. Carries about 0.15 A"}, {"id": "H34", "from_part": "CM5-NANO-B", "from_pin": "USB-A, D+", "to_part": "USB hub", "to_pin": "USBHOST hole D+", "signal": "USB_UP_DP", "voltage": "USB data", "gauge_awg": "30", "colour": "green", "length_mm": "150", "connector": "Adafruit 1827 plug without its shell / solder", "crosses_neck": "no", "basis_and_note": "Length assumed. Twisted with H35"}, {"id": "H35", "from_part": "CM5-NANO-B", "from_pin": "USB-A, D-", "to_part": "USB hub", "to_pin": "USBHOST hole D-", "signal": "USB_UP_DM", "voltage": "USB data", "gauge_awg": "30", "colour": "white", "length_mm": "150", "connector": "Adafruit 1827 plug without its shell / solder", "crosses_neck": "no", "basis_and_note": "Length assumed. "}, {"id": "H36", "from_part": "CM5-NANO-B", "from_pin": "USB-A, GND", "to_part": "USB hub", "to_pin": "USBHOST hole GND", "signal": "GND", "voltage": "0 V", "gauge_awg": "30", "colour": "black", "length_mm": "150", "connector": "Adafruit 1827 plug without its shell / solder", "crosses_neck": "no", "basis_and_note": "Length assumed. The hub's own USB-C socket is the same input: never use both"}, {"id": "H19", "from_part": "USB hub", "from_pin": "port 2, D+", "to_part": "Head board", "to_pin": "J2 pin 5", "signal": "USB_MIC_DP", "voltage": "USB data", "gauge_awg": "30", "colour": "green", "length_mm": "100", "connector": "solder", "crosses_neck": "no", "basis_and_note": "Length assumed. Twisted with H20"}, {"id": "H20", "from_part": "USB hub", "from_pin": "port 2, D-", "to_part": "Head board", "to_pin": "J2 pin 6", "signal": "USB_MIC_DM", "voltage": "USB data", "gauge_awg": "30", "colour": "white", "length_mm": "100", "connector": "solder", "crosses_neck": "no", "basis_and_note": "Length assumed. "}, {"id": "H21", "from_part": "USB hub", "from_pin": "port 2, GND", "to_part": "Head board", "to_pin": "GND rail", "signal": "GND", "voltage": "0 V", "gauge_awg": "26", "colour": "black", "length_mm": "100", "connector": "solder", "crosses_neck": "no", "basis_and_note": "Length assumed. "}, {"id": "H22", "from_part": "USB hub", "from_pin": "port 3, D+", "to_part": "Camera (XIAO)", "to_pin": "USB-C, D+", "signal": "USB_CAM_DP", "voltage": "USB data", "gauge_awg": "30", "colour": "green", "length_mm": "120", "connector": "solder / USB-C plug (Adafruit 5978)", "crosses_neck": "no", "basis_and_note": "Length assumed. "}, {"id": "H23", "from_part": "USB hub", "from_pin": "port 3, D-", "to_part": "Camera (XIAO)", "to_pin": "USB-C, D-", "signal": "USB_CAM_DM", "voltage": "USB data", "gauge_awg": "30", "colour": "white", "length_mm": "120", "connector": "solder / USB-C plug (Adafruit 5978)", "crosses_neck": "no", "basis_and_note": "Length assumed. "}, {"id": "H24", "from_part": "USB hub", "from_pin": "port 3, GND", "to_part": "Camera (XIAO)", "to_pin": "USB-C, GND", "signal": "GND", "voltage": "0 V", "gauge_awg": "30", "colour": "black", "length_mm": "120", "connector": "solder / USB-C plug (Adafruit 5978)", "crosses_neck": "no", "basis_and_note": "Length assumed. NO red wire. The plug's VBUS pad is LIVE from inside the XIAO (its 5V pin is the same wire): cover it"}, {"id": "H25", "from_part": "Head board", "from_pin": "D1 1N5817, stripe end (from J2 pin 1)", "to_part": "Camera (XIAO)", "to_pin": "pin 5V", "signal": "CAM5V_D", "voltage": "about 4.1 to 4.7 V in LIVE, 0 V in PRIVATE", "gauge_awg": "26", "colour": "orange", "length_mm": "120", "connector": "solder", "crosses_neck": "no", "basis_and_note": "Length assumed. Dead in PRIVATE. Voltage calculated"}, {"id": "H26", "from_part": "Camera (XIAO)", "from_pin": "pin GND", "to_part": "Head board", "to_pin": "GND rail", "signal": "GND", "voltage": "0 V", "gauge_awg": "26", "colour": "black", "length_mm": "120", "connector": "solder", "crosses_neck": "no", "basis_and_note": "Length assumed. "}, {"id": "H27", "from_part": "Head board", "from_pin": "servo socket J3 pin 1", "to_part": "Tilt servo (ID 2)", "to_pin": "socket A pin 1", "signal": "GND", "voltage": "0 V", "gauge_awg": "21 (Vendor)", "colour": "supplied", "length_mm": "180", "connector": "servo's own cable, 3-pin JST EH", "crosses_neck": "no", "basis_and_note": "Pin order from ROBOTIS: 1 GND, 2 VDD, 3 DATA"}, {"id": "H28", "from_part": "Head board", "from_pin": "servo socket J3 pin 2", "to_part": "Tilt servo (ID 2)", "to_pin": "socket A pin 2", "signal": "5V_HEAD", "voltage": "5 V", "gauge_awg": "21 (Vendor)", "colour": "supplied", "length_mm": "180", "connector": "servo's own cable, 3-pin JST EH", "crosses_neck": "no", "basis_and_note": "Pin order from ROBOTIS: 1 GND, 2 VDD, 3 DATA"}, {"id": "H29", "from_part": "Head board", "from_pin": "servo socket J3 pin 3", "to_part": "Tilt servo (ID 2)", "to_pin": "socket A pin 3", "signal": "SERVO_DATA", "voltage": "3.3 V signal", "gauge_awg": "21 (Vendor)", "colour": "supplied", "length_mm": "180", "connector": "servo's own cable, 3-pin JST EH", "crosses_neck": "no", "basis_and_note": "Pin order from ROBOTIS: 1 GND, 2 VDD, 3 DATA"}, {"id": "H30", "from_part": "Tilt servo (ID 2)", "from_pin": "socket B pin 1", "to_part": "Pan servo (ID 1)", "to_pin": "socket A pin 1", "signal": "GND", "voltage": "0 V", "gauge_awg": "21 (Vendor)", "colour": "supplied", "length_mm": "180", "connector": "servo's own cable, 3-pin JST EH", "crosses_neck": "no", "basis_and_note": "The pan servo sits in the neck and turns with the head"}, {"id": "H31", "from_part": "Tilt servo (ID 2)", "from_pin": "socket B pin 2", "to_part": "Pan servo (ID 1)", "to_pin": "socket A pin 2", "signal": "5V_HEAD", "voltage": "5 V", "gauge_awg": "21 (Vendor)", "colour": "supplied", "length_mm": "180", "connector": "servo's own cable, 3-pin JST EH", "crosses_neck": "no", "basis_and_note": "The pan servo sits in the neck and turns with the head"}, {"id": "H32", "from_part": "Tilt servo (ID 2)", "from_pin": "socket B pin 3", "to_part": "Pan servo (ID 1)", "to_pin": "socket A pin 3", "signal": "SERVO_DATA", "voltage": "3.3 V signal", "gauge_awg": "21 (Vendor)", "colour": "supplied", "length_mm": "180", "connector": "servo's own cable, 3-pin JST EH", "crosses_neck": "no", "basis_and_note": "The pan servo sits in the neck and turns with the head"}, {"id": "H33", "from_part": "Cooler (fan)", "from_pin": "4-pin plug", "to_part": "CM5-NANO-B", "to_pin": "fan plug", "signal": "FAN", "voltage": "5 V and speed signal", "gauge_awg": "supplied", "colour": "supplied", "length_mm": "125", "connector": "4-pin JST SH", "crosses_neck": "no", "basis_and_note": "Waveshare CM5-FAN-3007-B-5V, 4 wires, 125 mm (Vendor); plug type not named there"}, {"id": "X1", "from_part": "Privacy switch", "from_pin": "side 2, LIVE (same point as N7)", "to_part": "Microphone board", "to_pin": "USB-C plug, VBUS pad, through 10 k", "signal": "VBUS_SENSE", "voltage": "up to 5 V in LIVE, 0 V in PRIVATE", "gauge_awg": "30", "colour": "orange", "length_mm": "120", "connector": "solder", "crosses_neck": "no", "basis_and_note": "DO NOT FIT unless test T4b fails. Passes 0.5 mA at most (calculated)"}], k=Object.keys(W[0]);
+const list=()=>{const q=$('find').value.toLowerCase().trim(); $('wires').innerHTML=W.filter(w=>!q||k.some(x=>String(w[x]).toLowerCase().includes(q))).map(w=>`<tr><td><b>${esc(w.id)}</b></td><td>${esc(w.from_part)}<small>${esc(w.from_pin)}</small></td><td>${esc(w.to_part)}<small>${esc(w.to_pin)}</small></td><td>${esc(w.signal)}<small>${esc(w.voltage)}</small></td><td>${esc(w.colour)}<small>${/^\d/.test(w.gauge_awg)?esc(w.gauge_awg)+' AWG':esc(w.gauge_awg)}</small></td><td>${/^\d+$/.test(w.length_mm)?esc(w.length_mm)+' mm':esc(w.length_mm)}</td></tr>`).join('')||'<tr><td colspan="6">No wire matches that.</td></tr>'};
+$('find').addEventListener('input',list); list();
+addEventListener('hashchange',()=>show(false)); show(true);
+}
+</script>
+</body>
+</html>
