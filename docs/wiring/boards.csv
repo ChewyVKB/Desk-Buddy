@@ -31,13 +31,13 @@ base,part,R6,1,l6,GND,22 k
 base,part,R6,2,l9,SENSE,22 k
 base,part,R3,1,j11,5V_PRIVATE,330 ohm
 base,part,R3,2,m11,LED,330 ohm
-base,wire,B07,,e6,5V,
-base,wire,B08,,e7,5V,
-base,wire,N1,,d6,5V,
-base,wire,N2,,d7,5V,
-base,wire,B15,,e8,5V,
-base,wire,B09,,g5,GND,
-base,wire,B10,,g6,GND,
+base,wire,B08,,e8,5V,
+base,wire,B15,,f6,5V,
+base,wire,B30,,e6,5V_HEAD,
+base,wire,N1,,d6,5V_HEAD,
+base,wire,N2,,d7,5V_HEAD,
+base,wire,B10,,g5,GND,
+base,wire,B27,,g6,GND,
 base,wire,N3,,g7,GND,
 base,wire,N4,,g8,GND,
 base,wire,B16,,g9,GND,
@@ -52,33 +52,32 @@ base,wire,N8,,h5,RING_3V3,
 base,wire,B17,,i9,RING_5V,
 base,wire,N9,,l10,SENSE,
 base,bridge,S1,,f4 f5 f6 f7 f8 f9,5V,"THICK: bare tinned 22 AWG wire, soldered at every hole"
-base,bridge,S2,,d6 e6 f6,5V,"THICK: bare tinned 22 AWG wire, soldered at every hole"
-base,bridge,S3,,d7 e7 f7,5V,"THICK: bare tinned 22 AWG wire, soldered at every hole"
+base,bridge,S2,,e8 f8,5V,"THICK: bare tinned 22 AWG wire, soldered at every hole"
+base,bridge,S3,,d6 e6 e7 d7,5V_HEAD,"THICK: bare tinned 22 AWG wire, soldered at every hole"
 base,bridge,S4,,g4 g5 g6 g7 g8 g9 g10,GND,"THICK: bare tinned 22 AWG wire, soldered at every hole"
-base,bridge,S5,,e8 f8,5V,solder or a thin bare wire
-base,bridge,S6,,f4 f3 g3 g2,5V,solder or a thin bare wire
-base,bridge,S7,,g2 h2 i2 j2 k2 l2,5V,solder or a thin bare wire
-base,bridge,S8,,g1 g2,5V,solder or a thin bare wire
-base,bridge,S9,,h1 h2,5V,solder or a thin bare wire
-base,bridge,S10,,i1 i2,5V,solder or a thin bare wire
-base,bridge,S11,,k1 k2,5V,solder or a thin bare wire
-base,bridge,S12,,l1 l2,5V,solder or a thin bare wire
-base,bridge,S13,,k2 k3 k4 k5,5V,solder or a thin bare wire
-base,bridge,S14,,j4 k4,5V,solder or a thin bare wire
-base,bridge,S15,,g7 h7 i7 j7 k7 l7,GND,solder or a thin bare wire
-base,bridge,S16,,l7 l6 l5 m5 m4,GND,solder or a thin bare wire
-base,bridge,S17,,g9 h9 h10 h11,GND,solder or a thin bare wire
-base,bridge,S18,,f1 f2,5V_F2,solder or a thin bare wire
-base,bridge,S19,,f11 g11,5V_F1,solder or a thin bare wire
-base,bridge,S20,,h4 h5 h6,RING_3V3,solder or a thin bare wire
-base,bridge,S21,,i4 i5,RING_OUT,solder or a thin bare wire
-base,bridge,S22,,i8 i9,RING_5V,solder or a thin bare wire
-base,bridge,S23,,j6 k6,SENSE_A,solder or a thin bare wire
-base,bridge,S24,,k9 l9 l10,SENSE,solder or a thin bare wire
-base,bridge,S25,,j9 j10 j11,5V_PRIVATE,solder or a thin bare wire
-base,bridge,S26,,m11 n11,LED,solder or a thin bare wire
-head,part,J1,1,b2,5V,"JST XH 4-pin socket, the wall with the two slots toward the upper edge"
-head,part,J1,2,c2,5V,"JST XH 4-pin socket, the wall with the two slots toward the upper edge"
+base,bridge,S5,,f4 f3 g3 g2,5V,solder or a thin bare wire
+base,bridge,S6,,g2 h2 i2 j2 k2 l2,5V,solder or a thin bare wire
+base,bridge,S7,,g1 g2,5V,solder or a thin bare wire
+base,bridge,S8,,h1 h2,5V,solder or a thin bare wire
+base,bridge,S9,,i1 i2,5V,solder or a thin bare wire
+base,bridge,S10,,k1 k2,5V,solder or a thin bare wire
+base,bridge,S11,,l1 l2,5V,solder or a thin bare wire
+base,bridge,S12,,k2 k3 k4 k5,5V,solder or a thin bare wire
+base,bridge,S13,,j4 k4,5V,solder or a thin bare wire
+base,bridge,S14,,g7 h7 i7 j7 k7 l7,GND,solder or a thin bare wire
+base,bridge,S15,,l7 l6 l5 m5 m4,GND,solder or a thin bare wire
+base,bridge,S16,,g9 h9 h10 h11,GND,solder or a thin bare wire
+base,bridge,S17,,f1 f2,5V_F2,solder or a thin bare wire
+base,bridge,S18,,f11 g11,5V_F1,solder or a thin bare wire
+base,bridge,S19,,h4 h5 h6,RING_3V3,solder or a thin bare wire
+base,bridge,S20,,i4 i5,RING_OUT,solder or a thin bare wire
+base,bridge,S21,,i8 i9,RING_5V,solder or a thin bare wire
+base,bridge,S22,,j6 k6,SENSE_A,solder or a thin bare wire
+base,bridge,S23,,k9 l9 l10,SENSE,solder or a thin bare wire
+base,bridge,S24,,j9 j10 j11,5V_PRIVATE,solder or a thin bare wire
+base,bridge,S25,,m11 n11,LED,solder or a thin bare wire
+head,part,J1,1,b2,5V_HEAD,"JST XH 4-pin socket, the wall with the two slots toward the upper edge"
+head,part,J1,2,c2,5V_HEAD,"JST XH 4-pin socket, the wall with the two slots toward the upper edge"
 head,part,J1,3,d2,GND,"JST XH 4-pin socket, the wall with the two slots toward the upper edge"
 head,part,J1,4,e2,GND,"JST XH 4-pin socket, the wall with the two slots toward the upper edge"
 head,part,J2,1,h2,CAM5V,"JST XH 6-pin socket, the wall with the two slots toward the upper edge"
@@ -88,9 +87,9 @@ head,part,J2,4,k2,ARM_DATA,"JST XH 6-pin socket, the wall with the two slots tow
 head,part,J2,5,l2,USB_MIC_DP,"JST XH 6-pin socket, the wall with the two slots toward the upper edge"
 head,part,J2,6,m2,USB_MIC_DM,"JST XH 6-pin socket, the wall with the two slots toward the upper edge"
 head,part,J3,1,f9,GND,"JST EH 3-pin socket, the wall with the open corners toward the upper edge"
-head,part,J3,2,e9,5V,"JST EH 3-pin socket, the wall with the open corners toward the upper edge"
+head,part,J3,2,e9,5V_HEAD,"JST EH 3-pin socket, the wall with the open corners toward the upper edge"
 head,part,J3,3,d9,SERVO_DATA,"JST EH 3-pin socket, the wall with the open corners toward the upper edge"
-head,part,C2,plus,d6,5V,"470 uF 16 V, standing, stripe at e6"
+head,part,C2,plus,d6,5V_HEAD,"470 uF 16 V, standing, stripe at e6"
 head,part,C2,stripe,e6,GND,"470 uF 16 V, standing, stripe at e6"
 head,part,D1,plain,h4,CAM5V,"1N5817, stripe at h7"
 head,part,D1,stripe,h7,CAM5V_D,"1N5817, stripe at h7"
@@ -104,9 +103,9 @@ head,part,R9,1,k10,BUZZ_PIN,330 ohm
 head,part,R9,2,n10,BUZZ,330 ohm
 head,part,JP1,a,k4,ARM_DATA,two bare pads. Do NOT join them: that is for a future arm
 head,part,JP1,b,k5,SERVO_DATA,two bare pads. Do NOT join them: that is for a future arm
-head,wire,H01,,a4,5V,
-head,wire,H02,,b4,5V,
-head,wire,H12,,c4,5V,
+head,wire,H01,,a4,5V_HEAD,
+head,wire,H02,,b4,5V_HEAD,
+head,wire,H12,,c4,5V_HEAD,
 head,wire,H13,,e4,GND,
 head,wire,H03,,f4,GND,
 head,wire,H04,,g4,GND,
@@ -122,9 +121,9 @@ head,wire,H09,,j10,BUZZ_PIN,
 head,wire,H10,,n9,BUZZ,
 head,wire,H19,,l4,USB_MIC_DP,
 head,wire,H20,,m4,USB_MIC_DM,
-head,bridge,T1,,b2 c2 c3 c4,5V,"THICK: bare tinned 22 AWG wire, soldered at every hole"
-head,bridge,T2,,a4 b4 c4 d4,5V,"THICK: bare tinned 22 AWG wire, soldered at every hole"
-head,bridge,T3,,d4 d5 d6 d7 d8 e8 e9,5V,"THICK: bare tinned 22 AWG wire, soldered at every hole"
+head,bridge,T1,,b2 c2 c3 c4,5V_HEAD,"THICK: bare tinned 22 AWG wire, soldered at every hole"
+head,bridge,T2,,a4 b4 c4 d4,5V_HEAD,"THICK: bare tinned 22 AWG wire, soldered at every hole"
+head,bridge,T3,,d4 d5 d6 d7 d8 e8 e9,5V_HEAD,"THICK: bare tinned 22 AWG wire, soldered at every hole"
 head,bridge,T4,,d2 e2 e3 e4,GND,"THICK: bare tinned 22 AWG wire, soldered at every hole"
 head,bridge,T5,,e4 f4 g4,GND,"THICK: bare tinned 22 AWG wire, soldered at every hole"
 head,bridge,T6,,g4 g5 g6 g7 g8 g9 f9,GND,"THICK: bare tinned 22 AWG wire, soldered at every hole"
@@ -145,3 +144,26 @@ head,bridge,T20,,d10 d9,SERVO_DATA,solder or a thin bare wire
 head,bridge,T21,,n7 n8,SERVO_TX,solder or a thin bare wire
 head,bridge,T22,,j10 k10,BUZZ_PIN,solder or a thin bare wire
 head,bridge,T23,,n9 n10,BUZZ,solder or a thin bare wire
+guard,part,Q1,K,e3,GND,"BT151-500R thyristor, lying on its metal back beyond column e, on the heat cut-out. Legs straight, tips bent down"
+guard,part,Q1,A,e4,5V,"BT151-500R thyristor, lying on its metal back beyond column e, on the heat cut-out. Legs straight, tips bent down"
+guard,part,Q1,G,e5,GATE,"BT151-500R thyristor, lying on its metal back beyond column e, on the heat cut-out. Legs straight, tips bent down"
+guard,part,D3,stripe,a6,5V,"BZX79-B5V6, 5.6 V zener diode, stripe at a6"
+guard,part,D3,plain,d6,GATE,"BZX79-B5V6, 5.6 V zener diode, stripe at a6"
+guard,part,R10,1,b2,GND,220 ohm
+guard,part,R10,2,b5,GATE,220 ohm
+guard,part,C4,1,d3,GND,"100 nF, either way round, legs spread by one hole"
+guard,part,C4,2,d5,GATE,"100 nF, either way round, legs spread by one hole"
+guard,wire,B07,,a4,5V,
+guard,wire,B08,,a5,5V,
+guard,wire,B26,,c4,5V,
+guard,wire,B09,,a3,GND,
+guard,wire,B10,,a2,GND,
+guard,wire,B27,,c3,GND,
+guard,bridge,U1,,a3 b3 c3 d3 e3,GND,"THICK: bare tinned 22 AWG wire, soldered at every hole"
+guard,bridge,U2,,a2 a3,GND,"THICK: bare tinned 22 AWG wire, soldered at every hole"
+guard,bridge,U3,,b2 b3,GND,solder or a thin bare wire
+guard,bridge,U4,,a4 b4 c4 d4 e4,5V,"THICK: bare tinned 22 AWG wire, soldered at every hole"
+guard,bridge,U5,,a4 a5,5V,"THICK: bare tinned 22 AWG wire, soldered at every hole"
+guard,bridge,U6,,a5 a6,5V,solder or a thin bare wire
+guard,bridge,U7,,b5 c5 d5 e5,GATE,solder or a thin bare wire
+guard,bridge,U8,,d5 d6,GATE,solder or a thin bare wire

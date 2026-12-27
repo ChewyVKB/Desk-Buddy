@@ -1,7 +1,7 @@
 partdown 3
 // Coordinates: base frame at pan 0. Origin on the pan axis at the desk, front is -Y.
 part "Neck" {
-  material "PETG"
+  material "PC"
   color "#2b2d30"
   made by print(walls: 5, infill: 100)
   param lean = 5 deg in 4..6 deg "Lean of the tilt servo"
@@ -58,15 +58,25 @@ part "Neck" {
   // opening for the horn, and the hole for the wires
   sketch horn_plan on xy(19.2 mm) { horn = slot(from: [0, 0], to: [40 mm, 0], width: 17.4 mm)
     mouth = rect(20 mm, 20.4 mm, center: [31.6 mm, 0])
-    wires = rect(6.3 mm, 14 mm, center: [-13.05 mm, 0], corner: 2 mm) }
+    wires = rect(6.3 mm, 16 mm, center: [-13.05 mm, 0]) }
   horn_slot = cut(horn_plan, depth: 3.2 mm)
   // more height for the loop of wires under the turntable
   sketch loop_plan on xy(18 mm) { loop_ring = circle(r: 20.6 mm) - circle(r: 10.2 mm) }
   loop_room = cut(loop_plan, depth: 2 mm)
+  // why: the wires bend over these two edges each time the head turns, so both are round
+  sketch wire_round_plan on yz(-9.9 mm) {
+    back = path([7.9 mm, 17.9 mm], line([9.5 mm, 17.9 mm]), line([9.5 mm, 18 mm]), arc([8 mm, 19.5 mm], center: [9.5 mm, 19.5 mm], way: cw), line([7.9 mm, 19.5 mm]))
+    front = mirror(back, across: y)
+    both_ends = back + front
+  }
+  wire_round = cut(wire_round_plan, depth: 6.3 mm)
   // windows for the servo plug and the wires
   sketch window_plan on xz(-5 mm) { plug = rect(21 mm, 11 mm, center: [8.5 mm, 35.5 mm], corner: 2 mm)
     wires = rect(6.7 mm, 11 mm, center: [-12.85 mm, 35.5 mm], corner: 2 mm) }
   windows = cut(window_plan, depth: 9 mm)
+  // the wires lean on the upper outer edge of their window when the head nods
+  sketch window_round_plan on yz(-9.5 mm) { edge = path([10.9 mm, 40.8 mm], line([12.6 mm, 40.8 mm]), line([12.6 mm, 42.5 mm]), line([12.4 mm, 42.5 mm]), arc([10.9 mm, 41 mm], center: [10.9 mm, 42.5 mm], way: cw)) }
+  window_round = cut(window_round_plan, depth: 6.7 mm)
   // four screws through the roof into the back of the pan servo
   sketch roof_plan on xy(47 mm) { holes = repeat(circle(d: 2.3 mm), at: grid(center: [7.5 mm, 0], count: [2, 2], step: [30 mm, 16 mm])) }
   roof_holes = cut(roof_plan, depth: 6 mm)

@@ -2,12 +2,19 @@
 import json, pathlib
 HERE = pathlib.Path(__file__).parent
 MOHM_PER_M = {20: 33.3, 22: 53.0, 24: 84.2, 26: 134.0, 30: 339.0}   # copper at 20 C, standard AWG table
-NECK_M = 0.45                                                        # length of each neck wire (assumed)
+NECK_M = 0.45                                                        # length of each neck wire (assumed, old guide)
 CONTACT = 0.020                                                      # ohm, JST XH contact after ageing (JST: 10 new, 20 aged)
 LEDS, LED_A = 70, 12.0 / 160 / 5                                     # Waveshare strip: 12 W/m, 160 lights/m -> A per light, all white
 LED_IDLE = 0.0006                                                    # A per dark light (assumed, usual WS2812B)
 EFF = 0.90                                                           # Pololu says 85 to 95 %
 MIC_W, AMP_EFF = 1.2, 0.85                                           # board electronics and amplifier (assumed)
+F3_OHM, F4_OHM, F5_OHM = 0.038 * 1.2, 0.020 * 1.2, 1.137 * 1.2      # Littelfuse 473, cold values at 3, 4 and 0.5 A; a fifth more when warm (assumed)
+K1_OHM = 0.050                                                       # heat cut-out, at most (KSD9700 sheets)
+
+def base_drop(rail, head):
+    """Lost between the regulator and the neck wires: B07, B26, F4, B30 and back through B10 + B27, B09."""
+    m = MOHM_PER_M[22] / 1000
+    return rail * m * .04 + head * (m * .07 + F4_OHM) + head * m * .07 / 2 + rail * m * .04
 
 def ring(brightness): return LEDS * (LED_A * brightness + LED_IDLE)
 
@@ -39,11 +46,13 @@ for i, case in enumerate(NAMES):
         reg_heat_w=round(in12 - rail * 5, 1), mic_w=round(mic, 1), total_w=round(in12 + mic, 1), total_12v_a=round((in12 + mic) / 12, 2),
         total_w_at_85=round(rail * 5 / .85 + mic, 1))
     out["cases"][case]["drop_mv"] = {f"{g} AWG": round(1000 * drop(head, g)) for g in (22, 24, 26)}
+    out["cases"][case]["base_drop_mv"] = round(1000 * base_drop(rail, head)); a12 = (in12 + mic) / 12
+    out["cases"][case]["f3_k1_drop_mv"], out["cases"][case]["k1_heat_w"] = round(1000 * a12 * (F3_OHM + K1_OHM)), round(a12 ** 2 * K1_OHM, 2)
     out["cases"][case]["drop_mv_one_wire_broken_22"] = round(1000 * drop(head, 22, 1))
 c = out["cases"]["limits"]
-out["head_volts_limits"] = {g: {f"regulator {v}": round(v - drop(c["neck_a"], g), 2) for v in (5.0, 4.8)} for g in (22, 24, 26)}
+out["head_volts_limits"] = {g: {f"regulator {v}": round(v - base_drop(c["rail_a"], c["neck_a"]) - drop(c["neck_a"], g), 2) for v in (5.0, 4.8)} for g in (22, 24, 26)}
 o = out["cases"]["old"]
-out["head_volts_old"] = {g: {f"regulator {v}": round(v - drop(o["neck_a"], g), 2) for v in (5.0, 4.8)} for g in (22, 24, 26)}
+out["head_volts_old"] = {g: {f"regulator {v}": round(v - base_drop(o["rail_a"], o["neck_a"]) - drop(o["neck_a"], g), 2) for v in (5.0, 4.8)} for g in (22, 24, 26)}
 # failure, but with the limit stored inside each servo (0.30 + 0.60 A)
 out["failure_with_stored_servo_limit_a"] = round(out["cases"]["failure"]["rail_a"] - 2.94 + 0.90, 2)
 out["ring_full_white_a"], out["ring_len_mm"] = round(ring(1), 2), LEDS / 160 * 1000
@@ -68,7 +77,14 @@ out["screen"] = dict(h_total=h, v_total=v, hz=round(206e6 / h / v, 2), line_khz=
 i = sum(row[3] for row in LOADS if row[0] in ("cm5", "fan", "hub"))
 out["header"] = {f"{mm} mm": dict(amps=round(i, 2), per_lead=round(i / 2, 2), wire_mv=round(1000 * i * MOHM_PER_M[26] / 1000 * mm / 1000),
                  contacts_mv_if_20_mohm=round(1000 * i * CONTACT)) for mm in (75, 90)}
-out["computer_volts_limits"] = {v: round(v - drop(c["neck_a"], 22) - i * (MOHM_PER_M[26] / 1000 * .075 + CONTACT), 2) for v in (5.2, 5.0, 4.95, 4.8)}
+out["computer_volts_limits"] = {v: round(v - base_drop(c["rail_a"], c["neck_a"]) - drop(c["neck_a"], 22) - i * (MOHM_PER_M[26] / 1000 * .075 + CONTACT), 2) for v in (5.2, 5.0, 4.95, 4.8)}
+n = out["cases"]["normal"]; out["computer_volts_normal"] = {v: round(v - base_drop(n["rail_a"], n["neck_a"]) - drop(n["neck_a"], 22) - .94 / i * i * (MOHM_PER_M[26] / 1000 * .075 + CONTACT), 2) for v in (5.2, 5.0, 4.95)}
+out["ring_v_at_limit"] = round(5.0 - LOADS[5][3] * F5_OHM, 2)
+# guard board: the zener starts to feed the gate, the thyristor fires. Zener 5.6 V +-2 % at 5 mA (BZX79-B5V6), gate 2 mA and 0.6 V typical, 15 mA and 1.5 V at most (BT151)
+def trip(vz, slope, ig, vg, r=220): i = ig + vg / r; return round(vz + (i - .005) * slope + vg, 1)
+out["guard_trips_at_v"] = dict(typical=trip(5.6, 15, .002, .6), highest=trip(5.71, 20, .015, 1.5))
+out["guard_gate_v_at_5v2"] = round(.0005 * 220, 2)                      # zener passes about 0.5 mA at most there (estimated from its curve); it takes 0.25 V to fire even at 125 C
+out["guard_heat_w"] = dict(supply_at_its_limit=round(2.25 * 1.5, 1))     # 2.25 A through 1.5 V, only if the supply does not switch off by itself
 # how much the fan may draw before 27 W is reached with the regulator at 85 %
 out["fan_a_at_27w"] = round((27 - c["mic_w"]) * .85 / 5 - (c["rail_a"] - .22), 2)
 # fallback for a board that wants to see 5 V on its USB plug: one resistor from the switched camera 5 V

@@ -17,15 +17,15 @@
   ],
   [
    "Weight",
-   "about 0.97 kg"
+   "about 0.95 kg"
   ],
   [
    "Material",
-   "PETG, 13 printed parts, 328 g"
+   "flame-retardant PC, 13 printed parts, 310 g"
   ],
   [
    "Colour",
-   "warm white with a black front"
+   "white with a black front"
   ]
  ],
  "screen": [
@@ -119,7 +119,11 @@
   ],
   [
    "Inside",
-   "5 V, 5 A regulator; fuses 0.5 A and 1.1 A"
+   "5 V, 5 A regulator"
+  ],
+  [
+   "Protection",
+   "five fuses, voltage guard, heat cut-out at 75 °C (untested)"
   ],
   [
    "PRIVATE",
@@ -129,7 +133,7 @@
  "limits": [
   [
    "Tips over at",
-   "4.1 N at the top edge (calculated)"
+   "3.9 N at the top edge (calculated)"
   ],
   [
    "Neck",
@@ -137,7 +141,7 @@
   ],
   [
    "Inside air",
-   "about 45 °C head, 48 °C base (rough estimate)"
+   "about 45 °C head, 49 °C base (rough estimate)"
   ],
   [
    "Room",
@@ -151,11 +155,11 @@
  "build": [
   [
    "Printer",
-   "180 × 180 bed, PETG"
+   "180 × 180 bed, closed, for flame-retardant PC"
   ],
   [
    "Parts",
-   "about $751, tools extra"
+   "about $830, tools extra"
   ],
   [
    "Skills",

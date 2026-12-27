@@ -2,11 +2,11 @@
 
 Nothing is built or tested. Labels: **V** = the maker says so (number = link at the end), **C** = calculated (`budget.py`), **A** = assumed. Nothing is measured yet.
 
-Drawings: `wiring.svg`, `power.svg`, `pinout.svg`, `boards.svg`. All 71 wires: `connections.csv`. Table and drawings use the colours of the wires on the parts list.
+Drawings: `wiring.svg`, `power.svg`, `pinout.svg`, `boards.svg`. All 77 wires: `connections.csv`. Table and drawings use the colours of the wires on the parts list.
 
 ## 1. How it is put together
 
-- **Base:** wall supply, HUSB238, Pololu regulator, privacy switch, microphone board with speaker, light ring, arm plug, **base board**.
+- **Base:** wall supply, HUSB238, fuse F3, heat cut-out K1, Pololu regulator, **guard board**, privacy switch, microphone board with speaker, light ring, arm plug, **base board**.
 - **Neck:** ten wires, about 5.1 mm thick together (C).
 - **Head:** computer (CM5 on CM5-NANO-B), screen, USB hub, camera, two servos, buzzer, **head board**.
 
@@ -20,6 +20,9 @@ Drawings: `wiring.svg`, `power.svg`, `pinout.svg`, `boards.svg`. All 71 wires: `
 | D1, C2 (head) | 1N5817, 470 µF | camera 5 V one way only; steady 5 V |
 | J1, J2, J3 (head) | XH 4-pin, XH 6-pin, EH 3-pin | neck power, neck signals, servos |
 | JP1 (head) | open link | joins the arm's data wire one day |
+| Q1, D3, R10, C4 (guard) | BT151-500R, BZX79-B5V6, 220 Ω, 100 nF | shorts the 5 V rail if it ever climbs above about 6.3 V |
+| F3, F4, F5 (in the wires) | slow fuses 3 A, 4 A, 0.5 A | all 12 V; all 5 V of the head; the light ring |
+| K1 (in the 12 V wire) | KSD9700, 75 °C, normally closed | cuts everything when the base gets too hot |
 
 | Colour | Wire |
 |---|---|
@@ -36,6 +39,12 @@ Drawings: `wiring.svg`, `power.svg`, `pinout.svg`, `boards.svg`. All 71 wires: `
 ## 2. Power for each board
 
 **HUSB238.** It asks for 5 V and 1 A as delivered (V1). Cut 5V, bridge 12V, cut 1A, bridge 2A. The supply gives 2.25 A at 12 V (V2).
+
+**12 V path.** HUSB238 + → F3 → K1 → Pololu VIN. The wire to the privacy switch (B04) starts at the far side of K1, so nothing on 12 V skips the fuse or the cut-out. No solder board carries 12 V.
+
+**Pololu.** Five holes in one row: EN, VIN, GND, GND, VOUT (V14). One wire in each, EN stays empty. The 5 V goes to the guard board first and is shared out from there.
+
+**5 V path.** Pololu → guard board → base board (B08), and → F4 → base board, separate pads (B26, B30). Only the two red neck wires start at those pads. F5 sits in the red wire of the light ring.
 
 **CM5-NANO-B: header pins 2, 4 (5 V) and 6, 9 (GND).** Raspberry Pi accepts 5 V there (V3); Waveshare does not mention it, so T5 checks it.
 
@@ -97,19 +106,37 @@ T4b tries both on the bench before the neck is wired.
 | Processor | 1.8 GHz | 1.8 GHz |
 | Speaker | none | **about 2 W** |
 
-**Neck (2.95 A, 45 cm, C).** 22 AWG loses 0.13 V, 26 AWG would lose 0.24 V. With the header, the computer gets 4.82 V from a 5.0 V regulator but only 4.62 V from a 4.8 V one. It warns near 4.63 V (V3). **Use a regulator that measures 4.95 V or more.**
+**Way to the head (2.95 A, C).** Guard board, F4 and base wires lose up to 0.10 V, the 45 cm of neck 0.13 V in 22 AWG (0.24 V in 26 AWG). At worst the computer gets 4.72 V from a 5.0 V regulator, 4.67 V from a 4.95 V one, 4.52 V from a 4.8 V one; normally 0.12 V more. It warns near 4.63 V (V3). **Use a regulator that measures 4.95 V or more.**
+
+**F3 and K1** lose 0.10 V of the 12 V normally, 0.19 V at worst (C). K1 warms itself by 0.05 to 0.19 W.
 
 **Start-up.** The supply gives 5 V, then 12 V. The regulator starts softly (V14), servos limp, ring dark. No surge figure is published.
 
-**Stalled servo.** At its limit: 0.11 N·m (pan), 0.21 N·m (tilt), up to 1.2 W of heat (C, from V12). The software lets go after 0.9 s. If every limit failed and both jammed, the rail would need 6.8 A and the regulator would cut back. The limits stored in the servos keep that at 4.7 A.
+**Stalled servo.** At its limit: 0.11 N·m (pan), 0.21 N·m (tilt), up to 1.2 W of heat (C, from V12). The software lets go after 0.9 s. If every limit failed and both jammed, the rail would need 6.8 A and the regulator would cut back. The limits stored in the servos keep that at 4.7 A, too little to blow F4 quickly.
 
 **Arm.** No spare watts. It needs a share of the servos' 0.9 A or a 12 V, 3 A supply.
 
 ## 5. Protection
 
-- **Fuses:** F1 for the thin camera wire in the moving neck, F2 for whatever is plugged in later. F2 is 14.0 mm high standing, so both lie flat (about 14 × 9 × 3 mm each). Supply and regulator limit themselves. Not covered: a regulator that fails and passes 12 V.
+| Fault | What is meant to stop it |
+|---|---|
+| Regulator fails and passes 12 V | **Guard board.** D3 lets current through above about 5.6 V, and near 6.2 V (7.5 V at the very latest) Q1 shorts the 5 V rail (C). The wall supply then switches off or blows F3 |
+| Short on 12 V | the supply's own limit, then **F3, 3 A slow** |
+| Rubbed or crushed neck wire | **F4, 4 A slow**, for all 5 V in the head. F1 for the camera wire |
+| Short in the light ring | **F5, 0.5 A slow** |
+| Short in a later arm | F2 |
+| Base gets too hot, for any reason | **K1** opens all 12 V at 75 ± 5 °C. It lies under Q1, so it also feels a tripped Q1 |
+| Something still burns | flame-retardant plastic (UL 94 V-0) for every printed part but the light ring |
+
+- **None of this has been tested.** The tests below come first; until all have passed, never leave the robot running alone.
+- **K1 closes again by itself** when it has cooled. If the robot dies hot and comes back later, unplug it and look for the cause.
+- **A blown F3, F4 or F5 has a cause too.** Find it before fitting a new one. Buy two of each. Never fit a bigger one.
+- **After the guard board has tripped,** unplug for a minute. If 5 V is still too high at T2, the regulator is dead.
+- **Limits of this protection:** a weak short that draws less than a fuse needs, and a bad joint that gets hot, are caught only by K1, and only in the base. The head has no cut-out of its own; the computer slows itself down when hot.
+- **K1 opens at 70 °C at the earliest.** After a long full load the base may reach about 65 °C at K1 (C, with 25 °C in the room), so a hot room could trip it.
+- **F1 and F2 lie flat** (about 14 × 9 × 3 mm each); F2 is 14.0 mm high standing.
 - **Reversed wires:** the microphone board's terminal and the light strip have no key. Check polarity every time.
-- **Strain relief:** tie the bundle above and below the neck.
+- **Neck wires:** the openings have round edges; sand them smooth. Tie the bundle above and below the neck. Look at it after the first week.
 - **Regulator:** up to 2.1 W of heat (C); two M2 posts, air around it.
 - **Buzzer:** accept the Adafruit 160. Now it is played at 880 to 1480 Hz; it is loudest near 4 kHz (V16). Changing the tones costs nothing. Shops list 60 or 70 dB at 10 cm, so 46 to 56 dB at half a metre (C). Still too quiet: move its GND leg to pin 16 through 330 Ω and drive both pins in opposition, "double the volume" (V16).
 
@@ -117,9 +144,11 @@ T4b tries both on the bench before the neck is wired.
 
 | Test | Connected | Must show |
 |---|---|---|
-| T0 | nothing powered | no beep between 12 V, 5 V, GND or neighbouring pins |
+| T0 | nothing powered | no beep between 12 V, 5 V, GND or neighbouring pins. F3, F4, F5 and K1 each beep from end to end |
+| **T0a** | K1 alone, meter on beep, hair dryer on hot | the beep stops within a few minutes and comes back when K1 has cooled |
+| **T0b** | guard board alone: 9 V battery, + through 100 Ω to 5 V, − to GND, for two seconds (the resistor gets warm) | the meter across the guard board jumps to about 1 V: it has tripped. If it shows more than 7.5 V, do not go on |
 | T1 | HUSB238 | 11.4 to 12.6 V, right way round |
-| T2 | + Pololu | 4.95 to 5.2 V |
+| T2 | + F3, K1, Pololu, guard board | 4.95 to 5.2 V at the guard board, and it stays there. Q1's pin G: under 0.3 V |
 | T3 | + screen's Power plug | 5 V on the Touch socket: no red wire. 0 V: add it |
 | T4 | + switch, base board | LIVE: 12 V, N7 5 V, N9 0 V. PRIVATE: 0, 0, about 3.1 V |
 | **T4b** | + microphone board, camera, hub (short temporary wires; hub GND joined to the base board's GND; hub on any computer through its USB-C socket) | both appear in ten out of ten switchings to LIVE, and vanish in PRIVATE |
@@ -127,10 +156,11 @@ T4b tries both on the bench before the neck is wired.
 | T6 | neck wires | each beeps only to its own end |
 | T7 | USB plugs | no beep from the hub's port 5 V pads to any wire |
 | T8 | + computer by header, hub by USBHOST | `vcgencmd get_throttled` says `0x0`; note the fan's current |
-| T9 | + ring at 0.05 | rail above 4.9 V |
+| T9 | + ring at 0.05 | rail on the base board above 4.85 V |
 | T10 | + servos, one at a time | IDs 2 and 1 answer |
-| T11 | everything busy | 2.0 A or less at 12 V, 4.7 V or more at the computer |
+| T11 | everything busy | 2.0 A or less at 12 V, 4.65 V or more at the computer |
 | T12 | PRIVATE, running, then halted | 0 V at both boards' supply and USB 5 V pads |
+| **T13** | the heat test in the build guide: closed robot, one hour of T11 in a room of 25 °C, one probe underneath at the regulator's screws, one on top of the base above them, you beside it | both below 60 °C, and the robot does not switch itself off |
 
 ## 6. Screen on Raspberry Pi OS
 
@@ -145,17 +175,19 @@ The maker's `hdmi_timings` line is ignored by today's graphics driver (V17). One
 
 **Night:** dim the picture (always works, backlight still glows), then `wlr-randr --off` (test the backlight and waking by touch). Others: DDC/CI (not mentioned by the maker), the PWM pad (solder job; use GPIO12), the ON/OFF button.
 
-## 7. Soldering the two boards
+## 7. Soldering the three boards
 
 Every hole: `boards.svg`, `boards.csv`. `check_boards.py` compares them with `connections.csv`. The board (Adafruit 4785) joins no holes, so every bridge is yours to make.
 
-1. **Cut each board from the middle of its own 40 × 60 mm piece**, so the corner holes fall away. Base: 11 rows, saw 2.3 mm outside the outer rows. Head: 10 rows, saw 0.9 mm above row 1, 1.3 mm below row 10, 1 mm outside columns a and n.
-2. Drill two 2.7 mm holes in each where drawn. Write a1 on both sides.
-3. Solder from low to high: resistors and diodes, U1, C3, sockets, C2, fuses. Then the wires. Clip the ends short.
+1. **Cut each board from the middle of its own 40 × 60 mm piece**, so the corner holes fall away. Base: 11 rows, saw 2.3 mm outside the outer rows. Head: 10 rows, saw 0.9 mm above row 1, 1.3 mm below row 10, 1 mm outside columns a and n. Guard: 5 columns by 6 rows, 13.6 × 17 mm, from the third piece.
+2. Drill the 2.7 mm holes where drawn: two in base and head board, one in the guard board (at c1). Write a1 on both sides.
+3. Solder from low to high: resistors and diodes, U1, C3, C4, sockets, C2, F1 and F2. Then the wires. Clip the ends short. Q1 comes last: straight legs, only the tips bent down into e3, e4, e5.
 4. Thin bridges: solder, or a clipped resistor leg.
-5. **Thick rails last, over the wire ends: bare tinned 22 AWG wire, soldered at every hole.** They carry up to 3.6 A (C). Base: S1, S2, S3 (5 V), S4 (GND). Head: T1, T2, T3 (5 V), T4, T5, T6 (GND). Solder alone is not enough there.
+5. **Thick rails last, over the wire ends: bare tinned 22 AWG wire, soldered at every hole.** They carry up to 3.6 A (C). Base: S1, S2, S3 (5 V), S4 (GND). Head: T1, T2, T3 (5 V), T4, T5, T6 (GND). Guard: U1, U2 (GND), U4, U5 (5 V). Solder alone is not enough there.
 6. Leave k4 and k5 on the head board apart (JP1).
-7. Do test T0 on each board before it gets power.
+7. **F3, F4, F5 and K1 go into their wires:** wrap the leads once round the wire end, solder, then heat-shrink over the joint and the whole fuse. Hold K1's lead with pliers while you solder, so the heat stays out of it.
+8. **Q1's metal side is joined to 5 V.** It lies on K1's plastic case; no bare wire may touch it.
+9. Do test T0 on each board before it gets power, and T0b on the guard board.
 
 Height above the board: base 6 mm at most, head 9.8 mm at the plugs and about 11.5 mm at C2 (A). Keep wires off the fuses: a tripped one gets hot (A).
 

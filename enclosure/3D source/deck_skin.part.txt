@@ -1,7 +1,7 @@
 partdown 3
 // Coordinates: base frame. A thin dark ring glued on the deck, so the gap under the head reads as shadow.
 part "Deck skin" {
-  material "PETG"
+  material "PC"
   color "#2b2d30"
   made by print(walls: 2, infill: 100)
   // the small notch at the rear lets the turntable's stop tab drop in

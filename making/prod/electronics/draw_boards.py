@@ -1,4 +1,4 @@
-"""boards.svg: both hand-soldered boards, hole by hole, drawn from boards.csv. Left: component side. Right: solder side, turned over like a page."""
+"""boards.svg: the three hand-soldered boards, hole by hole, drawn from boards.csv. Left: component side. Right: solder side, turned over like a page."""
 import csv, pathlib
 from svgkit import Sheet, width
 HERE = pathlib.Path(__file__).parent
@@ -6,20 +6,19 @@ ROWS = list(csv.DictReader(open(HERE / "boards.csv", encoding="utf-8-sig"))); CO
 INK, SOFT = "#1F2430", "#4A5160"
 WIRE = {"red": "#D62F2F", "black": "#23262E", "orange": "#F07C12", "white": "#FFFFFF", "green": "#1E9E57", "blue": "#2470D8", "purple": "#8B46D6", "yellow": "#EDBE00", "brown": "#8A4B2A"}
 NET = {"5V": "#D62F2F", "GND": "#23262E", "5V_F1": "#E77F7F", "5V_F2": "#E77F7F", "CAM5V": "#F07C12", "CAM5V_D": "#F2A862", "5V_PRIVATE": "#8A94A3", "LED": "#8A94A3", "BUZZ": "#8A94A3",
-       "BUZZ_PIN": "#8A94A3", "USB_MIC_DM": "#8A94A3", "USB_MIC_DP": "#1E9E57", "RING_3V3": "#2470D8", "RING_PIN": "#2470D8", "RING_OUT": "#7FACEA", "RING_5V": "#2470D8",
+       "BUZZ_PIN": "#8A94A3", "USB_MIC_DM": "#8A94A3", "USB_MIC_DP": "#1E9E57", "RING_3V3": "#2470D8", "RING_PIN": "#2470D8", "RING_OUT": "#7FACEA", "RING_5V": "#2470D8", "5V_HEAD": "#A81E1E", "GATE": "#8B46D6",
        "SENSE": "#8B46D6", "SENSE_A": "#BD94E6", "SENSE_PIN": "#8B46D6", "SERVO_DATA": "#EDBE00", "ARM_DATA": "#B89600", "SERVO_TX": "#8A4B2A", "not connected": "#B9C0CC"}
-SIZE = {"base": (40, 30, 12.70, 11, 3.5, ((-17, .2), (17, .2))), "head": (35, 25, 11.63, 10, 1.0, ((-14.5, 0), (14.5, 0)))}
-s = Sheet(1560, 1120, "Desk Buddy hand-soldered boards")
+SIZE = {"base": (40, 30, 12.70, 11, 3.5, ((-17, .2), (17, .2))), "head": (35, 25, 11.63, 10, 1.0, ((-14.5, 0), (14.5, 0))), "guard": (13.6, 17, 5.52, 6, 1.0, ((0, 5.52),))}; COLS = {"base": "abcdefghijklmn", "head": "abcdefghijklmn", "guard": "abcde"}
+s = Sheet(1560, 1530, "Desk Buddy hand-soldered boards")
 class View:
     def __init__(v, b, x, y, k, back=False):
         v.b, v.k, v.back = b, k, back; w, h, v.y1, v.rows, c, v.screws = SIZE[b]; v.x0, v.y0, v.w, v.h = x, y, w * k, h * k
         s.rect(x, y, v.w, v.h, "#EEF5EF", "#5E8C6E", 2.5, round(c * k, 1))
-        for i in range(14): s.text(v.at("abcdefghijklmn"[i] + "1")[0], y - 8, "abcdefghijklmn"[i], 20, "middle", SOFT, True)
+        for c in COLS[b]: s.text(v.at(c + "1")[0], y - 8, c, 20, "middle", SOFT, True)
         for r in range(1, v.rows + 1): s.text(x - 9, v.at(f"a{r}")[1] + 7, str(r), 20, "end", SOFT, True)
         for sx, sy in v.screws:
             X, Y = v.mm(sx, sy); s.raw(f'<circle cx="{X:g}" cy="{Y:g}" r="{2.5*k:g}" fill="#fff" stroke="#7B8494" stroke-width="1.5" stroke-dasharray="5 4"/>')
-        used = {h for r in ROWS if r["board"] == b for h in r["holes"].split()}
-        for c in "abcdefghijklmn":
+        for c in COLS[b]:
             for r in range(1, v.rows + 1):
                 X, Y = v.at(f"{c}{r}")
                 if any(((X - v.mm(*q)[0]) ** 2 + (Y - v.mm(*q)[1]) ** 2) ** .5 < 3.3 * k for q in v.screws): continue     # drilled away or under the screw head
@@ -27,7 +26,7 @@ class View:
         for sx, sy in v.screws:
             X, Y = v.mm(sx, sy); s.raw(f'<circle cx="{X:g}" cy="{Y:g}" r="{1.35*k:g}" fill="#DDE2EA" stroke="#4A5160" stroke-width="2"/>')
     def mm(v, x, y): return v.x0 + v.w / 2 + (-x if v.back else x) * v.k, v.y0 + v.h / 2 - y * v.k
-    def at(v, h): return v.mm((ord(h[0]) - 97) * 2.54 - 16.51, v.y1 - (int(h[1:]) - 1) * 2.54)
+    def at(v, h): return v.mm((ord(h[0]) - 97 - (len(COLS[v.b]) - 1) / 2) * 2.54, v.y1 - (int(h[1:]) - 1) * 2.54)
     def bridges(v):
         for thick in (True, False):
             for r in ROWS:
@@ -62,7 +61,7 @@ class View:
     def lead(v, a, b):
         (x, y), (p, q) = v.at(a), v.at(b); s.raw(f'<path d="M{x:g} {y:g}L{p:g} {q:g}" stroke="#7B8494" stroke-width="4"/>')
     def lying(v, i, a, b, length, thick, lines, stripe=None):
-        v.lead(a, b); f = lambda h: ((ord(h[0]) - 97) * 2.54 - 16.51, v.y1 - (int(h[1:]) - 1) * 2.54); (x, y), (p, q) = f(a), f(b); flat = y == q
+        v.lead(a, b); f = lambda h: ((ord(h[0]) - 97 - (len(COLS[v.b]) - 1) / 2) * 2.54, v.y1 - (int(h[1:]) - 1) * 2.54); (x, y), (p, q) = f(a), f(b); flat = y == q
         dy = {None: 0, "top": 6, "bottom": -7}[stripe]
         X, Y, W, H = v.body((x + p) / 2, (y + q) / 2, length if flat else thick, thick if flat else length, lines, fill="#FFF6DD" if i[0] == "R" else "#FBE3DC", dy=dy)
         if stripe: s.raw(f'<rect x="{X-W/2:g}" y="{Y-H/2+6 if stripe == "top" else Y+H/2-15:g}" width="{W:g}" height="9" fill="{INK}"/>')
@@ -115,6 +114,19 @@ def gap(v, dx, t):
     s.raw(f'<path d="M{x-7:g} {y-7:g}l14 14m0-14l-14 14" stroke="#B32020" stroke-width="4" stroke-linecap="round"/>')
     if t: s.text(x + dx, y + 7 + (15 if dx > 0 else 0), t, 19, "middle", "#B32020", True, halo=True)
 gap(HC, 41, "JP1"); gap(v, 0, "")
+# ---------------------------------------------------------------- guard board
+Y3 = 1190
+s.text(24, Y3 - 40, "Guard board: component side", 26, bold=True, kind="head"); s.text(LX + 40 * K, Y3 - 40, "13.6 × 17 mm, robot’s back at the top", 20, "end", SOFT)
+v = View("guard", LX, Y3, K); v.bridges()
+for q in "345":
+    a = v.at("e" + q); s.raw(f'<path d="M{a[0]:g} {a[1]:g}H{LX + 16.5 * K:g}" stroke="#7B8494" stroke-width="7"/>')
+X, Y, W, H = v.body(17.6, 5.52 - 3 * 2.54, 15.4, 10.2, ("Q1", "BT151-500R", "metal side down,", "on the heat cut-out"), 20, "#E3E8F0", 4)
+for q in "345": v.leg("e" + q, q == "3")
+v.lying("D3", "a6", "d6", 4.25, 1.9, ("D3",)); (x, y) = v.at("a6"); (p, _) = v.at("d6"); s.raw(f'<rect x="{(x+p)/2 - 4.25*K/2 + 3:g}" y="{y - .95*K:g}" width="9" height="{1.9*K:g}" fill="{INK}"/>')
+v.lying("R10", "b2", "b5", 6.3, 2.4, ("R10", "220", "Ω")); (x, y) = v.at("d4"); v.body((ord("d") - 97 - 2) * 2.54, 5.52 - 3 * 2.54, 2.4, 4.4, ("C4",), 19, "#DDEBFF"); v.leg("d3"); v.leg("d5")
+v.wires()
+s.text(RX - 28, Y3 - 40, "Guard board: solder side", 26, bold=True, kind="head"); s.text(RX + 40 * KB, Y3 - 40, "turned over like a page", 20, "end", SOFT)
+v = View("guard", RX, Y3, K, True); v.bridges(); v.joints()
 # ---------------------------------------------------------------- key and notes
 kx = RX + 40 * KB + 24
 def key(y, draw, *t):
@@ -131,4 +143,5 @@ def lines(y, *t):
 lines(524, "U1: no socket, pin 1 at g4. D2: 1N4148, stripe at j6. C3: 100 nF, either way round.",
       "Coloured labels: wires, ids as in connections.csv, put in from the component side.", "Dashed lines: bridges on the other side. Pale red: 5 V after a fuse.")
 lines(Y2 + 25 * KB + 30, "J1 and J2: slots up, pin 1 on the left. J3 (servos): pin 1 on the right.", "C2: 470 µF, 16 V, stripe at e6. D1: 1N5817, stripe at h7.", "Red cross: k4 and k5 must not touch (JP1, for a future arm).")
+for i, l in enumerate(("Q1: legs straight, only the tips bent down.", "Pins K, A, G go into e3, e4, e5. Its metal", "side is joined to 5 V: nothing bare may", "touch it. D3: BZX79-B5V6, stripe at a6.", "C4: 100 nF, either way round. Screw: M2.5 × 6", "at c1. If 5 V climbs above about 6.3 V, Q1", "shorts it, so the supply should shut off.")): s.text(RX + 13.6 * K + 40, Y3 + 30 + 30 * i, l, 20)
 s.save("boards")

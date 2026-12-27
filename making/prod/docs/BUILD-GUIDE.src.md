@@ -9,19 +9,20 @@ A robot that sits on your desk, looks at whoever is talking, and helps with scho
 | You need | |
 |---|---|
 | Time | two or three printing days, three evenings of building, one evening of setup |
-| Printer | a bed of {{BED}} mm or larger, able to print PETG |
+| Printer | a bed of {{BED}} mm or larger, able to print **flame-retardant** plastic: PC in a closed printer (nozzle 270 °C, bed 100 °C), or PETG V-0 in an open one |
+| For printing | something that dries the PC plastic at 80 °C for 8 hours (a filament dryer that reaches it, or the printer's own drying mode), and a glue stick for the plate |
 | Tools | soldering iron with a fine tip, multimeter, small Phillips and hex drivers, side cutters, tweezers, calipers, crimp pliers for small plugs |
 | Skills | you have soldered before |
 | Shopping | `parts-list.xlsx`, about ${{COST}} plus shipping. Order the computer module first |
 
-**The other papers.** `blueprints.pdf` has every size. `wiring.pdf` has the three wiring drawings, the two solder boards and all {{WIRES}} wires. `DATA-SHEET.pdf` is the short version of everything.
+**The other papers.** `blueprints.pdf` has every size. `wiring.pdf` has the three wiring drawings, the three solder boards and all {{WIRES}} wires. `DATA-SHEET.pdf` is the short version of everything.
 
 > **Four rules.**
 > Unplug before you touch a wire. Measure a voltage before you connect it. Never plug a servo in or out while it has power. Lift the robot by its base, never by its head.
 
 > **Is it safe?** This is a hobby design that no engineer has checked. It uses 12 V and up to 27 W, and it stays on all day. Have someone who knows electronics look at your wiring before the first long run. Keep it away from small children: it has tiny parts, and the head can pinch a finger lightly. Keep drinks away from its slots.
 
-> **Don't leave it running alone or overnight yet.** Ordinary PETG burns, the 5 V regulator inside runs hot, and today no fuse or heat cut-out would stop the robot if that part failed. Run it while you are there, until the plastic is flame-retardant (UL 94 V-0) and those two parts are fitted.
+> **Don't leave it running alone or overnight until every test in this guide has passed.** It has three layers against a fault: fuses and a guard against too much voltage, a heat cut-out, and flame-retardant plastic. They are worked out on paper, and nobody has tried them yet. The tests that matter most are T0a, T0b, T2 and the heat test. Don't leave any of these parts out, and don't print the body in ordinary plastic.
 
 ![All the parts](pictures/exploded.jpg)
 
@@ -37,13 +38,21 @@ A few sizes in the model come from photos, because the makers don't publish them
 | One steel weight | 19 × 12 × 3 mm, without its glue pad | must fit the pockets in the floor, so measure it **before you print the floor** |
 | Clear front film | 0.25 mm or thinner | the edge of a thicker film is easier to feel and to peel off |
 | The two holes of the 5 V regulator | {{REGHOLES}} | drill new ones in the floor |
+| Heat cut-out | 20 × 8 × 4.2 mm, plastic case | its pocket in the floor is 9.4 mm wide |
 | The front of a servo | a free screw hole at each corner | leave out that one screw |
 
 To change the model, open `enclosure/desk_buddy.step` in any CAD program, or edit the [3D page](https://claude.ai/artifact/Gw2LM2VEkDNMKmpsgH72G2).
 
 ## 2. Print the parts
 
-PETG for everything, 0.4 mm nozzle, 0.2 mm layers. PLA is not an option: it gets warm inside. Best is a **flame-retardant** PETG, rated UL 94 V-0 at the wall thickness you print, for floor, base body, head shell, head frame and neck. The parts list has ordinary PETG: fine for a first fit, not for a robot that runs alone.
+**Flame-retardant plastic, rated UL 94 V-0,** for everything but the clear light ring. Ordinary PETG, PLA and ABS burn, so don't use them. 0.4 mm nozzle, 0.2 mm layers. Which one depends on your printer:
+
+| Your printer | Plastic | Settings |
+|---|---|---|
+| closed, nozzle to 270 °C, bed to 100 °C | **PC FR** (parts list), white and black | dry the spool 8 hours at 80 °C; nozzle 260 to 280 °C, bed 90 to 110 °C, door shut; glue stick on the plate |
+| open | **PETG V-0**, natural and black | the maker's settings. The white parts turn out milky |
+
+The clear light ring is ordinary clear PETG, 3 g.
 
 {{PRINT}}
 
@@ -51,9 +60,9 @@ The files are in `enclosure/print`, already turned the right way up. Together th
 
 * **Neck, frame and yoke carry the load.** Print them solid, a little hotter and slower than usual, with the fan low. If you can break a test strip between its layers by hand, your printer is too cold.
 * **The black front** goes face down on a smooth, shiny plate, so it looks like glass.
-* **The white shell** can be sanded with 240 and 400 grit and given one thin coat of matte paint. Without that it still looks good, with fine lines.
+* **The white shell** can be sanded with 240 and 400 grit. Leave it unpainted: paint is not flame-retardant.
 
-**Threads.** Press the ten brass M3 inserts in with the iron at about 230 °C: four in the base body, four in the floor, two in the back of the head frame. Go slowly and stop when they are level.
+**Threads.** Press the ten brass M3 inserts in with the iron at about 230 °C (PC: about 280 °C): four in the base body, four in the floor, two in the back of the head frame. Go slowly and stop when they are level.
 
 ## 3. The computer and the screen, on the bench
 
@@ -77,28 +86,33 @@ sudo reboot
 
 **Test:** the picture is sharp and steady for ten minutes, the right way up, and a touch lands where your finger is.
 
-## 4. Power, on the bench
+## 4. The three small boards
 
-Every later step trusts these two voltages.
+![The three solder boards](pictures/boards.png)
 
-1. On the **HUSB238** board, change four small solder links: **cut 5V, bridge 12V, cut 1A, bridge 2A**.
-2. **Test T1.** Plug in the supply: **11.4 to 12.6 V** at the terminals, plus where it says plus. If it says 5 V, the 12 V link isn't closed.
-3. Unplug. Join its output to the **Pololu** regulator's VIN and GND with 22 AWG wire: grey for 12 V, black for GND.
-4. **Test T2.** The regulator must give **4.95 to 5.2 V**. With less, the computer complains when everything runs at once: ask for another regulator.
-5. **Test T3.** Power only the screen, through its *Power* socket. Measure the 5 V contact of its *Touch* socket. If you find 5 V there, the touch cable gets **no red wire**. If you find none, it needs one.
+Three pieces of 4 × 6 cm perfboard, one for each: saw 40 × 30 mm for the base, 35 × 25 mm for the head and 13.6 × 17 mm for the guard board, always out of the middle. The drawing shows every hole, from both sides; `wiring.pdf` has it larger, and `wiring/boards.csv` lists it hole by hole. The board itself joins nothing, so every line in the drawing is yours to make.
 
-## 5. The two small boards
-
-![The two solder boards](pictures/boards.png)
-
-Two pieces of 4 × 6 cm perfboard: saw 40 × 30 mm for the base out of the middle of one, 35 × 25 mm for the head out of the middle of the other. The drawing shows every hole, from both sides; `wiring.pdf` has it larger, and `wiring/boards.csv` lists it hole by hole. The board itself joins nothing, so every line in the drawing is yours to make.
-
-1. Drill the two 2.7 mm mounting holes in each board first, and write *a1* in the same corner on both sides.
-2. Solder the flat parts, then the taller ones. **Both fuses lie flat.** Mind the stripes of the diodes and the capacitor, and the notch of the chip. On the head board, holes **k4 and k5 must not touch**.
-3. Hold the board against the light and compare it with the drawing. The wires come later, step by step; each has its own hole.
-4. **The thick lines come last,** when a rail has all its wires: bare 22 AWG wire along the rail, soldered at every hole. They carry up to 3.6 A.
+1. Drill the 2.7 mm mounting holes first: two in the base and head board, one in the guard board. Write *a1* in the same corner on both sides.
+2. Solder the flat parts, then the taller ones. **Fuses F1 and F2 lie flat.** Mind the stripes of the diodes and the capacitor, and the notch of the chip. On the head board, holes **k4 and k5 must not touch**.
+3. **The guard board** gets the thyristor Q1 last: legs straight, only the tips bent down into e3, e4 and e5, metal side down.
+4. Hold each board against the light and compare it with the drawing. The wires come later, step by step; each has its own hole.
+5. **The thick lines come last,** when a rail has all its wires: bare 22 AWG wire along the rail, soldered at every hole. They carry up to 3.6 A.
 
 **Test T0.** Before each board gets power for the first time, meter on *continuity*: no beep between 5 V and GND, and no beep between neighbouring pins.
+
+**Test T0b, the guard board alone.** It should short the 5 V rail if the voltage ever climbs too high. Join the plus of a 9 V battery through a **100 Ω** resistor to its 5 V, minus to GND, meter across the board on volts. Hold it for two seconds, because the resistor gets warm. The meter must drop to **about 1 V**. If it shows more than 7.5 V, the guard board isn't working: check the stripe of D3 and the legs of Q1.
+
+## 5. Power, on the bench
+
+Every later step trusts these two voltages. **From the supply on, the order is: HUSB238, fuse F3, heat cut-out K1, regulator, guard board.** Never leave one out, not even for a quick try.
+
+1. On the **HUSB238** board, change four small solder links: **cut 5V, bridge 12V, cut 1A, bridge 2A**.
+2. **Test T1.** Plug in the supply: **11.4 to 12.6 V** at the terminals, plus where it says plus. If it says 5 V, the 12 V link isn't closed. Unplug.
+3. **Test T0a, the heat cut-out alone.** Meter on *continuity* across its two wires: it beeps. Blow hot air on it with a hair dryer: within a few minutes the beep must stop, and it must come back when the part has cooled. Throw away one that doesn't.
+4. **The 12 V wire.** Grey wire from HUSB238 plus to **fuse F3 (3 A)**, from there to one wire of the cut-out. The cut-out's other wire goes to **VIN** of the regulator. Into that same joint solder the grey wire for the privacy switch, 17 cm, and cover its free end. Hold the cut-out's wires with pliers while you solder, so the heat stays out of it. Heat-shrink over every joint and over the whole fuse.
+5. **The Pololu regulator** has five holes in a row: EN, VIN, GND, GND, VOUT. **One wire in each, EN stays empty.** The first GND goes to the HUSB238's minus, the second GND (B09) and VOUT (B07) go to the guard board.
+6. **Test T2.** Plug in. On the guard board: **4.95 to 5.2 V**, and it stays there. With less, the computer complains when everything runs at once: ask for another regulator. Close to 0 V means the guard has tripped or a joint is shorted: unplug and look.
+7. **Test T3.** Power only the screen, through its *Power* socket. Measure the 5 V contact of its *Touch* socket. If you find 5 V there, the touch cable gets **no red wire**. If you find none, it needs one.
 
 ## 6. The camera program
 
@@ -136,13 +150,13 @@ idf.py build flash monitor
 
 ![Wiring](pictures/wiring.png)
 
-Wire this up loose on the bench, following the drawing. Wires that go to the neck can be short pieces for now.
+Wire this up loose on the bench, following the drawing. Wires that go to the neck can be short pieces for now. First join the **guard board to the base board**: 5 V (B08) and two GND wires (B10, B27).
 
 **The switch** has six legs in two rows of three. Each row is one side. The middle leg connects to the outer leg that the lever points *away* from; check yours with the meter.
 
 | | Middle leg | Outer leg, LIVE | Outer leg, PRIVATE |
 |---|---|---|---|
-| Side 1 | 12 V from the HUSB238 | 12 V terminal of the microphone board | nothing |
+| Side 1 | 12 V, the grey wire from the heat cut-out | 12 V terminal of the microphone board | nothing |
 | Side 2 | 5 V from fuse F1 | camera wire to the head | base board: red light and sense wire |
 
 **Test T4,** before the microphone board is joined:
@@ -159,7 +173,7 @@ Now add these, unplugged each time:
 1. **Microphone board.** 12 V and GND to its screw terminal. **It has no protection against swapped wires, so check plus and minus twice.** Join the ring with the 24-pin flat cable. Solder the speaker's two wires to the pads beside the speaker socket.
 2. **Its USB plug** gets three wires only: D+ (green), D− (white), GND (black). **No 5 V wire.** With one, the switch would not turn the microphones off.
 3. **The camera's USB plug** also gets only those three. The camera is powered by the orange wire on its 5V pin. The empty 5 V pad of this plug is live, so cover it with heat-shrink.
-4. **The light strip.** Cut 70 lights (437.5 mm). Follow the arrow: data goes in at the start. The 470 µF capacitor sits right there, stripe to GND, legs in heat-shrink.
+4. **The light strip.** Cut 70 lights (437.5 mm). Follow the arrow: data goes in at the start. The 470 µF capacitor sits right there, stripe to GND, legs in heat-shrink. **Fuse F5 (0.5 A)** goes into its red wire.
 
 **Test T4b.** Join both USB plugs to the hub, and the hub to any computer. Flip the switch ten times. In LIVE the computer finds a sound device and a camera every time; in PRIVATE both vanish.
 
@@ -172,7 +186,7 @@ Now add these, unplugged each time:
 > **Never plug anything into the computer's USB-C socket again while the plug is on.** Two supplies would push against each other. Put tape over the socket.
 
 1. Make the plug: nine ready-crimped wires, cut in half, in holes 2, 4, 6, 8, 9, 10, 11, 12 and 19. Cut off pin 7 of the strip and fill hole 7 with glue, so the plug fits only one way. Solder the other ends to the head board.
-2. Join the head board's 5 V and GND to the base board with four short 22 AWG wires.
+2. Solder **fuse F4 (4 A)** between the guard board (B26) and the two head pads of the base board (B30). Then join the head board's 5 V and GND to the base board with four short 22 AWG wires: the two red ones start at those head pads, nowhere else.
 3. **Test T8.** Switch on, log in, and run `vcgencmd get_throttled`. It must say `0x0`.
 4. **Number the servos.** Both leave the factory as number 1, so do them one at a time. Join the first to the head board and run `deskbuddy calibrate pan-servo`. It turns slowly to its middle. Write PAN on it and don't turn its horn any more. Unplug, join only the second, run `deskbuddy calibrate tilt-servo`, and write TILT on it.
 
@@ -185,7 +199,7 @@ Now add these, unplugged each time:
 ![The neck](pictures/neck.jpg)
 
 1. Cut the **ten neck wires, 45 cm each**: red, red, black, black (22 AWG), orange (26 AWG), green, white, blue, purple and yellow (30 AWG). Twist green and white together, about one turn a centimetre. Mark both ends.
-2. Smooth the edges of both openings the wires pass through with a file or fine sandpaper: the narrow slot in the neck and the hole in the body's deck. This soft insulation cuts easily.
+2. Both openings the wires pass through have round edges: the narrow slot in the neck and the hole in the body's deck. Sand them until nothing catches on a piece of cloth. This soft insulation cuts easily.
 3. Slide the **pan motor**, with its horn, into the neck from the right. Feed the ten wires up through the narrow slot on the left. Two M2 × 8 screws at the front, from above.
 4. Fit the **slot cover** behind it: two M2 × 8 screws, which share the motor's rear holes.
 5. Drop an **M3 nut** into its pocket. Lower the **tilt motor**, with its horn, between the tall cheek and the short post. Four M2 × 8 screws from the left, one from the right.
@@ -213,9 +227,10 @@ Now add these, unplugged each time:
 6. Press the **glow ring** into its groove. Stick the **light strip** around the inside, its start where the picture shows it. The capacitor lies on foam tape in its small cradle, both legs in heat-shrink. Click the small **lid** in from below.
 7. Plug the USB plug into the **microphone board**, then screw the board down: four flat M3 × 10 from below, nuts on top. Four **M3 inserts** in the floor stay empty: they are for a later helping hand.
 8. **USB-C board:** four M2.5 × 6. **Base board:** two M2.5 × 6 with washers. Lead its wires off to the sides, because there is only 2.9 mm above its front half.
-9. **The 5 V regulator** stands on two **nylon** spacers: two flat M2 × 4 from below, two M2 × 4 from above, finger tight plus a quarter turn. Its row of wire holes points to the back. It gets hot, so keep wires off it. Metal spacers would lead that heat straight into the floor.
-10. Stick the **speaker** in its place with foam tape, under the two small stops, side opening toward the slots.
-11. Stick **{{FEET}} rubber feet** in the round marks underneath. The steel weights come last, after the wiring (step 13).
+9. **Heat cut-out and guard board:** lay Q1, the big black part of the guard board, with its metal side on the cut-out, and join the two with a 2 cm piece of the widest heat-shrink. Its metal carries 5 V, so none of it may stay bare. The cut-out goes flat into its pocket, the guard board gets one M2.5 × 6. The three fuses lie in their wires, flat on the floor, each held by a strip of tape: F3 beside the USB-C board, F4 along the front edge of the base board, F5 at the far left, behind the capacitor.
+10. **The 5 V regulator** stands on two **nylon** spacers: two flat M2 × 4 from below, two M2 × 4 from above, finger tight plus a quarter turn. Its row of wire holes points to the back. It gets hot, so keep wires off it. Metal spacers would lead that heat straight into the floor.
+11. Stick the **speaker** in its place with foam tape, under the two small stops, side opening toward the slots.
+12. Stick **{{FEET}} rubber feet** in the round marks underneath. The steel weights come last, after the wiring (step 13).
 
 ## 11. The head
 
@@ -242,9 +257,9 @@ Then, one after the other:
 |---|---|---|
 | T6 | meter on *continuity*, along each neck wire | each beeps only to its own end |
 | T7 | from the hub's 5 V pads to the USB wires | no beep anywhere |
-| T9 | `deskbuddy calibrate ring`, light low | 5 V rail above 4.9 V |
+| T9 | `deskbuddy calibrate ring`, light low | 5 V on the base board above 4.85 V |
 | Loudness | meter in the 12 V wire to the microphone board, `deskbuddy calibrate voice` | the loudest clean tone at 0.30 A or less |
-| T11 | everything at once: talk, move, light | 2.0 A or less at 12 V, 4.7 V or more at the computer |
+| T11 | everything at once: talk, move, light | 2.0 A or less at 12 V, 4.65 V or more at the computer |
 | T12 | switch to PRIVATE | 0 V at the microphone board and at the camera |
 
 `deskbuddy check` should say ok on every line that is joined. In PRIVATE, *microphones* and *camera* must fail.
@@ -254,7 +269,7 @@ Then, one after the other:
 ## 13. Close it
 
 1. Unplug the supply, and take the two neck plugs off the head board again.
-2. **Weights.** First cover every bare solder joint nearby with tape. Then {{WEIGHTS}} steel weights of 5 g go into the eight walled pockets, stacked as in the picture. In the narrow front pocket two stand on edge. If a stack comes out higher than drawn, leave its top piece out: the body must close without force.
+2. **Weights.** First cover every bare solder joint nearby with tape. Then {{WEIGHTS}} steel weights of 5 g go into the seven walled pockets, stacked as in the picture. In the narrow front pocket two stand on edge. If a stack comes out higher than drawn, leave its top piece out: the body must close without force.
 3. Lay the **floor** in, check that no wire is pinched, and close it with four flat M3 × 10 screws.
 4. Turn the yoke level. Lower the **shell** straight down over the neck, and pull the ten wires and the servo cable out through its open front.
 5. Lay the head on its cloth in front of the robot and plug the wires in again.
@@ -265,7 +280,9 @@ Then, one after the other:
 
 **Test:** turn and tilt the head slowly by hand, from stop to stop. Nothing may pull, rub or click.
 
-**Heat test.** Tape two thermometer probes to the closed base: one underneath, at the two regulator screws, one on top of the base right above them. Run test T11 for an hour. In a room of 25 °C both must stay **below 60 °C**. The estimate for the top is 60 to 65 °C at full load, so it may well fail the first time. Then set a lower `brightness` for the ring in `buddy.yaml` and test again. Don't use the robot before it passes.
+**Heat test.** Tape two thermometer probes to the closed base: one underneath, at the two regulator screws, one on top of the base right above them. Run test T11 for an hour. In a room of 25 °C both must stay **below 60 °C**, and the robot must not switch itself off. The estimate for the top is 62 to 68 °C at full load, so it may well fail the first time. Then set a lower `brightness` for the ring in `buddy.yaml` and test again. Don't use the robot before it passes.
+
+> **It went off by itself and came back later?** That is the heat cut-out: it opens at about 75 °C and closes again when it is cool. Unplug the robot and look for the cause before you use it again.
 
 ## 14. Waking it up
 
@@ -339,13 +356,16 @@ Tick these off before you trust it. The full list, with limits, is in section 6 
 * **Heat.** After an hour of talking, `vcgencmd measure_temp` stays below 80 °C, and no part of the shell feels hot.
 * **Speed.** After twenty questions, `deskbuddy timings` says 2.5 seconds or less with the hub.
 * **Alone.** Switch off the hub and the Wi-Fi: cards, timers and lists still work.
-* **After a week.** Open the base once. Look along the ten neck wires where they enter and leave the turntable: no rubbed or cut insulation. Look again every few months. If you find any, put `pan_limit: 90` under `neck:` in `buddy.yaml`, so it turns less far. Weights, speaker, microphone ring and capacitor must still sit tight, and nothing may look brown or soft around the regulator. Printed hooks and stops catch these parts if the tape lets go, but they would rattle.
+* **After a week.** Open the base once. Look along the ten neck wires where they enter and leave the turntable: no rubbed or cut insulation. Look again every few months. If you find any, put `pan_limit: 90` under `neck:` in `buddy.yaml`, so it turns less far. Weights, speaker, microphone ring and capacitor must still sit tight, and nothing may look brown or soft around the regulator, the guard board and the fuses. Printed hooks and stops catch these parts if the tape lets go, but they would rattle.
 
 ## 18. When something is wrong
 
 | You see | Look at |
 |---|---|
-| Nothing at all | 12 V after the HUSB238, then 5 V after the regulator |
+| Nothing at all | hot? Let it cool: the heat cut-out opened. Then, unplugged, fuses F3 and F4 with the meter on *continuity*. Then 12 V after the HUSB238 and 5 V on the guard board |
+| A fuse blew | find out why before you fit the spare. Never fit a bigger one |
+| It cuts out the moment you plug it in | the guard board has tripped: measure the regulator alone (test T2) |
+| Only the light ring is dark | fuse F5, then the direction of the strip's arrow |
 | The computer runs, the screen is black | its *Power* plug, then the flat ribbon, then the screen description in step 3 |
 | The picture stands on its side | `transform 90` or `270` in `~/.config/kanshi/config` |
 | Touch lands in the wrong place | step 3, last test: choose the touch screen in Control Centre |

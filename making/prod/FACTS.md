@@ -102,3 +102,13 @@ The round version is kept in `Desk Buddy/older/round version/`. Never edit it.
   sense purple, servo and arm data yellow, brown only pin 8 to R1. 71 wires in connections.csv. Both fuses lie flat. C1 (470 uF) sits at the ring.
 - New bench test T4b (do microphone board and camera appear without USB 5 V). Microphone board: Seeed says yes. Fallback wire X1, 10 k, dead in PRIVATE.
 - The red light only proves that the camera side switched. Say so in the guide.
+
+## Changed on 27 December 2026: protection
+
+These win over anything older above.
+
+- Plastic: flame-retardant PC (UL 94 V-0), white and black; PETG V-0 for an open printer; the light ring stays clear PETG.
+- Three solder boards: base, head, and a guard board (13.6 x 17) with a BT151 thyristor and a BZX79-B5V6 that shorts the 5 V rail near 6.2 V.
+- Slow fuses in the wires: F3 3 A (12 V), F4 4 A (5 V to the head), F5 0.5 A (light ring). F1 and F2 stay on the base board.
+- Heat cut-out KSD9700, 75 C, normally closed, in the 12 V wire behind F3, under the thyristor.
+- 77 wires, ten through the neck. 20 steel weights in seven pockets. Wire openings with round edges.

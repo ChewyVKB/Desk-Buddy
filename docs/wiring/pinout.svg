@@ -115,7 +115,7 @@
 <rect x="782" y="248" width="28" height="40" rx="6" fill="#8A94A3" stroke="#fff" stroke-width="2"/>
 <path d="M782 268 L738 268" fill="none" stroke="#8A94A3" stroke-width="5" stroke-linecap="butt"/>
 <text x="730" y="262.5" font-family="'Atkinson Hyperlegible Next',Nunito,Arial,sans-serif" font-size="20" font-weight="400" fill="#1F2430" text-anchor="end">12 V from</text>
-<text x="730" y="287.5" font-family="'Atkinson Hyperlegible Next',Nunito,Arial,sans-serif" font-size="20" font-weight="400" fill="#1F2430" text-anchor="end">HUSB238</text>
+<text x="730" y="287.5" font-family="'Atkinson Hyperlegible Next',Nunito,Arial,sans-serif" font-size="20" font-weight="400" fill="#1F2430" text-anchor="end">cut-out K1</text>
 <rect x="850" y="248" width="28" height="40" rx="6" fill="#D62F2F" stroke="#fff" stroke-width="2"/>
 <path d="M878 268 L922 268" fill="none" stroke="#D62F2F" stroke-width="5" stroke-linecap="butt"/>
 <text x="930" y="262.5" font-family="'Atkinson Hyperlegible Next',Nunito,Arial,sans-serif" font-size="20" font-weight="400" fill="#1F2430" text-anchor="start">5 V from</text>

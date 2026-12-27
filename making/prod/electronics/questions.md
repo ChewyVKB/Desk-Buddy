@@ -6,7 +6,7 @@
 - **Power figures:** normal 12.5 W, worst 23.7 W (24.9 W at 85 %), 5 V rail 3.62 A, neck 2.95 A.
 - **Test T4b is new,** between T4 and T5: do both boards appear on a computer without 5 V on their USB plugs?
 - **Header plug: 26 AWG confirmed.** 0.8 A in each lead, 16 mV lost over 75 mm (19 mV over 90 mm), plus up to 32 mV in the contacts if they have 20 mΩ each (assumed; Pololu gives no current rating).
-- **Fuses: both lie flat.** Each needs about 14 × 9 × 3 mm of board. The 40 × 30 mm half has only 14 × 10 holes and gets tight, even with the 470 µF capacitor moved to the ring. 40 × 40 mm would be easier.
+- **Fuses F1 and F2: both lie flat.** Each needs about 14 × 9 × 3 mm of board. The 40 × 30 mm half has only 14 × 10 holes and gets tight, even with the 470 µF capacitor moved to the ring. 40 × 40 mm would be easier.
 - **Buzzer: accepted,** with higher tones (see software-changes.md) and a two-pin fallback.
 
 ## Conflicts with FACTS.md
@@ -58,5 +58,6 @@ Everything this design needs is on it, including the 10 kΩ or 1 kΩ for the fal
 ## Risks to accept or change
 
 - **PRIVATE and the red light:** the light shows that the camera side switched. It does not show that the microphone side did.
-- **Regulator failure:** if it fails and passes 12 V through, everything on 5 V is likely to be damaged. An over-voltage cut-off would cover this; it is not in the design.
+- **Regulator failure:** the guard board is meant to short the 5 V rail before 7.5 V. The screen, computer and servos are rated for about 5.5 to 6 V, so a slow climb to 6 V would not trip it and could still harm them.
+- **Cut-out K1:** its plastic case (20 × 8 × 4.2 mm) and its 75 ± 5 °C come from shop pages, not from a maker's data sheet. Test T0a checks that it opens.
 - **Arm:** today's supply has no power left for one.

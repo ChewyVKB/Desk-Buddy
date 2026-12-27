@@ -1,7 +1,7 @@
 partdown 3
 // Coordinates: base frame. Clicks into the opening for a later arm's plug, from below.
 part "Plug lid" {
-  material "PETG"
+  material "PC"
   color "#2b2d30"
   made by print(walls: 3, infill: 100)
   sketch lid_plan on xy(1.6 mm) { lid = rect(19.5 mm, 15.5 mm, center: [38 mm, 3.5 mm], corner: 2.8 mm) }

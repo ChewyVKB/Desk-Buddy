@@ -5,8 +5,8 @@
    "Head shell",
    1,
    "143.2 × 90.4 × 83.6",
-   77,
-   "PETG, warm white",
+   73,
+   "PC, flame-retardant (UL 94 V-0), white",
    "front (open side)",
    "yes: 606 mm² inside, under the block for the two rear screws and at the back wall"
   ],
@@ -15,8 +15,8 @@
    "Base body",
    1,
    "150 × 150 × 13.5",
-   56,
-   "PETG, warm white",
+   53,
+   "PC, flame-retardant (UL 94 V-0), white",
    "bottom (open side)",
    "yes: 8200 mm², the whole underside of the deck"
   ],
@@ -25,8 +25,8 @@
    "Floor",
    1,
    "148.2 × 148.2 × 13.8",
-   51,
-   "PETG, dark gray",
+   48,
+   "PC, flame-retardant (UL 94 V-0), black",
    "bottom",
    "none (bridges up to 12 mm)"
   ],
@@ -35,8 +35,8 @@
    "Head frame",
    1,
    "139.8 × 86.8 × 58.8",
-   69,
-   "PETG, dark gray",
+   65,
+   "PC, flame-retardant (UL 94 V-0), black",
    "front (flat side)",
    "almost none: 8 mm² at one small lip"
   ],
@@ -45,8 +45,8 @@
    "Neck",
    1,
    "49.2 × 48.4 × 70.8",
-   28.7,
-   "PETG, dark gray",
+   27.1,
+   "PC, flame-retardant (UL 94 V-0), black",
    "bottom (turntable)",
    "small: 31 mm² (two edges beside the turntable, one 63 degree slope)"
   ],
@@ -55,8 +55,8 @@
    "Tilt yoke",
    1,
    "42.2 × 34.6 × 52",
-   16.6,
-   "PETG, dark gray",
+   15.7,
+   "PC, flame-retardant (UL 94 V-0), black",
    "front",
    "none; use a brim"
   ],
@@ -65,8 +65,8 @@
    "Face plate",
    1,
    "139.4 × 87.5 × 8.7",
-   20,
-   "PETG, glossy black",
+   19,
+   "PC, flame-retardant (UL 94 V-0), black",
    "front, on a smooth plate",
    "yes: 653 mm², only under the two side rails (hidden behind the glass)"
   ],
@@ -75,8 +75,8 @@
    "Slot cover",
    1,
    "22.7 × 18.4 × 45.1",
-   2.64,
-   "PETG, dark gray",
+   2.5,
+   "PC, flame-retardant (UL 94 V-0), black",
    "right side",
    "a little: 16 mm²; use a brim"
   ],
@@ -86,7 +86,7 @@
    1,
    "148.2 × 148.2 × 3.7",
    3.43,
-   "PETG, clear or milky white",
+   "PETG, clear",
    "bottom",
    "none"
   ],
@@ -95,8 +95,8 @@
    "Deck skin",
    1,
    "83.6 × 83.6 × 0.3",
-   1.4,
-   "PETG, dark gray",
+   1.32,
+   "PC, flame-retardant (UL 94 V-0), black",
    "bottom",
    "none (0.3 thick: one or two layers)"
   ],
@@ -105,8 +105,8 @@
    "Plug lid",
    1,
    "19.5 × 15.5 × 5.8",
-   0.62,
-   "PETG, dark gray",
+   0.59,
+   "PC, flame-retardant (UL 94 V-0), black",
    "bottom (outside)",
    "none"
   ],
@@ -115,8 +115,8 @@
    "Computer clip",
    2,
    "25.5 × 8.5 × 2.2",
-   0.56,
-   "PETG, dark gray",
+   0.53,
+   "PC, flame-retardant (UL 94 V-0), black",
    "flat side",
    "none"
   ],
@@ -125,8 +125,8 @@
    "Switch cap",
    1,
    "4.6 × 4.6 × 9.2",
-   0.12,
-   "PETG, warm white",
+   0.11,
+   "PC, flame-retardant (UL 94 V-0), white",
    "inner end",
    "none; use a brim"
   ]
@@ -152,9 +152,9 @@
    "parts list"
   ],
   [
-   29,
+   30,
    "M2.5 × 6 pan head",
-   "head frame, each with a washer (6); head frame, sunk heads (7); USB hub (4); soldered head board (2); two computer clips (4); USB-C power board (HUSB238) (4); soldered base board, each with a washer (2)",
+   "head frame, each with a washer (6); head frame, sunk heads (7); USB hub (4); soldered head board (2); two computer clips (4); USB-C power board (HUSB238) (4); soldered base board, each with a washer (2); soldered guard board (1)",
    "parts list"
   ],
   [
@@ -195,7 +195,7 @@
   ]
  ],
  "qty": {
-  "M2.5 x 6 pan head": 32,
+  "M2.5 x 6 pan head": 34,
   "M3 x 8 round head": 5,
   "M3 x 10 flat head": 10,
   "M3 nuts": 10,
@@ -203,7 +203,7 @@
   "M2 x 8 self-tapping": 20
  },
  "note": {
-  "M2.5 x 6 pan head": "29 are used.",
+  "M2.5 x 6 pan head": "30 are used.",
   "M3 x 8 round head": "3 are used.",
   "M3 x 10 flat head": "8 are used.",
   "M3 nuts": "5 are used.",
@@ -213,9 +213,9 @@
   "M2 x 4 pan head, 25 pieces": "2 are used, on the regulator.",
   "M2.5 washers": "8 are used. No price found; expect a few dollars.",
   "Nylon spacers M2, 5 mm": "2 are used. Nylon, not brass: metal would lead the regulator’s heat into the floor. The price is the lowest in a listing with several sizes.",
-  "Extra weight for the base": "23 pieces of 5 g are used. Steel, not lead. Any 5 g steel stick-on wheel weights of about 19 × 12 × 3 mm will do; measure one before printing the floor.",
+  "Extra weight for the base": "20 pieces of 5 g are used. Steel, not lead. Any 5 g steel stick-on wheel weights of about 19 × 12 × 3 mm will do; measure one before printing the floor.",
   "Heat-set inserts M3, 100 pieces": "10 are used. 4.6 mm outside, 5.7 mm long.",
-  "Board for the two small circuits": "Each small board is cut from the middle of its own piece. Two of the three pieces are used."
+  "Board for the three small circuits": "Each small board is cut from the middle of its own piece. All three pieces are used."
  },
  "drop": []
 }

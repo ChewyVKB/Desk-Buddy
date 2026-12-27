@@ -1,19 +1,25 @@
 ﻿id,from_part,from_pin,to_part,to_pin,signal,voltage,gauge_awg,colour,length_mm,connector,crosses_neck,basis_and_note
 B01,Wall supply (Raspberry Pi 27 W),USB-C plug,HUSB238,USB-C socket,12 V IN,"5 V at first, then 12 V",supply's own cable,white or black,its own,USB-C,no,"Vendor: supply offers 12 V, 2.25 A"
-B02,HUSB238,terminal +,Pololu D24V50F5,VIN,12V,12 V,22,grey,60,screw terminal / solder,no,Length assumed. Shares the + screw with B04
-B03,HUSB238,terminal -,Pololu D24V50F5,GND (input side),GND,0 V,22,black,60,screw terminal / solder,no,Length assumed. Shares the - screw with B06
-B04,HUSB238,terminal +,Privacy switch,"side 1, middle",12V,12 V,22,grey,110,screw terminal / solder + heat-shrink,no,Length assumed. 
+B02,HUSB238,terminal +,Fuse F3 (3 A),one end,12V_RAW,12 V,22,grey,40,screw terminal / solder + heat-shrink,no,"Length assumed. F3 sits in the wire, under heat-shrink. Nothing else goes under this screw"
+B28,Fuse F3 (3 A),other end,Heat cut-out K1,lead 1,12V_F3,12 V,supplied,its own lead,70,solder + heat-shrink,no,"The cut-out's own lead (70 or 100 mm, shop pages). Either lead is lead 1"
+B29,Heat cut-out K1,lead 2,Pololu D24V50F5,VIN,12V,12 V,supplied,its own lead,70,solder,no,The cut-out's own lead. B04 joins it in the same soldered splice
+B03,HUSB238,terminal -,Pololu D24V50F5,"GND, one hole",GND,0 V,22,black,70,screw terminal / solder,no,Length assumed. Shares the - screw with B06
+B04,Heat cut-out K1,lead 2,Privacy switch,"side 1, middle",12V,12 V,22,grey,170,soldered splice / solder + heat-shrink,no,Length assumed. So the microphone board is behind F3 and K1 too
 B05,Privacy switch,"side 1, LIVE",Microphone board,12 V screw terminal +,12V_LIVE,"12 V in LIVE, 0 V in PRIVATE",22,"grey, with a paper label LIVE at both ends",110,solder + heat-shrink / screw terminal,no,Length assumed. Dead in PRIVATE
 B06,HUSB238,terminal -,Microphone board,12 V screw terminal -,GND,0 V,22,black,130,screw terminals,no,"Length assumed. Sound current returns here, not through the neck"
-B07,Pololu D24V50F5,VOUT,Base board,5 V rail,5V,5 V,22,red,50,solder,no,Length assumed. Two wires side by side
-B08,Pololu D24V50F5,VOUT,Base board,5 V rail,5V,5 V,22,red,50,solder,no,Length assumed. Two wires side by side
-B09,Pololu D24V50F5,GND (output side),Base board,GND rail,GND,0 V,22,black,50,solder,no,Length assumed. Two wires side by side
-B10,Pololu D24V50F5,GND (output side),Base board,GND rail,GND,0 V,22,black,50,solder,no,Length assumed. Two wires side by side
+B07,Pololu D24V50F5,VOUT,Guard board,5 V rail,5V,5 V,22,red,40,solder,no,"Length assumed. Its only 5 V hole, so one wire carries it all"
+B09,Pololu D24V50F5,"GND, other hole",Guard board,GND rail,GND,0 V,22,black,40,solder,no,Length assumed. 
+B08,Guard board,5 V rail,Base board,5 V rail,5V,5 V,22,red,70,solder,no,Length assumed. For everything in the base
+B10,Guard board,GND rail,Base board,GND rail,GND,0 V,22,black,70,solder,no,Length assumed. Beside B27
+B27,Guard board,GND rail,Base board,GND rail,GND,0 V,22,black,70,solder,no,Length assumed. Beside B10
+B26,Guard board,5 V rail,Fuse F4 (4 A),one end,5V,5 V,22,red,35,solder + heat-shrink,no,"Length assumed. F4 sits in the wire, under heat-shrink"
+B30,Fuse F4 (4 A),other end,Base board,head's 5 V pads,5V_HEAD,5 V,22,red,35,solder + heat-shrink / solder,no,"Length assumed. Feeds only N1 and N2, so everything in the head"
 B11,Base board,"fuse F1 (0.5 A), far end",Privacy switch,"side 2, middle",5V_F1,5 V,22,red,90,solder + heat-shrink,no,Length assumed. F1 is fed from the 5 V rail
 B12,Privacy switch,"side 2, PRIVATE",Base board,red-light corner (R3 and D2),5V_PRIVATE,"0 V in LIVE, 5 V in PRIVATE",26,white,90,solder + heat-shrink,no,Length assumed. 
 B13,Base board,"R3 330 ohm, far end",Red light,long leg (+),LED,about 2 V in PRIVATE,26,white,80,solder + heat-shrink,no,Length assumed. About 9 mA (calculated)
 B14,Red light,short leg (-),Base board,GND rail,GND,0 V,26,black,80,solder + heat-shrink,no,Length assumed. 
-B15,Base board,5 V rail,Light ring,+5V,5V,5 V,22,red,80,solder,no,"Length assumed. 470 uF capacitor sits at this spot, stripe to GND"
+B15,Base board,5 V rail,Fuse F5 (0.5 A),one end,5V,5 V,22,red,45,solder / solder + heat-shrink,no,"Length assumed. F5 sits in the wire, under heat-shrink"
+B31,Fuse F5 (0.5 A),other end,Light ring,+5V,5V_RING,5 V,22,red,65,solder + heat-shrink / solder,no,"Length assumed. 470 uF capacitor sits at this spot, stripe to GND"
 B16,Base board,GND rail,Light ring,GND,GND,0 V,22,black,80,solder,no,Length assumed. 
 B17,Base board,R4 330 ohm (level shifter pin 3),Light ring,data in (follow the arrow),RING_5V,5 V pulses,26,blue,80,solder,no,Length assumed. 
 B18,Base board,GND rail,Arm plug (spare),pin 1,GND,0 V,22,black,100,3-pin JST EH,no,Length assumed. Behind the cover; nothing plugged in today
@@ -24,8 +30,8 @@ B22,Wire N6,splice,Microphone board,"USB-C, D-",USB_MIC_DM,USB data,30,white,120
 B23,Microphone board,"USB-C, GND",Base board,GND rail,GND,0 V,30,black,120,USB-C plug (Adafruit 5978),no,"Length assumed. NO red wire: the plug's VBUS pad stays empty, see X1"
 B24,Microphone ring,24-pin socket,Microphone board,24-pin socket,MIC_FLAT,"low, from the board",flat cable,flat,supplied,24-pin flat cable,no,Vendor cable
 B25,Microphone board,speaker pads,Speaker,its two wires,SPEAKER,"sound, up to about 12 V",supplied,its own two wires,200,solder to the pads beside the speaker socket,no,"Vendor: Same Sky L200 = 200 mm, bare ends. Seeed keeps solder pads for this"
-N1,Base board,5 V rail,Head board,J1 pin 1,5V,5 V,22,red,450,soldered below / JST XH 4-pin above,YES,Length assumed
-N2,Base board,5 V rail,Head board,J1 pin 2,5V,5 V,22,red,450,soldered below / JST XH 4-pin above,YES,Length assumed
+N1,Base board,head's 5 V pads,Head board,J1 pin 1,5V_HEAD,5 V,22,red,450,soldered below / JST XH 4-pin above,YES,Length assumed
+N2,Base board,head's 5 V pads,Head board,J1 pin 2,5V_HEAD,5 V,22,red,450,soldered below / JST XH 4-pin above,YES,Length assumed
 N3,Base board,GND rail,Head board,J1 pin 3,GND,0 V,22,black,450,soldered below / JST XH 4-pin above,YES,Length assumed
 N4,Base board,GND rail,Head board,J1 pin 4,GND,0 V,22,black,450,soldered below / JST XH 4-pin above,YES,Length assumed
 N5,Wire B21 (microphone board D+),splice,Head board,J2 pin 5,USB_MIC_DP,USB data,30,green,450,soldered splice / JST XH 6-pin above,YES,"Length assumed. Twist with N6, about one turn a centimetre"
@@ -34,8 +40,8 @@ N7,Privacy switch,"side 2, LIVE",Head board,J2 pin 1,CAM5V,"5 V in LIVE, 0 V in 
 N8,Head board,J2 pin 3,Base board,level shifter pin 2 (10 k to GND here),RING_3V3,3.3 V pulses,30,blue,450,JST XH 6-pin above / solder,YES,Length assumed. 
 N9,Base board,sense point (between R5 10 k and R6 22 k),Head board,J2 pin 2,SENSE,"0 V in LIVE, about 3.1 V in PRIVATE",30,purple,450,solder / JST XH 6-pin above,YES,Length assumed. Voltage calculated
 N10,Wire B20 (arm plug pin 3),splice,Head board,J2 pin 4,ARM_DATA,"3.3 V signal, unused",30,yellow,450,soldered splice / JST XH 6-pin above,YES,Needed by the arm plug. Link JP1 on the head board stays open
-H01,Head board,5 V rail,CM5-NANO-B,header pin 2,5V,5 V,26,red,75,"2 x 10 housing (Pololu 1917), hole 7 blocked",no,"Half of a ready-crimped ribbon lead (Pololu 4575, 150 mm cut in two). Its page does not list the ten colours: usual rainbow assumed"
-H02,Head board,5 V rail,CM5-NANO-B,header pin 4,5V,5 V,26,red,75,"2 x 10 housing (Pololu 1917), hole 7 blocked",no,"Half of a ready-crimped ribbon lead (Pololu 4575, 150 mm cut in two). Its page does not list the ten colours: usual rainbow assumed"
+H01,Head board,5 V rail,CM5-NANO-B,header pin 2,5V_HEAD,5 V,26,red,75,"2 x 10 housing (Pololu 1917), hole 7 blocked",no,"Half of a ready-crimped ribbon lead (Pololu 4575, 150 mm cut in two). Its page does not list the ten colours: usual rainbow assumed"
+H02,Head board,5 V rail,CM5-NANO-B,header pin 4,5V_HEAD,5 V,26,red,75,"2 x 10 housing (Pololu 1917), hole 7 blocked",no,"Half of a ready-crimped ribbon lead (Pololu 4575, 150 mm cut in two). Its page does not list the ten colours: usual rainbow assumed"
 H03,Head board,GND rail,CM5-NANO-B,header pin 6,GND,0 V,26,black,75,"2 x 10 housing (Pololu 1917), hole 7 blocked",no,"Half of a ready-crimped ribbon lead (Pololu 4575, 150 mm cut in two). Its page does not list the ten colours: usual rainbow assumed"
 H04,Head board,GND rail,CM5-NANO-B,header pin 9,GND,0 V,26,black,75,"2 x 10 housing (Pololu 1917), hole 7 blocked",no,"Half of a ready-crimped ribbon lead (Pololu 4575, 150 mm cut in two). Its page does not list the ten colours: usual rainbow assumed"
 H05,CM5-NANO-B,"header pin 8 (GPIO 14, TX)",Head board,"R1 1 k, to the servo line",SERVO_TX,3.3 V signal,26,brown,75,"2 x 10 housing (Pololu 1917), hole 7 blocked",no,"Half of a ready-crimped ribbon lead (Pololu 4575, 150 mm cut in two). Its page does not list the ten colours: usual rainbow assumed"
@@ -45,7 +51,7 @@ H08,CM5-NANO-B,"header pin 19 (GPIO 10, SPI)",Head board,"R7 330 ohm, to J2 pin 
 H09,CM5-NANO-B,header pin 12 (GPIO 18),Head board,R9 330 ohm,BUZZ_PIN,3.3 V tone,26,white,75,"2 x 10 housing (Pololu 1917), hole 7 blocked",no,"Half of a ready-crimped ribbon lead (Pololu 4575, 150 mm cut in two). Its page does not list the ten colours: usual rainbow assumed"
 H10,Head board,"R9 330 ohm, far end",Buzzer (piezo type),either leg,BUZZ,3.3 V tone,26,white,60,solder,no,Length assumed. 
 H11,Buzzer (piezo type),other leg,Head board,GND rail,GND,0 V,26,black,60,solder,no,Length assumed. 
-H12,Head board,5 V rail,Screen,"Power micro-USB, 5 V",5V,5 V,22,red,180,solder / Adafruit 1826 plug without its shell,no,"Length assumed. Vendor: 5 V, 440 mA"
+H12,Head board,5 V rail,Screen,"Power micro-USB, 5 V",5V_HEAD,5 V,22,red,180,solder / Adafruit 1826 plug without its shell,no,"Length assumed. Vendor: 5 V, 440 mA"
 H13,Head board,GND rail,Screen,"Power micro-USB, GND",GND,0 V,22,black,180,solder / Adafruit 1826 plug without its shell,no,Length assumed. Only the two outer contacts of the plug are used
 H14,CM5-NANO-B,mini HDMI,Screen,HDMI,HDMI,picture,flat ribbon,flat,200,Waveshare DIY parts 22623 + ribbon 14721 + 14527,no,Vendor: 200 mm. Its makers state no resolution limit: test at full resolution on the bench
 H15,USB hub,"port 1, D+",Screen,"Touch micro-USB, D+",USB_TOUCH_DP,USB data,30,green,180,solder / Adafruit 1826 plug,no,Length assumed. 
@@ -64,10 +70,10 @@ H24,USB hub,"port 3, GND",Camera (XIAO),"USB-C, GND",GND,0 V,30,black,120,solder
 H25,Head board,"D1 1N5817, stripe end (from J2 pin 1)",Camera (XIAO),pin 5V,CAM5V_D,"about 4.1 to 4.7 V in LIVE, 0 V in PRIVATE",26,orange,120,solder,no,Length assumed. Dead in PRIVATE. Voltage calculated
 H26,Camera (XIAO),pin GND,Head board,GND rail,GND,0 V,26,black,120,solder,no,Length assumed. 
 H27,Head board,servo socket J3 pin 1,Tilt servo (ID 2),socket A pin 1,GND,0 V,21 (Vendor),supplied,180,"servo's own cable, 3-pin JST EH",no,"Pin order from ROBOTIS: 1 GND, 2 VDD, 3 DATA"
-H28,Head board,servo socket J3 pin 2,Tilt servo (ID 2),socket A pin 2,5V,5 V,21 (Vendor),supplied,180,"servo's own cable, 3-pin JST EH",no,"Pin order from ROBOTIS: 1 GND, 2 VDD, 3 DATA"
+H28,Head board,servo socket J3 pin 2,Tilt servo (ID 2),socket A pin 2,5V_HEAD,5 V,21 (Vendor),supplied,180,"servo's own cable, 3-pin JST EH",no,"Pin order from ROBOTIS: 1 GND, 2 VDD, 3 DATA"
 H29,Head board,servo socket J3 pin 3,Tilt servo (ID 2),socket A pin 3,SERVO_DATA,3.3 V signal,21 (Vendor),supplied,180,"servo's own cable, 3-pin JST EH",no,"Pin order from ROBOTIS: 1 GND, 2 VDD, 3 DATA"
 H30,Tilt servo (ID 2),socket B pin 1,Pan servo (ID 1),socket A pin 1,GND,0 V,21 (Vendor),supplied,180,"servo's own cable, 3-pin JST EH",no,The pan servo sits in the neck and turns with the head
-H31,Tilt servo (ID 2),socket B pin 2,Pan servo (ID 1),socket A pin 2,5V,5 V,21 (Vendor),supplied,180,"servo's own cable, 3-pin JST EH",no,The pan servo sits in the neck and turns with the head
+H31,Tilt servo (ID 2),socket B pin 2,Pan servo (ID 1),socket A pin 2,5V_HEAD,5 V,21 (Vendor),supplied,180,"servo's own cable, 3-pin JST EH",no,The pan servo sits in the neck and turns with the head
 H32,Tilt servo (ID 2),socket B pin 3,Pan servo (ID 1),socket A pin 3,SERVO_DATA,3.3 V signal,21 (Vendor),supplied,180,"servo's own cable, 3-pin JST EH",no,The pan servo sits in the neck and turns with the head
 H33,Cooler (fan),4-pin plug,CM5-NANO-B,fan plug,FAN,5 V and speed signal,supplied,supplied,125,4-pin JST SH,no,"Waveshare CM5-FAN-3007-B-5V, 4 wires, 125 mm (Vendor); plug type not named there"
 X1,Privacy switch,"side 2, LIVE (same point as N7)",Microphone board,"USB-C plug, VBUS pad, through 10 k",VBUS_SENSE,"up to 5 V in LIVE, 0 V in PRIVATE",30,orange,120,solder,no,DO NOT FIT unless test T4b fails. Passes 0.5 mA at most (calculated)

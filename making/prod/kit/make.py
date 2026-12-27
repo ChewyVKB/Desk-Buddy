@@ -52,7 +52,7 @@ if (D/'blueprints.pdf').exists():
         im=d[i].render(scale=2100/d[i].get_width()).to_pil().convert('RGB'); o=W/'pictures'/f'sheet-{i+1}.webp'; im.save(o,quality=82,method=6)
         bl+=f'<div class="scroll fig sheet"><img src="pictures/{o.name}" width="{im.width}" height="{im.height}" loading="lazy" alt="Blueprint sheet {i+1}"></div>'
 draw=''
-for n,t in(('wiring','The whole wiring'),('power','Where the power goes'),('boards','The two solder boards'),('pinout','Every plug and pin')):
+for n,t in(('wiring','The whole wiring'),('power','Where the power goes'),('boards','The three solder boards'),('pinout','Every plug and pin')):
     s,(w,h)=pic(D/f'pictures/{n}.png',2400,q=86); draw+=f'<h2>{t}</h2><div class="scroll fig sheet"><img src="{s}" width="{w}" height="{h}" loading="lazy" alt="{t}"></div>'
 hw,_=pic(D/'pictures/hero-wide.jpg',2200,q=86); ex,(ew,eh)=pic(D/'pictures/exploded.jpg',1800); sz,(sw,sh)=pic(D/'pictures/sizes.png',2000,q=86)
 t=(K/'page.html').read_text('utf8')

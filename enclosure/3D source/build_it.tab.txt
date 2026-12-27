@@ -10,19 +10,19 @@
  },
  "buy": [
   {
-   "name": "{material} filament, warm white",
+   "name": "{material} filament, white",
    "parts": [
     "base_body.part",
     "shell.part",
     "switch_cap.part"
    ],
-   "note": "About {parts.mass as mass} plus supports, for: {parts}",
+   "note": "Flame-retardant, UL 94 V-0, such as Bambu Lab PC FR. About {parts.mass as mass} plus supports, for: {parts}",
    "inputs": [
-    "material = PETG"
+    "material = PC"
    ]
   },
   {
-   "name": "{material} filament, dark gray",
+   "name": "{material} filament, black",
    "parts": [
     "floor.part",
     "port_lid.part",
@@ -31,29 +31,20 @@
     "tongue.part",
     "yoke.part",
     "spine.part",
-    "cooler_clip.part"
-   ],
-   "note": "About {parts.mass as mass} plus supports, for: {parts}",
-   "inputs": [
-    "material = PETG"
-   ]
-  },
-  {
-   "name": "{material} filament, glossy black",
-   "parts": [
+    "cooler_clip.part",
     "face_plate.part"
    ],
-   "note": "About {parts.mass as mass} plus supports, for: {parts}",
+   "note": "Flame-retardant, UL 94 V-0, such as Bambu Lab PC FR. About {parts.mass as mass} plus supports, for: {parts}",
    "inputs": [
-    "material = PETG"
+    "material = PC"
    ]
   },
   {
-   "name": "{material} filament, clear or milky white",
+   "name": "{material} filament, clear",
    "parts": [
     "glow_ring.part"
    ],
-   "note": "About {parts.mass as mass} plus supports, for: {parts}",
+   "note": "Only the light ring. About {parts.mass as mass} plus supports, for: {parts}",
    "inputs": [
     "material = PETG"
    ]
@@ -64,7 +55,7 @@
   },
   {
    "name": "Stick-on steel wheel weight, 5 g",
-   "count": 23,
+   "count": 20,
    "note": "19 × 12 × 3 mm each. They keep the robot steady. Measure one before you print the floor."
   },
   {
@@ -95,7 +86,7 @@
  "before": [
   {
    "title": "Print the thirteen parts",
-   "note": "Measure one steel weight first. The floor's pockets are drawn for 19 × 12 × 3 mm.\nPETG, 0.2 mm layers. Walls and infill are set for each part.\nThe page lays each part the right way up. Print two of the cooler clip.\nSupports: body, head shell, black frame, head frame, neck, and a little for the slot cover. They all sit inside or behind.\nNo supports: floor, tilt yoke, glow ring, deck skin, small lid, cooler clips, switch cap.\nAdd a brim to the slot cover, yoke and switch cap."
+   "note": "Measure one steel weight first. The floor's pockets are drawn for 19 × 12 × 3 mm.\nFlame-retardant PC (UL 94 V-0), 0.2 mm layers. Dry it first, and print it in a closed printer. The light ring is clear PETG. Walls and infill are set for each part.\nThe page lays each part the right way up. Print two of the cooler clip.\nSupports: body, head shell, black frame, head frame, neck, and a little for the slot cover. They all sit inside or behind.\nNo supports: floor, tilt yoke, glow ring, deck skin, small lid, cooler clips, switch cap.\nAdd a brim to the slot cover, yoke and switch cap."
   }
  ],
  "inputs": [
@@ -109,7 +100,7 @@
  "steps": [
   {
    "title": "Slide the turning motor into the neck",
-   "note": "First smooth the edges of both wire openings with a file or fine sandpaper, so nothing can cut the soft insulation: the narrow slot in the neck and the hole in the body's deck.\nLeave the round horn on the motor. The software has already turned it to its middle.\nMotor and horn slide in together from the right.\nFeed the ten head wires up through the narrow slot on the left.\nTwo M2 × 8 screws at the front, from above.",
+   "note": "The wire openings in the neck and in the body's deck have round edges. Sand them smooth, so nothing can wear the soft insulation.\nLeave the round horn on the motor. The software has already turned it to its middle.\nMotor and horn slide in together from the right.\nFeed the ten head wires up through the narrow slot on the left.\nTwo M2 × 8 screws at the front, from above.",
    "moves": [
     {
      "add": "pan_horn",
@@ -390,8 +381,8 @@
    ]
   },
   {
-   "title": "Screw the four boards to the floor",
-   "note": "Push the microphone plug into the sound board first. Then four flat M3 × 10 from below, with nuts.\nPower board: four M2.5 × 6.\nSoldered base board: two M2.5 × 6 with washers. Lead its wires off sideways: only 2.9 mm is free above its front half.\nRegulator: two M2 × 4 into the nylon spacers, finger tight plus a quarter turn, its row of wire holes toward the back.\nIt gets hot, so keep wires off it.",
+   "title": "Screw the five boards to the floor",
+   "note": "Push the microphone plug into the sound board first. Then four flat M3 × 10 from below, with nuts.\nPower board: four M2.5 × 6.\nSoldered base board: two M2.5 × 6 with washers. Lead its wires off sideways: only 2.9 mm is free above its front half.\nGuard board: one M2.5 × 6. Its thyristor and the heat cut-out are already joined in one piece of heat-shrink, and lie in the pocket beside it.\nThe three fuses sit in their wires, flat on the floor.\nRegulator: two M2 × 4 into the nylon spacers, finger tight plus a quarter turn, its row of wire holes toward the back.\nIt gets hot, so keep wires off it.",
    "moves": [
     {
      "add": "mic_usb",
@@ -454,6 +445,37 @@
      "from": "+z",
      "by": "screw",
      "with": "screwdriver"
+    },
+    {
+     "add": "heat_cutout",
+     "on": "floor",
+     "from": "+z"
+    },
+    {
+     "add": "guard_board",
+     "on": "floor",
+     "from": "+z"
+    },
+    {
+     "add": "thyristor",
+     "on": "heat_cutout",
+     "from": "+z"
+    },
+    {
+     "add": "guard_screw",
+     "on": "guard_board",
+     "from": "+z",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": [
+      "fuse_12v",
+      "fuse_head",
+      "fuse_ring"
+     ],
+     "on": "floor",
+     "from": "+z"
     },
     {
      "add": "regulator",
@@ -678,19 +700,21 @@
     "head_board",
     "base_board",
     "plug_board",
-    "regulator"
+    "regulator",
+    "guard_board",
+    "thyristor",
+    "heat_cutout"
    ]
   },
   {
    "title": "Put in the steel weights",
-   "note": "Keep the robot unplugged.\nFirst cover every bare joint near the steel: heat-shrink at the hot regulator, tape elsewhere. Some stacks stand only about 3 mm from the base board, the power board and the regulator.\nThen 23 weights, one stack in each of the eight walled pockets. In the narrow front pocket, two stand on edge.\nIf a stack is higher than drawn, leave its top piece out: the body must close without force.",
+   "note": "Keep the robot unplugged.\nFirst cover every bare joint near the steel: heat-shrink at the hot regulator, tape elsewhere. Some stacks stand only about 3 mm from the base board, the power board and the regulator.\nThen 20 weights, one stack in each of the seven walled pockets. In the narrow front pocket, two stand on edge.\nIf a stack is higher than drawn, leave its top piece out: the body must close without force.",
    "moves": [
     {
      "add": [
       "weight_a",
       "weight_b",
       "weight_c",
-      "weight_d",
       "weight_e",
       "weight_f",
       "weight_g",
@@ -761,7 +785,7 @@
   },
   {
    "title": "Check the heat before you use it",
-   "note": "Tape two thin thermometer probes to the closed base: one underneath, below the regulator, and one on top, right above it. The regulator sits on the right, seen from the front.\nRun it at full load for an hour in a room of 25 °C, and stay with it. Both must stay below 60 °C.\nIf one gets hotter, turn the light ring down and test again. Don't use the robot before it passes.\nUntil the plastic is flame-retardant (UL 94 V-0) and it has a main fuse and a heat cut-out, don't run it unattended or overnight.",
+   "note": "Tape two thin thermometer probes to the closed base: one underneath, below the regulator, and one on top, right above it. The regulator sits on the right, seen from the front.\nRun it at full load for an hour in a room of 25 °C, and stay with it. Both must stay below 60 °C.\nIf one gets hotter, turn the light ring down and test again. Don't use the robot before it passes.\nDon't leave it running alone or overnight until it has passed this test and all the tests in the PDF guide.",
    "show": [
     "body",
     "floor",

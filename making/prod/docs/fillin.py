@@ -44,7 +44,7 @@ body=f'''| | |
 | Turntable | glides on slippery tape on a printed lip, so the motor's shaft carries no weight |
 | Clearance | {C['clear_text']} |
 | Taking it apart | two screws at the back, then the head slides out to the front |
-| Material | PETG for all {len(P)} parts ({M['printed_total']['pieces']} pieces). A flame-retardant grade (UL 94 V-0) is strongly advised for floor, base, shell, frame and neck, and needed before it runs alone |'''
+| Material | Flame-retardant PC (UL 94 V-0) for {len(P)-1} of the {len(P)} parts ({M['printed_total']['pieces']} pieces in all), clear PETG for the light ring. In an open printer: flame-retardant PETG |'''
 T=st['tests']; A=T[0]; B=T[1]
 strength=C['strength_text'].format(nf=A['factor'],ff=B['factor'])
 wt=ba['tilt_worst']; wp=ba['pan_worst']
@@ -60,14 +60,14 @@ def do(t):
 fill.update(DATE='27 December 2026',TESTS='199')                                              # README only: change both by hand
 (OUT.parent/'README.md').write_text(do((D/'README.src.md').read_text(encoding='utf8')),encoding='utf8',newline='\n')
 V=dict(date='27 December 2026',wiring_pages=['wiring','power','pinout','boards'],
- body=[('Size',f"{o['width']:.0f} wide, {o['height_on_its_feet']:.0f} high; base ⌀ {o['base_diameter']:.0f} mm"),('Head',f"{o['head_width']:.0f} × {o['head_height']:.0f} × {o['head_depth']:.0f} mm"),('Weight',f"about {ms['expected_total']/1000:.2f} kg"),('Material',f"PETG, {len(P)} printed parts, {M['printed_total']['grams']:.0f} g"),('Colour','warm white with a black front')],
+ body=[('Size',f"{o['width']:.0f} wide, {o['height_on_its_feet']:.0f} high; base ⌀ {o['base_diameter']:.0f} mm"),('Head',f"{o['head_width']:.0f} × {o['head_height']:.0f} × {o['head_depth']:.0f} mm"),('Weight',f"about {ms['expected_total']/1000:.2f} kg"),('Material',f"flame-retardant PC, {len(P)} printed parts, {M['printed_total']['grams']:.0f} g"),('Colour','white with a black front')],
  screen=[('Panel','5.5 inch IPS, 16:9, 1440 × 2560 used on its side'),('Picture','121.0 × 68.0, 260 cd/m², 50 Hz'),('Touch','10 points, through one clear film'),('Edge','one black front, an even 1.2 of white around it'),('Night','IPS cannot burn in like OLED; it dims and goes dark')],
  movement=[('Pan','±150°'),('Tilt','−15° to +35°'),('Motors','2 × ROBOTIS XL330-M288-T'),('Follows','a face or a voice, sideways and up and down')],
  senses=[('Microphones','4 in a ring, with echo removal and direction of the voice'),('Camera','5 MP with autofocus, hidden in the black strip'),('Speaker','4 Ω in its own chamber, about 2 W used'),('Light','70 lights in a ring under the base')],
  computer=[('Module','Raspberry Pi CM5 Lite, 4 GB, on CM5-NANO-B'),('Links','Wi-Fi and Bluetooth from the module'),('System','Raspberry Pi OS, 64 bit'),('Helper','optional hub in Docker on a home server')],
- power=[('Input','USB-C, 12 V, at least 2 A (Raspberry Pi 27 W supply)'),('Normal','12.5 W (calculated)'),('Worst second','23.7 W, 1.97 A (calculated)'),('Inside','5 V, 5 A regulator; fuses 0.5 A and 1.1 A'),('PRIVATE','switch opens the power wires of microphones, speaker and camera')],
+ power=[('Input','USB-C, 12 V, at least 2 A (Raspberry Pi 27 W supply)'),('Normal','12.5 W (calculated)'),('Worst second','23.7 W, 1.97 A (calculated)'),('Inside','5 V, 5 A regulator'),('Protection','five fuses, voltage guard, heat cut-out at 75 °C (untested)'),('PRIVATE','switch opens the power wires of microphones, speaker and camera')],
  limits=[('Tips over at',f"{ti['weakest_N']:.1f} N at the top edge (calculated)"),('Neck','30 N sideways with a factor of '+f"{A['factor']:.1f} (estimate)"),('Inside air',C['heat_short']),('Room','15 to 30 °C, dry, indoors'),('Lift it','by the base, never by the head')],
- build=[('Printer',f'{bed} bed, PETG'),('Parts',f"about ${C['total']:.0f}, tools extra"),('Skills','soldering, a multimeter, patience'),('Later','threads and a spare plug for a helping hand')])
+ build=[('Printer',f'{bed} bed, closed, for flame-retardant PC'),('Parts',f"about ${C['total']:.0f}, tools extra"),('Skills','soldering, a multimeter, patience'),('Later','threads and a spare plug for a helping hand')])
 json.dump(V,open(D/'values.json','w',encoding='utf8'),ensure_ascii=False,indent=1)
 X=dict(printed=[[name(p['file']),p['name'],p['copies'],' × '.join(f'{a:g}' for a in p['size_as_printed_mm']),p['grams_each'],p['material']+', '+re.sub(r'\s*#\w+','',p['colour']),p['print_side_down'],p['supports'].replace('mm2','mm²')] for p in P],
  printed_note='Weights as printed, without supports. 0.4 mm nozzle, 0.2 mm layers.',screws=[[n,re.sub(r'(?<=[\d.]) x (?=\d)',' × ',t),'; '.join(wh[t]),SRC.get(t,'')] for t,n in sc.items()]+[[n,re.sub(r'(?<=[\d.]) x (?=\d)',' × ',t),C['other_where'].get(t,''),SRC.get(t,'')] for t,n in M['screws']['other'].items()],qty=C['qty'],note=C['note'],drop=C['drop'])

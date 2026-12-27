@@ -3,12 +3,12 @@ from blueprints import *
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../enclosure') + '/'
 STEP, PRINT_DIR, OUT = D + 'desk_buddy.step', D + 'print', 'final'
 J = json.load(open(D + '3D source/model.json', encoding='utf8'))
-INFO = dict(project='Desk Buddy', date='2026-12-27', rev='A', tol='±0.3 mm, usual for home 3D prints', status='Not built or tested yet',
+INFO = dict(project='Desk Buddy', date='2026-12-27', rev='B', tol='±0.3 mm, usual for home 3D prints', status='Not built or tested yet',
             guess='Assumed: not measured on the real part yet. Measure the real part before you print.')
 Q = lambda letter, into, through, side='': dict(letter=letter, into=into, through=through, side=side)
 SCREWS = [Q('G', 'Servo horn#1', 'Base body'), Q('L', 'Servo horn#2', 'Tilt yoke, right wall'), Q('H', 'Servo#1', 'Neck, roof (rear two: slot cover too)'), Q('J', 'Servo#2', 'Neck, left cheek'), Q('K', 'Servo#2', 'Neck, right post'),
-          Q('D', 'Brass standoff', '5 V regulator'), Q('C', 'Brass standoff', 'Floor'), Q('N', 'Touch screen', 'Washer, head frame'), Q('P', 'Face plate', 'Head frame'), Q('Q', 'Head frame', 'USB hub'), Q('R', 'Head frame', 'Head board'), Q('S', 'Head frame', 'Computer clip'),
-          Q('E', 'Floor', 'USB-C power board'), Q('F', 'Floor', 'Washer, base board'), Q('M', 'M3 nut', 'Tilt yoke, ball bearing, neck'), Q('T', 'Heat-set insert', 'Head shell'), Q('A', 'Heat-set insert', 'Floor'), Q('B', 'M3 nut', 'Floor, microphone sound board')]
+          Q('D', 'Nylon spacer', '5 V regulator'), Q('C', 'Nylon spacer', 'Floor'), Q('N', 'Touch screen', 'Washer, head frame'), Q('P', 'Face plate', 'Head frame'), Q('Q', 'Head frame', 'USB hub'), Q('R', 'Head frame', 'Head board'), Q('S', 'Head frame', 'Computer clip'),
+          Q('E', 'Floor', 'USB-C power board'), Q('F', 'Floor', 'Washer, base board'), Q('U', 'Floor', 'Guard board'), Q('M', 'M3 nut', 'Tilt yoke, ball bearing, neck'), Q('T', 'Heat-set insert', 'Head shell'), Q('A', 'Heat-set insert', 'Floor'), Q('B', 'M3 nut', 'Floor, microphone sound board')]
 HATCH = {'Head shell': 45, 'Base body': 45, 'Floor': 135, 'Head frame': 30, 'Neck': 135, 'Tilt yoke': 60, 'Face plate': 120, 'Slot cover': 60, 'Glow ring': 60, 'Deck skin': 45, 'Plug lid': 45, 'Computer clip': 45, 'Switch cap': 45}
 STEPNAME = {}; PARTS = {}
 SAYS = {'shell': ['Supports only inside: under the block', 'for the two rear screws and at the back wall'], 'body': ['Supports under the whole deck'], 'floor': ['No supports, bridges up to 12 mm'], 'frame': ['Almost no supports: 8 mm²', 'at one small lip'], 'neck': ['Supports: 31 mm², beside the turntable', 'and under one steep slope'], 'yoke': ['No supports, print with a brim'],
@@ -18,11 +18,11 @@ for p in J['printed_parts']:
     f = os.path.basename(p['file']); k = f[:-4]; col = p['colour'].split(' #')[0]
     PARTS[p['name']] = dict(file=f, copies=p['copies'], grams=p['grams_each'], material_text='%s, %s' % (p['material'], col), made='printed, ' + col, hatch=HATCH[p['name']],
                             print=['On the plate: ' + DOWN[k], '%d walls, %d %% filled, layers of %s mm' % (p['walls'], p['infill_percent'], p['layer_mm'])] + SAYS[k])
-BOUGHT = {'Servo': dict(label='Motor XL330-M288-T', hatch=dict(angle=45, gap=1.1)), 'Touch screen': dict(hatch=dict(angle=135, gap=1.2)), 'Steel weights': dict(qty=23, hatch=dict(angle=45, gap=1.6, cross=True)), 'Computer cooler with fan': dict(hatch=dict(angle=150, gap=1.4)),
-          'Brass standoff': dict(label='Nylon spacer M2 × 5'), 'Lit area of the screen': dict(label='Lit area of the screen')}
+BOUGHT = {'Servo': dict(label='Motor XL330-M288-T', hatch=dict(angle=45, gap=1.1)), 'Touch screen': dict(hatch=dict(angle=135, gap=1.2)), 'Steel weights': dict(qty=20, hatch=dict(angle=45, gap=1.6, cross=True)), 'Computer cooler with fan': dict(hatch=dict(angle=150, gap=1.4)),
+          'Nylon spacer': dict(label='Nylon spacer M2 × 5'), 'Lit area of the screen': dict(label='Lit area of the screen')}
 OUTER = ['Head shell', 'Face plate', 'Touch screen']
 HEAD = OUTER + ['Head frame', 'Tilt yoke', 'Lit area*', 'Camera', 'Camera board', 'Computer carrier board', 'Computer module', 'Computer cooler*', 'Computer clip', 'Computer plug', 'USB hub', 'Head board', 'Buzzer', 'Picture plug*', 'USB plug*', 'Touch plug', 'Screen power plug', 'Ball bearing', 'Servo horn#2', 'USB-C plug#1']
-GROUPS = {'head': HEAD, 'neck': ['Neck', 'Slot cover', 'Servo'], 'small': ['Screw', 'M3 nut', 'Heat-set insert', 'Flat-head*', 'Small flat*', 'M2.5 washer', 'Brass standoff'],
+GROUPS = {'head': HEAD, 'neck': ['Neck', 'Slot cover', 'Servo'], 'small': ['Screw', 'M3 nut', 'Heat-set insert', 'Flat-head*', 'Small flat*', 'M2.5 washer', 'Nylon spacer'],
           'outside': OUTER + ['Lit area*', 'Camera', 'Neck', 'Slot cover', 'Tilt yoke', 'Base body', 'Floor', 'Plug lid', 'Glow ring', 'Deck skin', 'Privacy switch', 'Switch cap', 'Rubber foot']}
 MOTIONS = [dict(name='pan', axis=cyl('Servo horn#1', (0, 0, 17), d=16), about='+z', limits=tuple(J['movement']['pan_limits']), parts=['head', 'neck']),
            dict(name='tilt', axis=cyl('Ball bearing', (-18, -12, 76.2), d=10), about='-x', limits=tuple(J['movement']['tilt_limits']), parts=['head'])]

@@ -1,0 +1,12 @@
+partdown 3
+// Coordinates: base frame. Lies in its pocket on the floor, wires toward the guard board.
+part "Heat cut-out" {
+  mass 3 g
+  color "#efece6"
+  bought
+  designation "KSD9700, 75 °C, normally closed, plastic case 20 x 8 x 4.2 mm"
+  // rough: case size from shop pages, wires left out. Measure yours before you print the floor
+  sketch case_plan on xy(3.8 mm) { case = rect(20 mm, 8 mm, center: [54.6 mm, 17.2 mm], corner: 0.8 mm) }
+  case = extrude(case_plan, 4.2 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

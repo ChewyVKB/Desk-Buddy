@@ -47,7 +47,7 @@ panel(AX, 20, W1, 480, "Privacy switch, from behind", "Six pins, two sides. The 
 cx = AX + W1 / 2; s.rect(cx - 72, 122, 144, 260, "#FDECEC", "#D88", 2.5, 14)
 s.text(cx - 34, 150, "1", 21, "middle", SOFT, True); s.text(cx + 34, 150, "2", 21, "middle", SOFT, True)
 rows = ((190, "LIVE"), (268, "middle"), (346, "PRIVATE"))
-lab = {(0, 0): (("12 V to the", "mic board"), V12), (0, 1): (("12 V from", "HUSB238"), V12), (0, 2): (("nothing",), "#B9C0CC"),
+lab = {(0, 0): (("12 V to the", "mic board"), V12), (0, 1): (("12 V from", "cut-out K1"), V12), (0, 2): (("nothing",), "#B9C0CC"),
        (1, 0): (("5 V to the", "camera, N7"), CAM), (1, 1): (("5 V from", "fuse F1"), V5), (1, 2): (("red light,", "sense"), PRV)}
 for r, (y, _) in enumerate(rows):
     for c in (0, 1):

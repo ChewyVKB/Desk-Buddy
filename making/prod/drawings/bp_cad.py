@@ -462,17 +462,19 @@ def find_holes(inst, axis, dmax=30., keep=None):
         far = [not [w for w in W if w > m['hi'] - .01], not [w for w in W if w < m['lo'] + .01]]; near = [not [w for w in W if m['hi'] - .01 < w < hi + .4], not [w for w in W if lo - .4 < w < m['lo'] + .01]]      # open to the outside / open into the next space
         out.append(dict(kind='hole', c=o + ax * (m['lo'] + m['hi']) / 2, d=2 * m['r'], lo=lo, hi=hi, mlo=m['lo'], mhi=m['hi'], through=near[0] and near[1], open_up=far[0], open_dn=far[1], near_up=near[0], near_dn=near[1], cut_open=bool(m.get('open')),
                         sink=max([2 * c[3]['r'] for c in cs], default=None), sink_h=[c[2] for c in cs], steps=[(2 * q['r'], q['lo'], q['hi']) for q in L[1:]]))
-    used = set()
+    used = set(); pairs = []
     for i, a in enumerate(halves):
         for j in range(i + 1, len(halves)):
             b = halves[j]
-            if i in used or j in used or abs(a[0] - b[0]) > .01 or abs(a[2] - b[2]) > .3 or abs(a[3] - b[3]) > .3: continue
+            if abs(a[0] - b[0]) > .01 or abs(a[2] - b[2]) > .3 or abs(a[3] - b[3]) > .3: continue
             u = b[1] - a[1]; L = np.linalg.norm(u)
             if L < .05 or L > dmax: continue
-            u /= L; ma, mb = a[4] - a[1], b[4] - b[1]; ma, mb = ma - ax * (ma @ ax), mb - ax * (mb @ ax)
-            if ma @ u > -.7 * a[0] or mb @ u < .7 * b[0]: continue
-            used |= {i, j}; o = (a[1] + b[1]) / 2; W = ray(inst.shape, o + ax * ((inst.rough @ np.abs(ax)).min() - 50), ax)
-            out.append(dict(kind='slot', c=o + ax * (a[2] + a[3]) / 2, d=2 * a[0], L=L + 2 * a[0], u=u, lo=a[2], hi=a[3], mlo=a[2], mhi=a[3], through=not [w for w in W if a[2] - .01 < w + (inst.rough @ np.abs(ax)).min() - 50 < a[3] + .01], open_up=True, open_dn=True, near_up=True, near_dn=True, sink=None, steps=[]))
+            u /= L; ma, mb = a[4] - a[1], b[4] - b[1]; ma, mb = ma - ax * (ma @ ax), mb - ax * (mb @ ax); fit = min(-(ma @ u), mb @ u) / a[0]
+            if fit >= .7: pairs.append((-round(float(fit), 3), L, i, j, u))
+    for _, L, i, j, u in sorted(pairs, key=lambda q: q[:4]):           # ends that face each other squarely first, so that neighbouring slots are not crossed
+        if i in used or j in used: continue
+        a, b = halves[i], halves[j]; used |= {i, j}; o = (a[1] + b[1]) / 2; W = ray(inst.shape, o + ax * ((inst.rough @ np.abs(ax)).min() - 50), ax)
+        out.append(dict(kind='slot', c=o + ax * (a[2] + a[3]) / 2, d=2 * a[0], L=L + 2 * a[0], u=u, lo=a[2], hi=a[3], mlo=a[2], mhi=a[3], through=not [w for w in W if a[2] - .01 < w + (inst.rough @ np.abs(ax)).min() - 50 < a[3] + .01], open_up=True, open_dn=True, near_up=True, near_dn=True, sink=None, steps=[]))
     return [h for h in out if keep is None or keep(h)]
 
 def solid_at(shape, p): c = BRepClass3d_SolidClassifier(shape, gp_Pnt(*[float(v) for v in p]), 1e-6); return c.State() == TS.TopAbs_IN

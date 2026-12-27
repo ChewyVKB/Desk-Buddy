@@ -1,0 +1,11 @@
+partdown 3
+// Lies along X on its place, with its heat-shrink on.
+part "Fuse in the wire" {
+  mass 1 g
+  color "#2f3338"
+  bought
+  designation "Littelfuse 473 series, 7.1 x 3.4 mm, under heat-shrink"
+  sketch end_plan on yz { sleeve = circle(d: 4.2 mm, center: [0, 2.1 mm]) }
+  sleeve = extrude(end_plan, 12 mm, both: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

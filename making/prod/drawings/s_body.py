@@ -1,7 +1,7 @@
 from final_base import *
 BB = 'Base body'; AXIS = cyl(BB, (0, 0, 14), d=5); BOT, TOP = ext('-z'), ext('+z')
 PL, PR = cyl(BB, (44.69, 57.93, 11.2), d=7), cyl(BB, (49.29, 54.07, 11.2), d=7); PLUG = mid(PL, PR); SW1, SW2 = cyl(BB, (-33.23, -65.11, 10.8), d=5.4), cyl(BB, (-28.52, -67.31, 10.8), d=5.4); SW = mid(SW1, SW2); LED = cyl(BB, (-22.32, -70.1, 10.8), d=2.1)
-WL, WR, WF, WB = pln(BB, (-7.5, 16.5, 12.6), '+x'), pln(BB, (7.5, 16.5, 12.6), '-x'), pln(BB, (0, 13, 12.6), '+y'), pln(BB, (0, 20, 12.6), '-y')
+WL, WR, WF, WB = quad(cyl(BB, (-8.55, 16.5, 12.05), d=2.1), '+x'), quad(cyl(BB, (8.55, 16.5, 12.05), d=2.1), '-x'), pln(BB, (0, 13, 12.6), '+y'), pln(BB, (0, 20, 12.6), '-y')
 SL = next(q for q in J['holes']['base_body'] if 'warm-air slots' in q['what'])
 def turned(deg): return ((math.cos(math.radians(deg)), math.sin(math.radians(deg)), 0), '+z')
 def side(deg, s=1): return (-s * math.sin(math.radians(deg)), s * math.cos(math.radians(deg)), 0)
@@ -18,5 +18,5 @@ SHEET = parts_sheet(BB, [
     view('Plug opening', turned(50), (302, 137), BB, clip=(PLUG, 9), scale=1., title_y=108, dims=[hor(quad(PL, side(50)), quad(PR, side(50, -1)), 'top'), ver(quad(PL, '-z'), quad(PL, '+z'), 'left'), ver(BOT, PL, 'right')]),
     view('Switch, red light', turned(-115), (356, 137), BB, clip=(mid(SW, off(LED)), 11), scale=1., title_y=108, dims=[hor(quad(SW1, side(-115, -1)), quad(SW2, side(-115)), 'top'), ver(quad(SW1, '-z'), quad(SW1, '+z'), 'left'), dia(LED, 'Ø{}', ang=60, out=14)]),
     hole_table('From below', (284, 281)),
-    words((284, 95), ['18 slots for warm air at the back, %s × %s high,' % (num(SL['size'][0]), num(SL['size'][1])), 'every 2.8°, rising 25° toward the inside.', 'Stops under the deck hold speaker, capacitor and', 'weights down if their tape lets go.', 'The switch lever points 25° left of the front.'], title='Notes'),
+    words((284, 95), ['18 slots for warm air at the back, %s × %s high,' % (num(SL['size'][0]), num(SL['size'][1])), 'every 2.8°, rising 25° toward the inside.', 'Stops under the deck hold speaker, capacitor and', 'thyristor down if they come loose.', 'The wire hole is rounded at both ends.', 'The switch lever points 25° left of the front.'], title='Notes'),
     view('As it lies on the plate', 'iso', (62, 38), BB, as_printed=True, scale=.25), print_facts((112, 62), BB)], .5, bar=(116, 14))

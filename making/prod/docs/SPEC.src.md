@@ -11,7 +11,7 @@ The design uses these defaults. Every one can be changed without redesigning the
 | Input | Default used here | How to change it |
 |---|---|---|
 | Budget | About ${{COST}} in parts before shipping and tax, about ${{COSTMIN}} without camera, glow ring and other extras; tools are separate | `parts-list.xlsx` marks what can be left out |
-| Printer | Any FDM printer with a {{BED}} mm bed that prints PETG | parts are separate STL and STEP files |
+| Printer | A closed FDM printer with a {{BED}} mm bed that prints flame-retardant PC, or an open one with flame-retardant PETG | parts are separate STL and STEP files |
 | Robot computer | Raspberry Pi Compute Module 5 Lite, 4 GB, wireless | 2 GB is too small for the robot's own speech models |
 | Robot OS | Raspberry Pi OS 64-bit, Debian 13, with desktop | the installer refuses anything else |
 | Display | 5.5 inch 16:9 touch IPS, 1440 × 2560, used on its side | the page scales; the front and the frame do not |
@@ -160,6 +160,9 @@ The full list with links and prices is in `parts-list.xlsx`.
 | One-resistor servo line. Common, but not ROBOTIS's own circuit. Fallback: a U2D2 adapter | T10 |
 | Espressif's USB webcam example runs on the XIAO with the pin table in the guide | guide, step 6 |
 | Post positions of the screen (read from a photo, ±0.7 mm), cooler stack, steel weights, film thickness | guide, step 1 |
+| Heat cut-out: size, 75 ± 5 °C, plastic case. Read on shop pages, no maker's data sheet | T0a, and measure it |
+| The guard board trips below 7.5 V | T0b |
+| Printed parts reach V-0 at 2 mm walls as the filament maker's test bars do | none at home; a test strip only shows if it keeps burning |
 | Fast USB over 45 cm of thin twisted wire in a moving neck | long camera and sound test |
 
 ### 2.2 Power
@@ -182,7 +185,19 @@ The full list with links and prices is in `parts-list.xlsx`.
 
 If the regulator reaches only 85 %, the worst second is 24.9 W or 2.07 A; the supply gives 2.25 A at 12 V. Test T11 checks it. If it shows more than 2.0 A, lower the ring to 0.20 first, then the speaker to 1.5 W.
 
-**Protection.** The supply and the regulator limit themselves. Resettable fuses guard the thin camera wire in the moving neck (0.5 A) and the spare arm plug (1.1 A). *Not covered, and worth fixing before it runs alone:* a regulator that fails and passes 12 V to the 5 V side; overheating, because nothing cuts the power at a set temperature; a light ring stuck at full white (about 1.2 A, only the software limits it); a short in the neck's 5 V pair, which has no fuse of its own; and swapped wires at the microphone board's terminal or the light strip.
+**Protection.** Calculated, and tried by nobody yet `[UNVERIFIED / ASSUMPTION]`.
+
+| Fault | What is meant to stop it |
+|---|---|
+| The 5 V regulator fails and passes 12 V | a guard board: a thyristor shorts the 5 V rail at about 6.2 V, 7.5 V at the latest, and the supply shuts off or blows fuse F3 |
+| Short on the 12 V side | the supply's own limit, then F3, 3 A slow |
+| Short in the neck or the head | F4, 4 A slow; F1, 0.5 A, for the camera wire |
+| Light ring stuck at full white, or shorted | F5, 0.5 A slow |
+| Short in a later arm | F2, 1.1 A |
+| The base gets too hot | cut-out K1 opens all 12 V at 75 ± 5 °C and closes again when cool |
+| Something still burns | flame-retardant plastic, UL 94 V-0, for all parts but the light ring |
+
+*Not covered:* a slow climb of the 5 V rail to about 6 V, which is below the guard's trip point; a hot joint in the head, where there is no cut-out; swapped wires at the microphone board's terminal or the light strip.
 
 **Running cost.** 12.5 W day and night is about 110 kWh a year (calculated), less with the screen dark at night.
 
@@ -457,10 +472,11 @@ The PDFs are made from the Markdown files with Chrome and `guide.css`.
 | H-1 | `deskbuddy check` | every line says ok | bench |
 | H-2 | Switch to PRIVATE, measure 12 V at the mic board and 5 V at the camera | both read 0 V; red light on | bench |
 | H-3 | USB-C power meter: idle, talking, moving, everything at once (T11) | about 12 W in normal use, never above 24 W or 2.0 A | calculated: 12.5 and 23.7 W; bench |
+| H-3a | Protection: heat cut-out with a hair dryer (T0a), guard board with a 9 V battery (T0b) | cut-out opens and closes again; guard drops to about 1 V | bench, **before the first power-on** |
 | H-4 | An hour with everything busy: `vcgencmd measure_temp`, base closed, one thermometer under the regulator and one on the base above it, in a 25 °C room | computer below 80 °C, both places below 60 °C, head shell below 45 °C | bench |
 | H-5 | Push at the top edge of the head with 3 N, about 300 g on a kitchen scale, head straight and turned | doesn't tip | calculated: {{TIP}} N in the weakest pose; bench |
 | H-6 | Pull the head sideways with 15 N, about 1.5 kg on a luggage scale, base held | no crack, no lasting bend | estimated: twice that holds; bench |
-| H-7 | Open the base after a week | weights, speaker, capacitor tight; neck wires unharmed; nothing brown or soft at the regulator | bench |
+| H-7 | Open the base after a week | weights, speaker, capacitor tight; neck wires unharmed; nothing brown or soft at the regulator, guard board and fuses | bench |
 | U-1 | Open a card for a minute, then `deskbuddy timings` | 45 frames a second or more, on a 50 Hz screen | bench |
 | U-2 | Every button on the glass | inside it, 7 mm or larger | done on PC (`test_ui.py`) |
 

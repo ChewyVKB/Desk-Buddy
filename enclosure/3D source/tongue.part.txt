@@ -1,7 +1,7 @@
 partdown 3
 // Coordinates: base frame at pan 0, as the neck. A curved lid that turns with the neck and hides the opening behind it.
 part "Slot cover" {
-  material "PETG"
+  material "PC"
   color "#2b2d30"
   made by print(walls: 4, infill: 100)
   param reach = 70 deg in 66..71 deg "How far it reaches up behind the head"

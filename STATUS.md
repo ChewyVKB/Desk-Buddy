@@ -8,27 +8,39 @@ The design is finished on the computer. Nobody has built or measured one yet.
 * **Screen:** Waveshare 5.5 inch touch screen, 1440 × 2560, used on its side.
 * **Movement:** turns ±150°, tilts −15° to +35°, follows whoever is talking.
 * **Later:** a helping hand. The base has the threads and a spare plug for it; the arm itself is not designed.
-* **Cost:** $751 for everything, $666 without the extras, tools about $130 on top.
+* **Protection:** three more fuses, a guard against too much voltage, a heat cut-out, flame-retardant plastic, round edges for the neck wires. In the 3D model, wiring, parts list, guide and drawings.
+* **Cost:** $830 for everything, $745 without the extras, tools about $130 on top.
 
-## Solve before it runs alone, worst first
+## Ready to order
 
-None of this is in the design yet.
+Yes, from [parts-list.xlsx](docs/parts-list.xlsx), in this order:
 
-1. **Ordinary PETG burns**, and it surrounds electronics that can draw up to 27 W. Idea: flame-retardant (V-0) filament for floor, base body, shell, frame and neck.
-2. **Nothing cuts the power** if it overheats or if the 5 V regulator lets 12 V through, and the light ring has no fuse. Idea: a 3 A fuse and a 70 to 75 °C cut-out in the grey 12 V wire after the USB-C power board, an overvoltage clamp of about 6 V on the 5 V side, a resettable fuse of about 0.5 A in wire B15.
-3. **The ten neck wires could rub through**, and the 5 V pair has no fuse. Idea: smooth edges, a slippery sleeve, a fuse of about 4 A before the neck, and a test of 1,000 turns. If that fails: turn only ±90°, or use a slip ring.
-4. **The heat test may fail the first time.** The top of the base is estimated at 60 to 65 °C under full load; the limit is 60 °C.
+1. The computer module, the regulator and the screen: hardest to get, and tested first on the bench.
+2. The other electronics, the parts under "Protection" included.
+3. The plastic: PC FR in white and black, because the printer here is closed. Check first that its nozzle reaches 270 °C, its bed 100 °C, and that the bed is 180 × 180 mm or larger.
+
+Measure the parts marked "Assumed" in the blueprints before printing.
+
+## Only the real robot can show, worst first
+
+Until all of these have passed, it must not run alone or overnight.
+
+1. **The protection has never been tried.** Tests T0a, T0b and T2 in the build guide, before the first power-on.
+2. **The heat test may fail the first time.** The top of the base is estimated at 62 to 68 °C under full load; the limit is 60 °C. A hot room could also trip the cut-out.
+3. **The head has no cut-out of its own.** The computer slows itself down when it is hot, and fuse F4 covers the wires.
+4. **The neck wires could still rub through.** Look at them after a week. If they show wear: turn only ±90°.
+5. **5 V creeping up to about 6 V** would not trip the guard and could harm the screen or the computer.
+6. **The picture on this screen** through the thin ribbon, and the computer fed through its pins.
 
 Also open: drinks spilled into the vents, and lifting it by the head. This list can miss things. Someone qualified should check the design before use.
 
 ## Next steps
 
-1. Decide on the protection above **before ordering parts**. It changes the wiring, solder boards, parts list, guide and some prints together.
+1. Order the parts, start with the bench tests in steps 3 to 5 of the guide.
 2. Try the program on a PC: `Start Desk Buddy.cmd`, then with voice. Not tested yet: the first-time setup on a fresh PC, and voice with a real microphone.
 3. Tune the screen design after trying it.
-4. Order parts, then measure the ones marked "Assumed" in the blueprints before printing.
-5. Bring the software in line with [software-changes.md](making/prod/electronics/software-changes.md), sections 5 and 6.
-6. Design the helping hand. It needs its own power, fuse and tipping check.
+4. Bring the software in line with [software-changes.md](making/prod/electronics/software-changes.md), sections 5 and 6.
+5. Design the helping hand. It needs its own power, fuse and tipping check.
 
 ## Before this repository goes public
 

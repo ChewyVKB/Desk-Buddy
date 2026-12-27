@@ -4,11 +4,11 @@ SIDES = ['Left and right are meant as seen from the front of the robot.', '“Th
 SHEETS = [
  dict(id='s-base', title='Screws, 1 of 3: base', all='base', scale=.5, bar=None, items=[
    view('Closed base from below', 'bottom', (76, 214), ['Base body', 'Floor', 'Plug lid', 'Rubber foot', 'Switch cap', 'screws:ABC'], screws='ABC', centres=[]),
-   view('Floor from above, body off', 'top', (202, 214), ['Floor', 'Glow ring', 'USB-C power board', 'Base board', '5 V regulator', 'Microphone sound board', 'M2.5 washer#7', 'M2.5 washer#8', 'M3 nut', 'screws:DEF'], screws='DEF', centres=[]),
+   view('Floor from above, body off', 'top', (202, 214), ['Floor', 'Glow ring', 'USB-C power board', 'Base board', 'Guard board', 'Thyristor', '5 V regulator', 'Microphone sound board', 'M2.5 washer#7', 'M2.5 washer#8', 'M3 nut', 'screws:DEFU'], screws='DEFU', centres=[]),
    view('Body from below, floor off', 'bottom', (328, 214), ['Base body', 'Servo horn#1', 'screws:G'], screws='G', centres=[]),
-   screw_table((18, 143), 'ABCDEFG'),
-   nuts((18, 82), [['8', 'M3 heat-set inserts 5.7 long', '4 in the base body for A, 4 in the floor (spare, for a later arm)'], ['4', 'M3 nuts', 'on top of the microphone board, for B'], ['2', 'M2.5 washers', 'under the heads of F'], ['2', 'Nylon spacers M2 × 5, thread inside', 'between floor and regulator, for C and D']]),
-   words((18, 36), SIDES + ['C and D: finger tight plus a quarter turn, no more. The spacers are nylon.'])]),
+   screw_table((18, 143), 'ABCDEFGU'),
+   nuts((18, 77), [['8', 'M3 heat-set inserts 5.7 long', '4 in the base body for A, 4 in the floor (spare, for a later arm)'], ['4', 'M3 nuts', 'on top of the microphone board, for B'], ['2', 'M2.5 washers', 'under the heads of F'], ['2', 'Nylon spacers M2 × 5, thread inside', 'between floor and regulator, for C and D']]),
+   words((18, 32), SIDES + ['C and D: finger tight plus a quarter turn, no more. The spacers are nylon.'])]),
  dict(id='s-neck', title='Screws, 2 of 3: neck', all='neck', scale=2/3, bar=None, items=[
    view('Neck from above', 'top', (70, 236), ['Neck', 'Slot cover', 'Servo#1', 'screws:H'], screws='H', centres=[]),
    view('From the left, yoke off', 'left', (160, 229), ['Neck', 'Slot cover', 'Servo', 'screws:J'], screws='J', centres=[]),

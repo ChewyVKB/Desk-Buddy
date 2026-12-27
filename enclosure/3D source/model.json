@@ -5,7 +5,7 @@
  "artifact": {
   "slug": "810410b7-aa70-4729-a760-0eba2f82e7db",
   "url": "https://claude.ai/artifact/Gw2LM2VEkDNMKmpsgH72G2",
-  "version": "1798392745-35a1"
+  "version": "1798403555-c4c9"
  },
  "axes": {
   "base_frame": "origin on the pan axis at the base's reference plane, +x right seen from the front, -y toward the front, +z up. The rubber feet reach down to z -0.5, so add 0.5 for the height above the desk. All places here use this frame at pan 0, tilt 0.",
@@ -36,7 +36,7 @@
    87.5
   ],
   "front_corner_radius": 11.0,
-  "glass_in_front_of_shell_rim": 0.4,
+  "shell_rim_in_front_of_glass": 0.4,
   "shell_pocket": [
    140.8,
    87.9
@@ -90,9 +90,9 @@
     90.4,
     83.6
    ],
-   "grams_each": 77,
-   "material": "PETG",
-   "colour": "warm white #e9e6df",
+   "grams_each": 73,
+   "material": "PC, flame-retardant (UL 94 V-0)",
+   "colour": "white #e9e6df",
    "print_side_down": "front (open side)",
    "supports": "yes: 606 mm2 inside, under the block for the two rear screws and at the back wall",
    "walls": 4,
@@ -114,16 +114,16 @@
     150.0,
     13.5
    ],
-   "grams_each": 56,
-   "material": "PETG",
-   "colour": "warm white #e9e6df",
+   "grams_each": 53,
+   "material": "PC, flame-retardant (UL 94 V-0)",
+   "colour": "white #e9e6df",
    "print_side_down": "bottom (open side)",
    "supports": "yes: 8200 mm2, the whole underside of the deck",
    "walls": 4,
    "infill_percent": 25,
    "layer_mm": 0.2,
    "touches_bed_mm2": 897,
-   "volume_mm3": 49471.0,
+   "volume_mm3": 49501.3,
    "closed_mesh": true,
    "time": "not given by the tool"
   },
@@ -138,16 +138,16 @@
     148.2,
     13.8
    ],
-   "grams_each": 51,
-   "material": "PETG",
-   "colour": "dark gray #2b2d30",
+   "grams_each": 48,
+   "material": "PC, flame-retardant (UL 94 V-0)",
+   "colour": "black #2b2d30",
    "print_side_down": "bottom",
    "supports": "none (bridges up to 12 mm)",
    "walls": 4,
    "infill_percent": 60,
    "layer_mm": 0.2,
-   "touches_bed_mm2": 15156,
-   "volume_mm3": 41610.8,
+   "touches_bed_mm2": 15168,
+   "volume_mm3": 41478.6,
    "closed_mesh": true,
    "time": "not given by the tool"
   },
@@ -162,9 +162,9 @@
     86.8,
     58.8
    ],
-   "grams_each": 69,
-   "material": "PETG",
-   "colour": "dark gray #2b2d30",
+   "grams_each": 65,
+   "material": "PC, flame-retardant (UL 94 V-0)",
+   "colour": "black #2b2d30",
    "print_side_down": "front (flat side)",
    "supports": "almost none: 8 mm2 at one small lip",
    "walls": 5,
@@ -186,16 +186,16 @@
     48.4,
     70.8
    ],
-   "grams_each": 28.7,
-   "material": "PETG",
-   "colour": "dark gray #2b2d30",
+   "grams_each": 27.1,
+   "material": "PC, flame-retardant (UL 94 V-0)",
+   "colour": "black #2b2d30",
    "print_side_down": "bottom (turntable)",
    "supports": "small: 31 mm2 (two edges beside the turntable, one 63 degree slope)",
    "walls": 5,
    "infill_percent": 100,
    "layer_mm": 0.2,
    "touches_bed_mm2": 325,
-   "volume_mm3": 22568.6,
+   "volume_mm3": 22543.0,
    "closed_mesh": true,
    "time": "not given by the tool"
   },
@@ -210,9 +210,9 @@
     34.6,
     52.0
    ],
-   "grams_each": 16.6,
-   "material": "PETG",
-   "colour": "dark gray #2b2d30",
+   "grams_each": 15.7,
+   "material": "PC, flame-retardant (UL 94 V-0)",
+   "colour": "black #2b2d30",
    "print_side_down": "front",
    "supports": "none; use a brim",
    "walls": 5,
@@ -234,9 +234,9 @@
     87.5,
     8.7
    ],
-   "grams_each": 20,
-   "material": "PETG",
-   "colour": "glossy black #0c0d0f",
+   "grams_each": 19,
+   "material": "PC, flame-retardant (UL 94 V-0)",
+   "colour": "black #0c0d0f",
    "print_side_down": "front, on a smooth plate",
    "supports": "yes: 653 mm2, only under the two side rails (hidden behind the glass)",
    "walls": 4,
@@ -258,9 +258,9 @@
     18.4,
     45.1
    ],
-   "grams_each": 2.64,
-   "material": "PETG",
-   "colour": "dark gray #2b2d30",
+   "grams_each": 2.5,
+   "material": "PC, flame-retardant (UL 94 V-0)",
+   "colour": "black #2b2d30",
    "print_side_down": "right side",
    "supports": "a little: 16 mm2; use a brim",
    "walls": 4,
@@ -284,7 +284,7 @@
    ],
    "grams_each": 3.43,
    "material": "PETG",
-   "colour": "clear or milky white",
+   "colour": "clear",
    "print_side_down": "bottom",
    "supports": "none",
    "walls": 3,
@@ -306,9 +306,9 @@
     83.6,
     0.3
    ],
-   "grams_each": 1.4,
-   "material": "PETG",
-   "colour": "dark gray #2b2d30",
+   "grams_each": 1.32,
+   "material": "PC, flame-retardant (UL 94 V-0)",
+   "colour": "black #2b2d30",
    "print_side_down": "bottom",
    "supports": "none (0.3 thick: one or two layers)",
    "walls": 2,
@@ -330,9 +330,9 @@
     15.5,
     5.8
    ],
-   "grams_each": 0.62,
-   "material": "PETG",
-   "colour": "dark gray #2b2d30",
+   "grams_each": 0.59,
+   "material": "PC, flame-retardant (UL 94 V-0)",
+   "colour": "black #2b2d30",
    "print_side_down": "bottom (outside)",
    "supports": "none",
    "walls": 3,
@@ -354,9 +354,9 @@
     8.5,
     2.2
    ],
-   "grams_each": 0.56,
-   "material": "PETG",
-   "colour": "dark gray #2b2d30",
+   "grams_each": 0.53,
+   "material": "PC, flame-retardant (UL 94 V-0)",
+   "colour": "black #2b2d30",
    "print_side_down": "flat side",
    "supports": "none",
    "walls": 4,
@@ -378,9 +378,9 @@
     4.6,
     9.2
    ],
-   "grams_each": 0.12,
-   "material": "PETG",
-   "colour": "warm white #e9e6df",
+   "grams_each": 0.11,
+   "material": "PC, flame-retardant (UL 94 V-0)",
+   "colour": "white #e9e6df",
    "print_side_down": "inner end",
    "supports": "none; use a brim",
    "walls": 3,
@@ -406,13 +406,12 @@
  "printed_total": {
   "pieces": 14,
   "different_files": 13,
-  "grams": 328,
+  "grams": 310,
   "supports": "extra, not counted",
   "by_colour": {
-   "warm white": 133,
-   "dark gray": 171,
-   "glossy black": 20,
-   "clear or milky white": 3
+   "white, flame-retardant": 126,
+   "black, flame-retardant": 180,
+   "clear": 3
   },
   "smallest_bed_mm": [
    180,
@@ -520,6 +519,108 @@
     13.6
    ],
    "grams_each": 14.0,
+   "moves_with": "base"
+  },
+  {
+   "model_name": "guard_board",
+   "name": "Guard board",
+   "copies": 1,
+   "box_min_mm": [
+    28.6,
+    10.8,
+    8.2
+   ],
+   "box_max_mm": [
+    42.2,
+    27.8,
+    14.7
+   ],
+   "grams_each": 3.0,
+   "moves_with": "base"
+  },
+  {
+   "model_name": "thyristor",
+   "name": "Thyristor",
+   "copies": 1,
+   "box_min_mm": [
+    40.2,
+    12.1,
+    8.1
+   ],
+   "box_max_mm": [
+    62.3,
+    22.3,
+    12.6
+   ],
+   "grams_each": 2.0,
+   "moves_with": "base"
+  },
+  {
+   "model_name": "heat_cutout",
+   "name": "Heat cut-out",
+   "copies": 1,
+   "box_min_mm": [
+    44.6,
+    13.2,
+    3.8
+   ],
+   "box_max_mm": [
+    64.6,
+    21.2,
+    8.0
+   ],
+   "grams_each": 3.0,
+   "moves_with": "base"
+  },
+  {
+   "model_name": "fuse_12v",
+   "name": "Fuse in the wire",
+   "copies": 1,
+   "box_min_mm": [
+    42.2,
+    23.1,
+    3.5
+   ],
+   "box_max_mm": [
+    50.2,
+    35.9,
+    7.7
+   ],
+   "grams_each": 1.0,
+   "moves_with": "base"
+  },
+  {
+   "model_name": "fuse_head",
+   "name": "Fuse in the wire",
+   "copies": 1,
+   "box_min_mm": [
+    9.0,
+    30.9,
+    3.5
+   ],
+   "box_max_mm": [
+    21.0,
+    35.1,
+    7.7
+   ],
+   "grams_each": 1.0,
+   "moves_with": "base"
+  },
+  {
+   "model_name": "fuse_ring",
+   "name": "Fuse in the wire",
+   "copies": 1,
+   "box_min_mm": [
+    -60.7,
+    16.0,
+    3.5
+   ],
+   "box_max_mm": [
+    -56.5,
+    28.0,
+    7.7
+   ],
+   "grams_each": 1.0,
    "moves_with": "base"
   },
   {
@@ -1177,23 +1278,6 @@
     9.5
    ],
    "grams_each": 10.71,
-   "moves_with": "base"
-  },
-  {
-   "model_name": "weight_d",
-   "name": "Steel weights",
-   "copies": 1,
-   "box_min_mm": [
-    28.1,
-    13.6,
-    3.5
-   ],
-   "box_max_mm": [
-    47.1,
-    25.6,
-    12.5
-   ],
-   "grams_each": 16.07,
    "moves_with": "base"
   },
   {
@@ -1941,6 +2025,23 @@
    "moves_with": "base"
   },
   {
+   "model_name": "guard_screw",
+   "name": "Screw",
+   "copies": 1,
+   "box_min_mm": [
+    33.2,
+    22.6,
+    3.8
+   ],
+   "box_max_mm": [
+    37.7,
+    27.1,
+    11.3
+   ],
+   "grams_each": 0.4,
+   "moves_with": "base"
+  },
+  {
    "model_name": "pivot_screw",
    "name": "Screw",
    "copies": 1,
@@ -2603,6 +2704,19 @@
     ]
    },
    {
+    "type": "M2.5 x 6 pan head",
+    "count": 1,
+    "where": "soldered guard board",
+    "into": "2.1 mm hole in the floor",
+    "centres_mm": [
+     [
+      35.4,
+      24.8,
+      7.6
+     ]
+    ]
+   },
+   {
     "type": "M3 x 8 pan head",
     "count": 1,
     "where": "left pivot, through the ball bearing",
@@ -2694,7 +2808,7 @@
    "M2 x 8 self-tapping, pan head": 17,
    "M2 x 4 machine screw, pan head": 2,
    "M2 x 4 machine screw, flat head (DIN 965)": 2,
-   "M2.5 x 6 pan head": 29,
+   "M2.5 x 6 pan head": 30,
    "M3 x 8 pan head": 3,
    "M3 x 10 flat head (ISO 10642)": 8
   },
@@ -2767,7 +2881,8 @@
     "at": [
      0,
      16.5
-    ]
+    ],
+    "rounded": "both ends R1.05 above and below"
    },
    {
     "what": "centring pins for the microphone ring",
@@ -2946,17 +3061,42 @@
     ]
    },
    {
-    "what": "12 cool-air slots",
+    "what": "guard board",
+    "d": 2.1,
+    "at": [
+     [
+      35.4,
+      24.8
+     ]
+    ]
+   },
+   {
+    "what": "pocket of the heat cut-out",
+    "inside": [
+     20.2,
+     9.4
+    ],
+    "walls": 1.2,
+    "wall_top_z": 6.8,
+    "centre": [
+     54.4,
+     17.2
+    ]
+   },
+   {
+    "what": "15 cool-air slots",
     "width": 1.8,
     "lengths": [
+     4.0,
+     9.0,
      9.6,
      14.7,
      15.7,
      17.7,
      19.8
     ],
-    "area_mm2": 349,
-    "at": "8 round (58, 1), 4 round (37, 44)"
+    "area_mm2": 338,
+    "at": "8 round (58, 1), 3 round (35, 18), 4 round (37, 44)"
    },
    {
     "what": "pockets for the weights",
@@ -2969,7 +3109,6 @@
      "a": 9.2,
      "b": 9.2,
      "c": 9.2,
-     "d": 12.0,
      "e": 12.0,
      "f": 15.3,
      "g": 15.3,
@@ -2987,10 +3126,6 @@
      "c": [
       16.8,
       22.6
-     ],
-     "d": [
-      37.6,
-      19.6
      ],
      "e": [
       -3.9,
@@ -3146,8 +3281,9 @@
     "what": "narrowest wire way",
     "size": [
      6.3,
-     14
-    ]
+     16
+    ],
+    "rounded": "front and back R1.5 below"
    }
   ],
   "yoke": [
@@ -3325,9 +3461,9 @@
   "camera_hole": "The film is clear and has no hole; the camera looks through it. The hole in the strip (4.4 across, centre 1.0, 39.4) lies 1.9 inside the film's upper edge (was 1.4), so no film edge crosses it. The cutting template is only a cutting aid and never lies on the robot."
  },
  "masses": {
-  "printed_parts_as_printed": 328,
+  "printed_parts_as_printed": 310,
   "steel_weights": {
-   "pieces": 23,
+   "pieces": 20,
    "grams_each": 5,
    "piece_size": [
     19,
@@ -3377,21 +3513,6 @@
        26.3,
        28.6,
        9.5
-      ]
-     ]
-    },
-    "d": {
-     "pieces": 3,
-     "box": [
-      [
-       28.1,
-       13.6,
-       3.5
-      ],
-      [
-       47.1,
-       25.6,
-       12.5
       ]
      ]
     },
@@ -3456,48 +3577,48 @@
      ]
     }
    },
-   "note": "the model's steel comes to 5.36 g per piece, so the 23 pieces count as 123.2 g; real 5 g pieces give 8.2 g less"
+   "note": "the model's steel comes to 5.36 g per piece, so the 20 pieces count as 107.2 g; real 5 g pieces give 7.2 g less"
   },
-  "model_total": 928.7,
+  "model_total": 906.2,
   "wires_and_solder_guess": 40,
-  "expected_total": 970
+  "expected_total": 946
  },
  "centres_of_mass": {
   "base": {
-   "grams": 354.3,
+   "grams": 343.5,
    "at": [
-    0.2,
-    -2.9,
+    -0.5,
+    -3.2,
     8.9
    ]
   },
   "neck": {
-   "grams": 70.4,
+   "grams": 68.7,
    "at": [
-    0.0,
+    0.1,
     -3.6,
-    47.7
+    47.8
    ]
   },
   "head": {
-   "grams": 504.0,
+   "grams": 494.0,
    "at": [
-    -5.8,
-    -15.6,
-    79.7
+    -5.9,
+    -15.8,
+    79.6
    ],
    "from_tilt_axis": [
-    -5.8,
-    -3.6,
-    3.5
+    -5.9,
+    -3.8,
+    3.4
    ]
   },
   "whole": {
-   "grams": 928.7,
+   "grams": 906.2,
    "at": [
-    -3.0,
-    -9.8,
-    50.2
+    -3.4,
+    -10.1,
+    50.4
    ]
   }
  },
@@ -3586,18 +3707,18 @@
   "limit_tilt_Nm": 0.21,
   "limit_pan_Nm": 0.11,
   "gravity_moment_Nm": {
-   "-15": -0.0217,
-   "-10": -0.0205,
-   "0": -0.0178,
-   "10": -0.0145,
-   "20": -0.0108,
-   "30": -0.0068,
-   "35": -0.0046
+   "-15": -0.022,
+   "-10": -0.0209,
+   "0": -0.0183,
+   "10": -0.0151,
+   "20": -0.0115,
+   "30": -0.0075,
+   "35": -0.0054
   },
   "sign": "minus = the front sinks",
   "inertia_kgm2": {
-   "tilt": 0.00051,
-   "pan": 0.00117
+   "tilt": 0.0005,
+   "pan": 0.00114
   },
   "tilt_worst": {
    "gravity": 0.022,
@@ -3613,23 +3734,23 @@
    "sum": 0.066,
    "left_over": 0.04
   },
-  "assumptions": "Limits from 300 mA (pan) and 600 mA (tilt). Friction 0.2 on the ring, carrying 574 g at 22 mm. Wire stiffness is a guess. If the ring's friction were 0.4, pan would have about 0.015 left: slow the software's fastest turn then."
+  "assumptions": "Limits from 300 mA (pan) and 600 mA (tilt). Friction 0.2 on the ring, carrying 563 g at 22 mm. Wire stiffness is a guess. If the ring's friction were 0.4, pan would have about 0.015 left: slow the software's fastest turn then."
  },
  "tipping": {
   "target_N": 4.0,
-  "at_rest_N": 4.25,
-  "weakest_N": 4.06,
+  "at_rest_N": 4.11,
+  "weakest_N": 3.94,
   "weakest_pose": {
    "pan": -135,
    "tilt": 15
   },
   "height_of_push_mm": 126.3,
   "sliding": "on smooth desks the feet may slide first",
-  "assumptions": "slow push at the very top edge, feet don't slip, 930 g; wires would add a little. 84 poses tried: pan every 15 deg, tilt -15, 0, 15, 35. With real 5 g pieces of steel it comes to about 4.0. One weight more or less changes it by about 0.03.",
+  "assumptions": "slow push at the very top edge, feet don't slip, 906 g; wires would add a little. 84 poses tried: pan every 15 deg, tilt -15, 0, 15, 35. With real 5 g pieces of steel it comes to about 3.9. One weight more or less changes it by about 0.03.",
   "old_test_tab": "The 'Test tipping' tab in the artifact is closed and still has the old size as input: ignore its numbers."
  },
  "strength": {
-  "kind": "computer estimate for one part each, typical PETG print, load for 1 minute; not a proof",
+  "kind": "computer estimate for one part each, typical print, load for 1 minute; not a proof. The factors are for PETG, the weaker of the two plastics. Ordinary PC comes to 4.5 for both parts, but no figures were found for how well the layers of flame-retardant PC bond",
   "tests": [
    {
     "part": "Neck",
@@ -3665,7 +3786,7 @@
    "still air, 9 W/m2K outside",
    "inside air film as good as the outside one",
    "fan moves about 0.17 l/s through the slots",
-   "PETG starts to soften near 75 to 80 C"
+   "flame-retardant PC softens near 108 C, flame-retardant PETG near 70 to 80 C"
   ],
   "head": {
    "heat_normal_W": 8.5,
@@ -3679,11 +3800,13 @@
    "in_a_35C_room_add_C": 10
   },
   "base": {
-   "heat_normal_W": 3.6,
-   "heat_long_worst_W": 5,
+   "heat_normal_W": 3.75,
+   "heat_long_worst_W": 5.4,
+   "fuses_and_cut_out_normal_W": 0.15,
+   "fuses_and_cut_out_long_worst_W": 0.4,
    "outer_area_m2": 0.035,
    "vents": {
-    "floor_slots": "12 slots 1.8 wide, 349 mm2, under and beside the regulator (8) and under the power board (4)",
+    "floor_slots": "15 slots 1.8 wide, 338 mm2, under and beside the regulator (8), under the guard board (3) and under the power board (4), none under the heat cut-out",
     "rear_slots": "18 slots 1.8 wide and 3.6 high, 91 mm2, in the rim from 66 to 114 deg (straight back is 90), top edge at z 11 under the widest line, rising toward the inside",
     "gap_under_floor_mm": 2.0,
     "rise_from_inlet_to_outlet_mm": 10,
@@ -3699,13 +3822,20 @@
     "taller_feet_worth_it": false,
     "what_would_help": "Less heat (cap the light ring's steady brightness in software) or a small fan. Not more slots."
    },
-   "inside_air_normal_C": 48,
-   "inside_air_long_worst_C": 56,
+   "inside_air_normal_C": 49,
+   "inside_air_long_worst_C": 59,
+   "heat_cut_out": {
+    "opens_at_C": "75, give or take 5",
+    "own_heating_C": "about 3 in normal use, up to about 6 after a long full load",
+    "margin_before_it_opens_by_mistake_C": "about 18 in normal use, about 5 after a long full load in a 25 C room",
+    "closes_again": "by itself, when it has cooled down",
+    "place": "on the floor of the base, under the thyristor"
+   },
    "regulator_heat_normal_W": 1.1,
    "regulator_heat_worst_W": 2.1,
    "regulator_chip_normal_C": "about 85 to 95",
    "regulator_chip_worst_C": "could pass 120 for a short time",
-   "regulator_mount": "The board stands on two nylon spacers, M2 x 5, with steel M2 x 4 screws. Nylon leads little heat, so the small spot of floor under each spacer stays at roughly 50 to 58 C while the board's corner is at 65 to 80 C. In the worst long full load (corner 95 C and base air 56 C, both assumed) it comes to about 67 C. Brass would let that spot get as hot as the board's corner. All of this is a hand calculation, not measured. Nylon threads strip easily: finger tight plus a quarter turn."
+   "regulator_mount": "The board stands on two nylon spacers, M2 x 5, with steel M2 x 4 screws. Nylon leads little heat, so the small spot of floor under each spacer stays at roughly 50 to 58 C while the board's corner is at 65 to 80 C. In the worst long full load (corner 95 C and base air 59 C, both assumed) it comes to about 70 C. Brass would let that spot get as hot as the board's corner. All of this is a hand calculation, not measured. Nylon threads strip easily: finger tight plus a quarter turn."
   },
   "to_check": "Close the base and run it at full load for an hour in a room of 25 C, with thermometer probes taped to the floor under the regulator and to the deck above it: both must stay below 60 C. The regulator's lower screw heads say little, because the spacers are nylon. If a probe gets hotter, cap the light ring's steady brightness or add a small fan, and test again before use. The regulator's tallest part sits about 1.5 mm below the deck (1.42 to 1.50 in the model), so the deck above it is about as hot as the floor, roughly 60 to 65 C by estimate with that part's top at 80 to 87 C. In the worst long full load it could pass 70 C on the inside. So this check may well fail at first. Nothing here is measured."
  },
@@ -3774,7 +3904,7 @@
    {
     "step": 1,
     "title": "Slide the turning motor into the neck",
-    "note": "First smooth the edges of both wire openings with a file or fine sandpaper, so nothing can cut the soft insulation: the narrow slot in the neck and the hole in the body's deck.\nLeave the round horn on the motor. The software has already turned it to its middle.\nMotor and horn slide in together from the right.\nFeed the ten head wires up through the narrow slot on the left.\nTwo M2 × 8 screws at the front, from above.",
+    "note": "The wire openings in the neck and in the body's deck have round edges. Sand them smooth, so nothing can wear the soft insulation.\nLeave the round horn on the motor. The software has already turned it to its middle.\nMotor and horn slide in together from the right.\nFeed the ten head wires up through the narrow slot on the left.\nTwo M2 × 8 screws at the front, from above.",
     "moves": [
      {
       "add": [
@@ -4104,8 +4234,8 @@
    },
    {
     "step": 12,
-    "title": "Screw the four boards to the floor",
-    "note": "Push the microphone plug into the sound board first. Then four flat M3 × 10 from below, with nuts.\nPower board: four M2.5 × 6.\nSoldered base board: two M2.5 × 6 with washers. Lead its wires off sideways: only 2.9 mm is free above its front half.\nRegulator: two M2 × 4 into the nylon spacers, finger tight plus a quarter turn, its row of wire holes toward the back.\nIt gets hot, so keep wires off it.",
+    "title": "Screw the five boards to the floor",
+    "note": "Push the microphone plug into the sound board first. Then four flat M3 × 10 from below, with nuts.\nPower board: four M2.5 × 6.\nSoldered base board: two M2.5 × 6 with washers. Lead its wires off sideways: only 2.9 mm is free above its front half.\nGuard board: one M2.5 × 6. Its thyristor and the heat cut-out are already joined in one piece of heat-shrink, and lie in the pocket beside it.\nThe three fuses sit in their wires, flat on the floor.\nRegulator: two M2 × 4 into the nylon spacers, finger tight plus a quarter turn, its row of wire holes toward the back.\nIt gets hot, so keep wires off it.",
     "moves": [
      {
       "add": [
@@ -4183,6 +4313,48 @@
       "onto": "base_board",
       "comes_from": "+z",
       "how": "screw"
+     },
+     {
+      "add": [
+       "heat_cutout"
+      ],
+      "onto": "floor",
+      "comes_from": "+z",
+      "how": "placed by hand"
+     },
+     {
+      "add": [
+       "guard_board"
+      ],
+      "onto": "floor",
+      "comes_from": "+z",
+      "how": "placed by hand"
+     },
+     {
+      "add": [
+       "thyristor"
+      ],
+      "onto": "heat_cutout",
+      "comes_from": "+z",
+      "how": "placed by hand"
+     },
+     {
+      "add": [
+       "guard_screw"
+      ],
+      "onto": "guard_board",
+      "comes_from": "+z",
+      "how": "screw"
+     },
+     {
+      "add": [
+       "fuse_12v",
+       "fuse_head",
+       "fuse_ring"
+      ],
+      "onto": "floor",
+      "comes_from": "+z",
+      "how": "placed by hand"
      },
      {
       "add": [
@@ -4488,14 +4660,13 @@
    {
     "step": 19,
     "title": "Put in the steel weights",
-    "note": "Keep the robot unplugged.\nFirst cover every bare joint near the steel: heat-shrink at the hot regulator, tape elsewhere. Some stacks stand only about 3 mm from the base board, the power board and the regulator.\nThen 23 weights, one stack in each of the eight walled pockets. In the narrow front pocket, two stand on edge.\nIf a stack is higher than drawn, leave its top piece out: the body must close without force.",
+    "note": "Keep the robot unplugged.\nFirst cover every bare joint near the steel: heat-shrink at the hot regulator, tape elsewhere. Some stacks stand only about 3 mm from the base board, the power board and the regulator.\nThen 20 weights, one stack in each of the seven walled pockets. In the narrow front pocket, two stand on edge.\nIf a stack is higher than drawn, leave its top piece out: the body must close without force.",
     "moves": [
      {
       "add": [
        "weight_a",
        "weight_b",
        "weight_c",
-       "weight_d",
        "weight_e",
        "weight_f",
        "weight_g",
@@ -4580,7 +4751,7 @@
    {
     "step": 23,
     "title": "Check the heat before you use it",
-    "note": "Tape two thin thermometer probes to the closed base: one underneath, below the regulator, and one on top, right above it. The regulator sits on the right, seen from the front.\nRun it at full load for an hour in a room of 25 °C, and stay with it. Both must stay below 60 °C.\nIf one gets hotter, turn the light ring down and test again. Don't use the robot before it passes.\nUntil the plastic is flame-retardant (UL 94 V-0) and it has a main fuse and a heat cut-out, don't run it unattended or overnight.",
+    "note": "Tape two thin thermometer probes to the closed base: one underneath, below the regulator, and one on top, right above it. The regulator sits on the right, seen from the front.\nRun it at full load for an hour in a room of 25 °C, and stay with it. Both must stay below 60 °C.\nIf one gets hotter, turn the light ring down and test again. Don't use the robot before it passes.\nDon't leave it running alone or overnight until it has passed this test and all the tests in the PDF guide.",
     "moves": []
    }
   ],
@@ -4589,7 +4760,7 @@
  "can_hurt_or_fail": [
   "Pinch: the gap between head and base changes from 5 to 11 mm. The motors can push with about 3 to 5 N there: unpleasant, not strong. Keep small children's fingers and hair away.",
   "Tipping: about 4 N (a 400 g push) at the very top edge tips it. Lift it by the base, never by the head or neck.",
-  "Heat: the base is the hottest place for the regulator, and its air slots help little. The maker says the board can get hot enough to burn you. By hand calculation the floor under its nylon spacers stays at roughly 50 to 58 C, about 67 C at worst, and the deck above it at roughly 60 to 65 C, more at worst. Not measured: do the one-hour check in heat.to_check before use. Overheating plastic can burn: until it is flame-retardant (UL 94 V-0) and the robot has a main fuse and a heat cut-out, don't run it unattended or overnight.",
+  "Heat: the base is the hottest place for the regulator, and its air slots help little. The maker says the board can get hot enough to burn you. By hand calculation the floor under its nylon spacers stays at roughly 50 to 58 C, about 67 C at worst, and the deck above it at roughly 60 to 65 C, more at worst. Not measured: do the one-hour check in heat.to_check before use. Overheating plastic can burn. The printed parts are meant to be flame-retardant (UL 94 V-0), and a fuse, a heat cut-out and a guard against too much voltage are meant to shut the robot off, but none of this has been tested. Do not leave it running alone or overnight before every test in the build guide has passed.",
   "Short circuit: bare solder joints near the steel weights. The weights now sit in walled pockets, and go in only after the wiring and its tests, but cover the joints all the same: stacks stand about 3 mm from the base board, the power board and the regulator. Keep 1 mm round the camera plug's live pad.",
   "Coming loose: weights, speaker, microphone ring, camera board, buzzer and capacitor sit on foam tape, and printed walls, hooks or stops catch them if it lets go. They can then rattle: check the tape after the first warm week.",
   "Small part: the switch cap is 5 x 9 mm. Glue it on, and keep it away from small children.",
@@ -4604,7 +4775,7 @@
   "Regulator: heights and places of the parts on both sides of the board (outline, holes and total height are from the maker's page)",
   "Microphone sound board: heights of its parts (about 0.5 to spare at the sound jack)",
   "XL330: depth of its screw holes, and that the front hole used by the new post screw is free",
-  "Size of the steel weights: 19 x 12 x 3 assumed, their glue pads not counted. Measure one before printing the floor: a stack may be at most 8.4 high in a, b and c, 9.8 in d and about 13 in f, g and h",
+  "Size of the steel weights: 19 x 12 x 3 assumed, their glue pads not counted. Measure one before printing the floor: a stack may be at most 8.4 high in a, b and c, and about 13 in f, g and h",
   "Picture ribbon at 2560 x 1440, film lying flat over glass and strips",
   "Zero play is drawn at yoke, horns and bearing; fits of 0.1 to 0.5 mm depend on the printer",
   "Heat, noise, wire life over many turns, and everything else on a real robot"
@@ -4612,13 +4783,13 @@
  "differs_from_FACTS": [
   "Height standing on its feet 121.9 (121.4 without the feet's last 0.5)",
   "Camera lens 1.0 to the right of the middle, 39.4 above the tilt axis",
-  "The glass and the black strips stand 0.4 in front of the white rim",
+  "White rim stands 0.4 in front of the glass",
   "Film 140.0 x 87.1, R10.8 (was 140.4 x 87.5, R11), up to 0.25 thick",
   "Ten neck wires (section 7 says nine); wire channel 4.9 high",
   "Cooler 55 x 40 x 13 with fan, slots in the shell",
   "Base board 40 x 30, parts up to 6 above it",
   "12 rubber feet 8 x 2 on a 68.9 radius",
-  "23 steel weights of 5 g, each stack in a walled pocket",
+  "20 steel weights of 5 g, each stack in a walled pocket",
   "Six screen screws (two of eight posts stay empty), seven face screws",
   "17 M2 x 8 screws (one more for the tilt motor's right side, none for the regulator), and 4 M2 x 4 machine screws with 2 nylon spacers",
   "Neck hood 49.2 wide, slot cover dark",
@@ -4628,174 +4799,60 @@
   "Computer sits at x -58..-22 seen from the front, plugs up to y 30"
  ],
  "changed_in_last_round": {
-  "from_version": "1798379891-2fad",
-  "to_version": "1798392745-35a1",
+  "from_version": "1798392745-35a1",
+  "to_version": "1798403555-c4c9",
   "changes": [
    {
-    "what": "Regulator mount",
-    "old": "two printed posts, M2 x 8 self-tapping",
-    "new": "two standoffs M2 x 5 (first brass, now nylon), M2 x 4 flat head from below, M2 x 4 pan head from above; 1.0 of floor left beyond the countersink (0.6 was the least allowed)"
+    "what": "Protection",
+    "old": "none against a failed regulator, a fire or a rubbed neck wire",
+    "new": "fuses F3, F4 and F5 in their wires, a heat cut-out and a guard board with a thyristor, all in the base"
    },
    {
-    "what": "Regulator standoffs",
-    "old": "brass, M2 x 5",
-    "new": "Nylon spacer, same shape and size (M2 x 5, inside thread both ends, 4 across), white or black; finger tight plus a quarter turn. Keeps the board's heat out of the floor"
-   },
-   {
-    "what": "Build steps, no part changed",
-    "old": "21 steps, steel weights in step 13, before the wiring",
-    "new": "23 steps: steel weights in step 19, after wiring and tests (18) and before the floor is closed (20); the heat check is the new last step 23; neck wires in two layers"
-   },
-   {
-    "what": "Regulator board",
-    "old": "17.8 x 17.8, holes 13.4 x 13.4 apart, a guess",
-    "new": "17.8 x 20.3 x 8.8, holes 13.46 x 16.0 apart at opposite corners, from the maker's page; turned from 12 to 1 deg, centre (58.0, 1.0)"
-   },
-   {
-    "what": "Regulator screw places",
-    "old": [
-     [
-      48.8,
-      17.2
-     ],
-     [
-      64.7,
-      6.9
-     ]
-    ],
-    "new": [
-     [
-      64.6,
-      9.1
-     ],
-     [
-      51.4,
-      -7.1
-     ]
-    ]
-   },
-   {
-    "what": "Air slots in the base",
-    "old": "none (10 sound slots only)",
-    "new": "12 in the floor, 349 mm2; 18 at the back of the rim, 91 mm2"
+    "what": "Plastic",
+    "old": "PETG",
+    "new": "flame-retardant PC (UL 94 V-0) for all but the light ring"
    },
    {
     "what": "Steel weights",
-    "old": "24 pieces, 8 stacks, held by their own glue",
-    "new": "23 pieces, 8 stacks in pockets with 1.2 walls 5.7 to 11.8 high; the deck or a rib keeps each from lifting out. One piece fewer because the walls need room",
-    "moved": true
+    "old": "23 pieces, 8 stacks",
+    "new": "20 pieces, 7 stacks: stack d made room for the guard board",
+    "moved": false
    },
    {
-    "what": "Speaker",
-    "old": "foam tape and three low ribs",
-    "new": "also two stops 0.55 above it"
+    "what": "Wire openings in the neck and the deck",
+    "old": "square edges",
+    "new": "rounded, R1.05 to R1.5"
    },
    {
-    "what": "Microphone ring",
-    "old": "foam tape and three pins",
-    "new": "also one hook at the side and two posts on the floor, 0.6 below it. It now goes in at a slant of about 28 deg"
+    "what": "Air slots in the floor",
+    "old": "12, 349 mm2",
+    "new": "15, 338 mm2, none under the heat cut-out"
    },
    {
-    "what": "Camera board",
-    "old": "foam tape",
-    "new": "also a low wall on its left and two rear corners; the shell above is the lid"
-   },
-   {
-    "what": "Buzzer",
-    "old": "foam tape",
-    "new": "also a clip with two springy hooks"
-   },
-   {
-    "what": "Light ring capacitor",
-    "old": "foam tape at (-60.8, 2), leads open",
-    "new": "cradle at (-61.4, 2) and a stop 0.5 above it, leads in heat-shrink"
-   },
-   {
-    "what": "Down stop",
-    "old": -16.4,
-    "new": -18.5,
-    "head_to_base_at_the_stop_mm": 6.0
-   },
-   {
-    "what": "Neck slot in the shell, front edge",
-    "old": "9.9 behind the front edge",
-    "new": "8.4 behind the front edge (underneath, for the new down stop)"
-   },
-   {
-    "what": "Switch cap stands out",
-    "old": 1.8,
-    "new": 9.4,
-    "why": "the old number was wrong, the switch is unchanged"
-   },
-   {
-    "what": "Deepest reach from the pan axis",
-    "old": 75.0,
-    "new": 84.4,
-    "why": "as above"
-   },
-   {
-    "what": "Camera height above the tilt axis",
-    "old": 39.9,
-    "new": 39.4
-   },
-   {
-    "what": "White rim above the camera",
-    "old": "0.85 (0.45 at the front edge)",
-    "new": "1.20 (0.85 at the front edge), as everywhere else"
-   },
-   {
-    "what": "Head board parts",
-    "old": "22 wide plugs, 8.4 high",
-    "new": "33 wide plugs 9.8 high, C2 11.5 high: fits"
-   },
-   {
-    "what": "Base board parts",
-    "old": "8.3 to 9.1 above the board",
-    "new": "at most 6 above the board"
-   },
-   {
-    "what": "Neck strength factor",
-    "old": 2.24,
-    "new": 2.24
-   },
-   {
-    "what": "Head frame strength factor",
-    "old": 2.28,
-    "new": 2.3
+    "what": "M2.5 x 6 screws",
+    "old": 29,
+    "new": 30
    },
    {
     "what": "Tipping, weakest / at rest (N)",
     "old": [
-     4.03,
-     4.27
-    ],
-    "new": [
      4.06,
      4.25
+    ],
+    "new": [
+     3.94,
+     4.11
     ]
    },
    {
-    "what": "Printed weights (g)",
-    "old": {
-     "shell": 78,
-     "frame": 67.8,
-     "floor": 45
-    },
-    "new": {
-     "shell": 77,
-     "frame": 69,
-     "floor": 51
-    }
+    "what": "Weight with wires (g)",
+    "old": 970,
+    "new": 946
    },
    {
-    "what": "M2 x 8 self-tapping screws",
-    "old": 19,
-    "new": 17
-   },
-   {
-    "what": "Test tipping tab",
-    "old": "old size",
-    "new": "unchanged: the tab is closed, and closed tabs are left alone"
+    "what": "Outside shape",
+    "old": "",
+    "new": "unchanged"
    }
   ]
  }

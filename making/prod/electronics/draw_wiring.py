@@ -17,21 +17,21 @@ s.wire([(545, 350), (950, 350)], C["cam"], 6, glow=GLOW)
 # 12 V
 s.wire([(206, 100), (300, 100)], C["own"], 6)
 s.wire([(400, 140), (400, 232)], C["v12"], 6)
-s.pair([(330, 140), (330, 178), (126, 178), (126, 240)], C["v12"], C["gnd"])
+s.wire([(314, 140), (314, 152), (112, 152), (112, 240)], C["gnd"]); s.wire([(330, 172), (140, 172), (140, 240)], C["v12"])
 # sound
 s.wire([(575, 98), (575, 126)], C["own"]); s.wire([(680, 98), (680, 126)], C["own"])
 # USB of the microphones
 s.bundle([(725, 172), (935, 172)], USB)
 # 5 V
 s.pair([(126, 330), (126, 586), (245, 586)], C["v5"], C["gnd"], 6)
-s.pair([(1275, 586), (725, 586)][::-1], C["v5"], C["gnd"], 7, 9)
+s.wire([(596, 586), (612, 586)], C["v5"]); s.pair([(1275, 586), (708, 586)][::-1], C["v5"], C["gnd"], 7, 9)
 s.wire([(400, 505), (400, 366)], C["v5"])
 s.wire([(300, 366), (300, 425), (522, 425), (522, 530), (560, 530)], C["white"])
 s.wire([(650, 505), (650, 456)], C["white"])
 s.wire([(725, 530), (950, 530)], C["sense"]); s.wire([(1170, 530), (1275, 530)], C["sense"])
 # ring
 s.wire([(950, 650), (725, 650)], C["ring"]); s.wire([(1170, 650), (1275, 650)], C["ring"])
-s.pair([(560, 690), (560, 772)], C["v5"], C["gnd"]); s.wire([(630, 690), (630, 772)], C["ring"])
+s.wire([(520, 690), (520, 772)], C["v5"]); s.wire([(604, 690), (604, 772)], C["gnd"]); s.wire([(650, 690), (650, 772)], C["ring"])
 # arm
 s.pair([(322, 690), (322, 798)], C["v5"], C["gnd"]); s.wire([(430, 870), (950, 870)], C["servo"], dash="12 7")
 # servo
@@ -45,12 +45,15 @@ s.bundle([(1015, 226), (1015, 306)], USB); s.bundle([(1100, 140), (1290, 140)], 
 s.bundle([(1297, 460), (1297, 208), (1100, 208)], [C["v5"], C["white"], C["green"], C["gnd"]], 4, 8)
 s.wire([(1465, 460), (1465, 192)], C["own"], 8); s.wire([(1385, 460), (1385, 425)], C["white"])
 # short links from the rails to the blocks beside them
-s.wire([(430, 556), (430, 576)], C["v5"]); s.wire([(330, 598), (330, 626)], C["v5"]); s.pair([(590, 598), (590, 626)], C["v5"], C["gnd"]); s.wire([(636, 556), (636, 576)], C["gnd"])
+s.wire([(430, 556), (430, 576)], C["v5"]); s.wire([(330, 598), (330, 626)], C["v5"]); s.pair([(570, 598), (570, 626)], C["v5"], C["gnd"]); s.wire([(580, 556), (580, 576)], C["gnd"])
 # ---------------- base boxes
 s.box(36, 62, 170, 78, "Wall supply", ["27 W, USB-C"]); s.box(300, 62, 190, 78, "HUSB238", ["set to 12 V, 2 A"])
 s.box(512, 58, 110, 42, "Speaker", tsize=21); s.box(632, 58, 93, 42, "4 mics", tsize=21)
 s.box(515, 126, 210, 92, "Microphone board", ["hears, plays sound", "dead in PRIVATE"], fill="#FFF4E6", stroke="#F07C12", tsize=22)
 s.box(36, 240, 180, 90, "Pololu", ["makes 5 V, 5 A"])
+NEW = dict(fill="#E9F7EE", stroke="#1E9E57")
+s.box(330, 147, 170, 38, "F3 3 A, K1 75 °C", tsize=19, **NEW); s.box(36, 408, 180, 92, "Guard board", ["shorts 5 V if", "it climbs too high"], tsize=22, **NEW)
+s.box(463, 714, 114, 34, "F5, 0.5 A", tsize=19, r=8, **NEW)
 s.rect(236, 218, 328, 162, "#FDECEC", "#D88", 2.5, 16); s.boxes.append((236, 218, 564, 380, "switch"))
 s.text(240, 209, "Privacy switch", 23, bold=True, kind="head")
 for y in (232, 332):
@@ -60,7 +63,7 @@ s.text(400, 292, "side 1 cuts the microphones", 20, "middle"); s.text(400, 317, 
 s.box(575, 405, 150, 52, "Red light", tsize=22)
 s.text(242, 494, "Base board", 21, bold=True, kind="head")
 s.box(355, 505, 150, 56, "Fuse F1", ["0.5 A"], tsize=21); s.box(560, 505, 152, 56, "330 Ω, diode", ["10 k and 22 k"], tsize=20)
-s.box(245, 571, 467, 31, "5 V and GND rails", tsize=20, fill="#F1F3F7", r=8)
+s.box(245, 571, 353, 31, "5 V and GND rails", tsize=20, fill="#F1F3F7", r=8); s.box(610, 569, 102, 35, "F4, 4 A", tsize=19, r=8, **NEW)
 s.box(245, 622, 170, 68, "Fuse F2", ["1.1 A"], tsize=21); s.box(470, 622, 242, 68, "Level shifter", ["10 k, 330 Ω, 100 nF"], tsize=21)
 s.box(470, 772, 242, 62, "Light ring", ["70 lights, 470 µF"]); s.box(245, 798, 185, 88, "Arm plug", ["spare, covered"], dash="7 5")
 # ---------------- head boxes
@@ -78,9 +81,9 @@ s.box(950, 628, 220, 44, "330 Ω", tsize=20); s.box(950, 688, 220, 37, "servo li
 s.box(1040, 735, 130, 34, "5 V to screen", tsize=19, r=8); s.box(950, 786, 220, 44, "servo socket", tsize=20); s.box(950, 848, 220, 44, "arm link, open", tsize=20, dash="7 5")
 s.box(1255, 772, 130, 74, "Tilt servo", ["ID 2"], tsize=22); s.box(1405, 772, 130, 74, "Pan servo", ["ID 1"], tsize=22)
 # ---------------- labels
-s.text(253, 88, "12 V", 20, "middle", "#4A5160", True); s.text(230, 162, "12 V", 20, "middle", "#4A5160", True); s.text(412, 180, "12 V", 20, fill="#4A5160", bold=True)
+s.text(253, 88, "12 V", 20, "middle", "#4A5160", True); s.text(178, 206, "12 V", 20, "middle", "#4A5160", True); s.text(412, 213, "12 V", 20, fill="#4A5160", bold=True)
 s.text(662, 278, "12 V only", 20, "middle", "#B25600", True, halo=False); s.text(662, 302, "in LIVE", 20, "middle", "#B25600", True)
-s.text(140, 460, "5 V", 20, fill="#B32020", bold=True)
+s.text(144, 376, "5 V", 20, fill="#B32020", bold=True)
 def lane(y, a, b, col, up=13): s.text(824, y - up, a, 20, "middle", col, True); s.text(824, y + 28 + (up - 13), b, 20, "middle", "#4A5160")
 lane(172, "USB pair", "N5, N6", "#12753E"); lane(350, "camera 5 V", "N7", "#B25600", 18); lane(870, "arm data", "N10", "#7A5C00")
 s.text(824, 517, "N9 sense", 20, "middle", "#6C2FB0", True); s.text(824, 637, "N8 ring data", 20, "middle", "#1A56AD", True)
@@ -90,7 +93,7 @@ s.text(1195, 189, "USB with 5 V", 20, "middle", "#12753E", True); s.text(1027, 2
 s.text(1453, 300, "HDMI", 20, "end", "#177480", True)
 # ---------------- notes
 s.note(245, 912, 480, 78, ["Orange glow: dead in PRIVATE. Those two USB", "cables have no red wire: nothing else feeds them."])
-for i, l in enumerate(("Blocks on a board take 5 V and GND from its rails. The servos'", "own cables may have other colours: go by the pin order. Every", "wire, also each black GND wire, is in connections.csv.")): s.text(935, 938 + 26 * i, l, 20, fill="#4A5160")
+for i, l in enumerate(("Blocks on a board take 5 V and GND from its rails. The servos'", "own cables may have other colours: go by the pin order. Every", "wire is in connections.csv. Fuses sit in the + wire only.")): s.text(935, 938 + 26 * i, l, 20, fill="#4A5160")
 x = 24
 for k, t in (("v12", "12 V"), ("v5", "5 V"), ("gnd", "GND"), ("cam", "camera 5 V"), ("white", "USB −, red light, buzzer"), ("green", "USB +"), ("ring", "ring light"), ("sense", "sense"), ("servo", "servos, arm"), ("tx", "pin 8"), ("own", "maker's cable")):
     from svgkit import width

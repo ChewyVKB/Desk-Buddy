@@ -1,7 +1,7 @@
 partdown 3
 // Coordinates: base frame. Origin on the pan axis at the desk, front is -Y.
 part "Floor" {
-  material "PETG"
+  material "PC"
   color "#2b2d30"
   made by print(walls: 4, infill: 60)
   let polar = formula(a, q, is: [q * cos(a), q * sin(a)])
@@ -50,11 +50,12 @@ part "Floor" {
   let on_reg = formula(q, s, is: [q * cos(1 deg) - s * sin(1 deg), q * sin(1 deg) + s * cos(1 deg)])
   let reg_at = [on_reg(64.73 mm, 8 mm), on_reg(51.27 mm, -8 mm)]
   reg_holes = hole(disc.bottom, at: [[reg_at[0][0], reg_at[0][1], 1.5 mm], [reg_at[1][0], reg_at[1][1], 1.5 mm]], d: 2.4 mm, countersink_d: 4.4 mm)
-  // cool air comes in under the regulator and under the power board
+  // cool air comes in under the regulator, the guard board and the power board. None right under the heat cut-out, so it feels the air of the base and not the room
   let reg_slot = formula(q, a, b, is: slot(from: on_reg(q, a), to: on_reg(q, b), width: 1.8 mm))
   let pd_slot = formula(q, is: slot(from: on_pd(q, -9 mm), to: on_pd(q, 9 mm), width: 1.8 mm))
   sketch inlet_plan on xy(4 mm) {
-    under_reg = reg_slot(51.8 mm, -3.9 mm, 3.9 mm) + reg_slot(51.8 mm, 7.1 mm, 20 mm) + reg_slot(55.4 mm, -9 mm, 3.9 mm) + reg_slot(55.4 mm, 7.1 mm, 20 mm) + reg_slot(59 mm, -10 mm, 3.9 mm) + reg_slot(59 mm, 7.1 mm, 20 mm) + reg_slot(62.6 mm, -12 mm, 3.9 mm) + reg_slot(66.2 mm, -12 mm, 3.9 mm)
+    under_reg = reg_slot(51.8 mm, -3.9 mm, 3.9 mm) + reg_slot(51.8 mm, 7.1 mm, 9.3 mm) + reg_slot(55.4 mm, -9 mm, 3.9 mm) + reg_slot(55.4 mm, 7.1 mm, 9.3 mm) + reg_slot(59 mm, -10 mm, 3.9 mm) + reg_slot(59 mm, 7.1 mm, 9.3 mm) + reg_slot(62.6 mm, -12 mm, 3.9 mm) + reg_slot(66.2 mm, -12 mm, 3.9 mm)
+    under_guard = slot(from: [31.2 mm, 14.6 mm], to: [31.2 mm, 21.8 mm], width: 1.8 mm) + slot(from: [34.8 mm, 14.6 mm], to: [34.8 mm, 21.8 mm], width: 1.8 mm) + slot(from: [38.4 mm, 14.6 mm], to: [38.4 mm, 21.8 mm], width: 1.8 mm)
     under_pd = pd_slot(52 mm) + pd_slot(55.6 mm) + pd_slot(59.2 mm) + pd_slot(62.8 mm)
   }
   inlets = cut(inlet_plan, depth: 4 mm)
@@ -62,10 +63,17 @@ part "Floor" {
   sketch low_pen_plan on xy(3.4 mm) { low = rect(22 mm, 42.6 mm, center: [16.8 mm, 8.8 mm]) - rect(19.6 mm, 12.6 mm, center: [16.8 mm, -5 mm]) - rect(19.6 mm, 12.6 mm, center: [16.8 mm, 8.8 mm]) - rect(19.6 mm, 12.6 mm, center: [16.8 mm, 22.6 mm]) }
   low_pens = extrude(low_pen_plan, 5.8 mm)
   sketch mid_pen_plan on xy(3.4 mm) {
-    right = rect(22 mm, 15 mm, center: [37.6 mm, 19.6 mm]) - rect(19.6 mm, 12.6 mm, center: [37.6 mm, 19.6 mm])
     front = rect(22 mm, 9 mm, center: [-3.9 mm, -61.2 mm]) - rect(19.6 mm, 6.6 mm, center: [-3.9 mm, -61.2 mm])
   }
   mid_pens = extrude(mid_pen_plan, 8.6 mm)
+  // seat of the small guard board: a bar with its screw at the back, a rest at the front between the solder joints
+  sketch guard_plan on xy(3.4 mm) { seat = rect(12 mm, 3.8 mm, center: [35.42 mm, 25.4 mm], corner: 1 mm) + circle(d: 5 mm, center: [35.42 mm, 24.82 mm]) + rect(4 mm, 2 mm, center: [34.15 mm, 11.9 mm]) }
+  guard_seat = extrude(guard_plan, 4.8 mm)
+  sketch guard_hole_plan on xy(9 mm) { hole = circle(d: 2.1 mm, center: [35.42 mm, 24.82 mm]) }
+  guard_hole = cut(guard_hole_plan, depth: 6.4 mm)
+  // pocket of the heat cut-out. The thyristor lies on it, both in one piece of heat-shrink
+  sketch cutout_plan on xy(3.4 mm) { walls = rect(20 mm, 11.8 mm, center: [54.4 mm, 17.2 mm]) - rect(20.2 mm, 9.4 mm, center: [54.4 mm, 17.2 mm]) + rect(1.2 mm, 2.4 mm, center: [43.8 mm, 12.5 mm]) + rect(1.2 mm, 2.4 mm, center: [43.8 mm, 21.9 mm]) }
+  cutout_pocket = extrude(cutout_plan, 3.4 mm)
   sketch high_pen_plan on xy(3.4 mm) {
     front = rect(15 mm, 22 mm, center: [-7.4 mm, -46.9 mm]) + rect(22 mm, 15 mm, center: [9.9 mm, -50.4 mm]) - rect(12.6 mm, 19.6 mm, center: [-7.4 mm, -46.9 mm]) - rect(19.6 mm, 12.6 mm, center: [9.9 mm, -50.4 mm])
     back = rect(22 mm, 15 mm, center: [-33.6 mm, 43.2 mm]) - rect(19.6 mm, 12.6 mm, center: [-33.6 mm, 43.2 mm])
@@ -120,6 +128,7 @@ part "Floor" {
   frame reg_stand_b = place(origin: [reg_at[1][0], reg_at[1][1], 3.5 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame bb_screw_a = place(origin: [-18 mm, 51 mm, 7.6 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame bb_screw_b = place(origin: [16 mm, 51 mm, 7.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame guard_screw = place(origin: [35.42 mm, 24.82 mm, 9.8 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame print_bed = place(origin: [0, 0, 1.5 mm], z: [0, 0, -1], x: [1, 0, 0])
 }
